@@ -70,7 +70,8 @@
       "kind": "long",
       "id": "CLN1DoERNzk",
       "scheduled": "2026-12-02",
-      "live": false
+      "live": true,
+      "title": "Card Skimmers: 3 Places They Hide (Gas Pumps, ATMs, Self-Checkouts) and How to Spot Them"
     },
     {
       "guide": "sim-swap",
