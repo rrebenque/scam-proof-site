@@ -104,6 +104,7 @@ export const situations: Situation[] = [
 export const sources: Source[] = [
   { countries: ['us'], label: 'FTC: What to do if you were scammed', url: 'https://consumer.ftc.gov/articles/what-do-if-you-were-scammed' },
   { countries: ['ca'], label: 'Canadian Anti-Fraud Centre: What to do if you’re a victim of fraud', url: 'https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm' },
+  { countries: ['ca'], label: 'Get Cyber Safe (Government of Canada): Reporting spam text messages to 7726', url: 'https://www.getcybersafe.gc.ca/en/blogs/reporting-spam-text-messages-7726' },
   { countries: ['au'], label: 'Australian Cyber Security Centre: Recover from scams', url: 'https://www.cyber.gov.au/report-and-recover/recover-from/scams' },
   { countries: ['uk'], label: 'City of London Police: Report Fraud service goes live', url: 'https://www.cityoflondon.police.uk/news/city-of-london/news/2025/december/report-fraud-service-goes-live-with-full-public-launch-in-january-2026/' },
   { countries: ['uk'], label: 'Stop Scams UK: Call 159', url: 'https://www.stopscamsuk.org.uk/159' },
