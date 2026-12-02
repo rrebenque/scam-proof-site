@@ -26,14 +26,14 @@ reviewed: "2026-11-22"
 
 An overpayment scam targets sellers, and also people offering jobs, rentals and services. The buyer "accidentally" pays too much, then asks you to send the difference back.
 
-## How the scam works
+## How does the overpayment scam work?
 
 Two versions are common:
 
 - **The fake email.** The buyer sends an email that looks like it came from a payment service, saying the money has been received, or that they overpaid. The email is fake. Nothing arrives in your account, and you lose both the item and any refund you sent.
 - **The bad check.** The buyer pays with a check for more than the price. Your bank may make the money look available for a while, but when the check bounces, you owe the bank the full amount, including the refund you sent.
 
-## What to do
+## How do I protect myself when a buyer overpays?
 
 - Don't click links in a payment email. Log in to your payment app or bank yourself, and check that the money has fully cleared, not just appears as available.
 - Don't send money back, and don't send the item, until it has cleared.

@@ -39,7 +39,7 @@ The FTC's number one rule: never send money or gifts to a sweetheart you haven't
 
 In the first nine months of 2025, people reported losing more than $1.16 billion to romance scams to the FTC, according to USA TODAY's report on the FTC's data.
 
-## What to do
+## What should I do if I think my match is a scammer?
 
 - Stop writing to the person.
 - Talk to a friend or family member you trust about your new match. If they're worried, listen.
@@ -47,7 +47,7 @@ In the first nine months of 2025, people reported losing more than $1.16 billion
 - Search their job with the word "scammer" to see if others have heard the same story.
 - Report the profile to the dating app or site.
 
-## Already sent money?
+## What if I already sent money?
 
 - Contact your bank, the wire service, the gift card company or the crypto provider right away. Tell them you paid a scammer and ask for a refund.
 - Report it: in the US at ReportFraud.ftc.gov, in the UK to Report Fraud, in Canada to the Canadian Anti-Fraud Centre, in Australia to Scamwatch.

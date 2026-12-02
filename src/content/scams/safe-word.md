@@ -29,7 +29,7 @@ description: "Set up a family safe word so a scammer with a cloned voice can't p
 reviewed: "2026-11-22"
 ---
 
-## How to set up a family safe word
+## How do I set up a family safe word?
 
 1. **Make it random.** No pet names and no birthdays.
 2. **Share it face to face.** Never by text.
@@ -37,7 +37,7 @@ reviewed: "2026-11-22"
 
 A good moment to set one up is your next family dinner. Don't write the safe word anywhere online.
 
-## What the FBI and FTC say
+## What do the FBI and FTC advise?
 
 The FBI recommends agreeing a secret word or phrase with your family so you can confirm who is calling. It also advises hanging up and calling back on a number you already know. The FTC adds that you should contact another family member or friend to check the story, even if the caller told you to keep it secret.
 

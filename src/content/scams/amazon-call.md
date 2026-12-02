@@ -31,11 +31,13 @@ reviewed: "2026-11-23"
 
 The US Federal Trade Commission (FTC) has published a real scam robocall that uses the exact line "suspicious incoming charge of $1,499." The FTC says these calls and texts are scams, and that you should check your account yourself in the official app or website.
 
-## Why it works
+## Why does the fake Amazon charge call work?
 
 A big charge is scary, and the call offers a quick fix. Once you're talking to a person, the "refund" sounds like help, and the caller ID may even show the company's name. The FTC says caller ID can be faked.
 
-## What to do
+## What should I do if I get one of these calls?
+
+Hang up without pressing anything. Then check your orders yourself in the Amazon app, or on the website you type in. If there's no order, there's nothing to cancel.
 
 - Hang up. Don't press any number, and don't call back the number that called you.
 - Open the Amazon app or type the website address yourself. If there's no order, there's nothing to cancel.

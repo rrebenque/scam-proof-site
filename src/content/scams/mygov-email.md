@@ -39,13 +39,13 @@ The ACMA says myGov will never send you an email or SMS with a link. myGov does 
 
 If a scammer gets your sign-in details, they can sign in to your real myGov account and change your bank details, so refunds from the ATO or other linked services go to them.
 
-## What to do
+## What should I do with a myGov email or text that has a link?
 
 - Don't click the link, button or QR code, and don't reply.
 - Sign in to myGov yourself, in the official myGov app or by typing my.gov.au into your browser.
 - Email the scam to reportascam@servicesaustralia.gov.au, or report it at scamwatch.gov.au.
 
-## Already entered your details?
+## What if I already entered my myGov details?
 
 - Sign in to myGov yourself and change your password, then check your contact and bank details.
 - Call the Services Australia Scams and Identity Theft Helpdesk. Find the number on Services Australia's "Help if a scam or identity theft has affected you" page.

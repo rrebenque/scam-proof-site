@@ -33,13 +33,13 @@ Fake package delivery texts are one of the most reported text scams in the US, a
 
 The BBB says USPS won't text or email you about a delivery unless you signed up for alerts for that package.
 
-## What to do
+## What should I do with a redelivery fee text?
 
 - Don't tap the link or reply.
 - Check your parcel yourself in the courier's or store's own app, or on a website you type in.
 - Forward the text to 7726 (US, UK and Canada), then delete it. In Australia, report it at scamwatch.gov.au.
 
-## Already entered your card details?
+## What if I already entered my card details?
 
 - Call your bank or card company now, using the number on the back of your card.
 - See [I've been scammed](/been-scammed/) for the other steps.

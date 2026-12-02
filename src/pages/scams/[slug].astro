@@ -5,6 +5,7 @@ import PrintButton from '../../components/PrintButton.astro';
 import ShareBar from '../../components/ShareBar.astro';
 import ListenButton from '../../components/ListenButton.astro';
 import { videosFor, publishedFor, videoInfo } from '../../lib/videos';
+import { clustersFor } from '../../data/clusters';
 
 export async function getStaticPaths() {
   const scams = await getCollection('scams');
@@ -17,9 +18,17 @@ const { Content } = await render(entry);
 const vid = videosFor(entry);
 // Frontmatter videos say whether they're vertical; scheduled ones from videos.json are always Shorts.
 const isShort = d.videoId ? d.videoShort : true;
-const related = d.related
-  .map((id) => all.find((s) => s.id === id))
-  .filter((s) => s !== undefined);
+// "More guides like this": the guide's own related list first, then the rest of its group(s).
+const groups = clustersFor(entry.id);
+const moreIds = [...new Set([...d.related, ...groups.flatMap((g) => g.guides)])].filter((id) => id !== entry.id);
+const more = moreIds.map((id) => all.find((s) => s.id === id)).filter((s) => s !== undefined);
+const groupPages = [...new Map(groups.flatMap((g) => g.pages).map((p) => [p.href, p])).values()];
+const countryLinks = [
+  { market: 'US', href: '/us/', label: 'United States' },
+  { market: 'UK', href: '/uk/', label: 'United Kingdom' },
+  { market: 'Canada', href: '/canada/', label: 'Canada' },
+  { market: 'Australia', href: '/australia/', label: 'Australia' },
+].filter((c) => d.markets.includes(c.market));
 const site = Astro.site!;
 const pageUrl = new URL(`/scams/${entry.id}/`, site).href;
 const description = d.description ?? d.answer;
@@ -139,14 +148,18 @@ const breadcrumb = {
       <Content />
     </div>
 
-    {related.length > 0 && (
-      <>
-        <h2>Related guides</h2>
-        <ul class="plain">
-          {related.map((s) => <li><a href={`/scams/${s.id}/`}>{s.data.title}</a></li>)}
-        </ul>
-      </>
-    )}
+    <section class="more" aria-labelledby="more-h">
+      <h2 id="more-h">More guides like this</h2>
+      {groups.length > 0 && <p class="group">{groups.map((g) => g.name).join(' · ')}</p>}
+      <ul class="plain">
+        {more.map((s) => <li><a href={`/scams/${s.id}/`}>{s.data.title}</a></li>)}
+        {groupPages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+      </ul>
+      <p class="hubs">
+        <a href="/scams/">All scam guides</a> · <a href="/been-scammed/">I've been scammed: what now?</a>
+        {countryLinks.length > 0 && <><br />Where to report in {countryLinks.map((c, i) => <>{i > 0 && ', '}<a href={c.href}>{c.label}</a></>)}</>}
+      </p>
+    </section>
 
     {d.sources.length > 0 && (
       <>
@@ -197,6 +210,8 @@ const breadcrumb = {
   .yt:hover .play, .yt:focus-visible .play { background: var(--ink); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .now { font-weight: 700; margin: 0 0 24px; }
+  .more .group { color: var(--muted); font-weight: 700; margin: -6px 0 10px; }
+  .more .hubs { margin-top: 14px; }
   .byline { color: var(--muted); font-size: 1rem; margin: -14px 0 10px; }
 
   .slick { display: none; }

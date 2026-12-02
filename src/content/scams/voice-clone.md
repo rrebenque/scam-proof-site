@@ -29,15 +29,46 @@ sources:
     url: "https://www.mcafee.com/blogs/privacy-identity-protection/artificial-imposters-cybercriminals-turn-to-ai-voice-cloning-for-a-new-breed-of-scam/"
 published: "2026-11-19T16:30:26-08:00"
 description: "Scammers can fake a relative's voice from a short recording. How the fake family emergency call works and the one move that beats it: hang up, call back."
-reviewed: "2026-11-22"
+reviewed: "2026-12-03"
 ---
 
 The right move is the same in every country: hang up, then call back on a number you already have saved. A family safe word makes this even stronger. See [Family Safe Word: How To Set One Up](/scams/safe-word/).
 
-## What the FTC and FBI say
+## Can scammers really copy a voice from a few seconds of audio?
 
-- The US Federal Trade Commission (FTC) says a scammer needs only a short recording of a relative's voice, which could come from something posted online. The FTC doesn't give a number of seconds.
-- In one test, McAfee's researchers produced an 85% voice match from just three seconds of audio. That is a security company's finding, not an official figure.
-- Scammers push for payments that are hard to reverse: wire transfers, cryptocurrency, payment apps and gift cards.
-- The FBI advises agreeing a secret word or phrase with family, hanging up and calling back on a number you already know, and keeping social media accounts private.
-- Report scams at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov).
+Yes, a short clip can be enough. The US Federal Trade Commission (FTC) says scammers can use AI to clone a loved one's voice from a short audio clip, which could come from something posted online. The FTC doesn't give a number of seconds. In one test, McAfee's researchers produced an 85% voice match from just three seconds of audio. That is a security company's finding, not an official figure.
+
+## How does the fake family emergency call work?
+
+The caller pretends to be a family member or close friend in trouble who needs money fast. The FTC says scammers may use details from social media or a hacked email account, or simply guess. Some pose as a lawyer, police officer or doctor working with your relative.
+
+- **It's urgent.** They say you're the only one who can help, right now.
+- **It's secret.** They ask you not to tell anyone, so you won't talk to other relatives and find out.
+- **It's hard to reverse.** They ask for a wire transfer, cryptocurrency, a payment app or gift cards.
+
+The FBI also warns that criminals use AI-generated audio to pose as a relative in a crisis, asking for urgent money or a ransom.
+
+## How can I tell if it's really my family member?
+
+Don't trust the voice, even if it sounds exactly right. The FTC's advice is to slow down and check:
+
+1. Hang up, or tell the caller you'll call back.
+2. Call your family member on a number you know is theirs.
+3. If you don't want to hang up, ask a question only the real person could answer, or ask for your family's safe word.
+4. Call another relative or friend, even if the caller told you to keep it secret. They can help you work out whether the story is true.
+
+The FBI adds: listen closely to the tone and the words the caller uses. A cloned voice may not talk the way your relative really does.
+
+## How can I make my family harder to target?
+
+- Agree a secret word or phrase with your family. The FBI recommends this. Here's [how to set one up](/scams/safe-word/).
+- Set social media accounts to private, and accept followers only from people you know. The FBI suggests limiting the photos and voice recordings you share online.
+- Talk to older relatives about this scam before a call comes, so they know to hang up and check.
+
+## What if I already sent money?
+
+Act straight away, whatever way you paid. The FTC says the sooner you act, the better your chance of getting money back.
+
+- Call your bank, the wire service, the gift card company or the payment app now. Say you paid a scammer.
+- In the US, report it at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov) and to your state attorney general.
+- In other countries, see [I've been scammed](/been-scammed/) for where to report.

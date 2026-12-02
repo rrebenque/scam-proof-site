@@ -30,11 +30,11 @@ reviewed: "2026-11-22"
 
 Relationship investment scams, often called pig butchering, start with contact that looks like a mistake, such as a "wrong number" text. The Commodity Futures Trading Commission (CFTC) describes the pattern: the scammer builds trust over weeks or months, then points you to a fake trading website or app, often using cryptocurrency. Fake screens show growing balances, and a small withdrawal may be allowed to build confidence. When you try to cash out, you are told to pay fees or taxes first.
 
-## How big is it?
+## How much do people lose to pig butchering scams?
 
 The FBI's Internet Crime Complaint Center (IC3) reports that cryptocurrency investment fraud cost Americans about $7.2 billion in 2025, across 61,559 complaints. Complaints rose 48% and losses rose 25% from 2024. The FBI says these scams usually start by text message, on social media, through ads or on dating apps. The FTC also lists "wrong number" texts, which often turn into romantic chats and then investment fraud.
 
-## What to do
+## What should I do if I get a wrong-number text?
 
 - Don't reply to unexpected texts from unknown senders. Block and report them.
 - Don't invest on the advice of someone who contacted you first.

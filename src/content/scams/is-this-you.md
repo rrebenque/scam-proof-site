@@ -31,13 +31,13 @@ reviewed: "2026-11-23"
 
 The message comes from someone you trust, which is exactly why it works. Your friend didn't send it: their account was taken over the same way. The US Federal Trade Commission (FTC) says people reported losing $2.1 billion in 2025 to scams that started on social media, more than any other way scammers made contact.
 
-## What to do
+## What should I do if a friend sends "Is this you?"
 
 - Don't tap the link, and don't reply in the same chat. The scammer is reading it.
 - Contact your friend another way, such as a phone call or text, so they can secure their account.
 - Turn on two-factor login for your Facebook account, so a stolen password alone isn't enough.
 
-## Already typed your password?
+## What if I already typed my password?
 
 - Change your Facebook password straight away, and turn on two-factor login.
 - Log out of any devices you don't recognise. If you're locked out, go to facebook.com/hacked.

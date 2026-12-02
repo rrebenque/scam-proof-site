@@ -31,17 +31,17 @@ reviewed: "2026-11-23"
 
 The US Federal Trade Commission (FTC) says real security warnings and error messages never ask you to call a phone number. A pop-up that does is the scam itself, usually from a website, not a virus on your computer.
 
-## How to close it
+## How do I close a fake virus pop-up?
 
 - Close the browser. If it won't close, on Windows press Ctrl + Shift + Esc to open Task Manager, pick the browser and choose End task.
 - If the screen is still stuck, restart your computer.
 - When the browser opens again, don't restore the previous tabs.
 
-## Why it works
+## Why does the fake pop-up work?
 
 The warning is designed to scare you into acting before you think. Once you call, the "technician" sounds helpful and patient, and remote access looks like a normal part of a repair.
 
-## Already called or let them in?
+## What if I already called or let them in?
 
 - Turn off the computer's internet connection.
 - Call your bank on the number on your card, and change your passwords from a different device.

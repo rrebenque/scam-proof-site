@@ -30,11 +30,11 @@ reviewed: "2026-11-23"
 
 Cities in the US and Canada have warned about fake QR codes on parking meters and pay stations. In Kelowna, Canada, police investigated after fraudulent codes were found on 75 meters. The trick is simple: a sticker over or next to the real payment option sends you to a look-alike payment page.
 
-## Why it works
+## Why does the fake QR code trick work?
 
 Paying by QR code is normal now, and you're usually in a hurry when you park. A sticker on an official-looking meter borrows the city's trust.
 
-## What to do
+## How do I pay for parking safely?
 
 - Before you scan, look closely. Does the code look like a sticker? Is it covering something?
 - Pay at the meter itself, or in your city's official parking app that you downloaded from your phone's app store.

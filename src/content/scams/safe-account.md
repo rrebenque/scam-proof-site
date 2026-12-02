@@ -39,7 +39,7 @@ description: "Your bank will never ask you to move your money to a \"safe accoun
 reviewed: "2026-11-22"
 ---
 
-## If it already happened
+## What if I already moved my money?
 
 Move fast, because the first hour matters.
 
