@@ -52,7 +52,8 @@ const article = {
   ...(published ? { datePublished: published } : {}),
   dateModified: modified,
   inLanguage: 'en',
-  author: { '@id': new URL('/#org', site).href },
+  author: { '@id': new URL('/about/#randy', site).href },
+  editor: { '@id': new URL('/about/#randy', site).href },
   publisher: { '@id': new URL('/#org', site).href },
   isPartOf: { '@id': new URL('/#site', site).href },
   about: { '@type': 'Thing', name: d.title },
@@ -77,6 +78,7 @@ const breadcrumb = {
     </ul>
     <h1>{d.pageTitle}</h1>
     <p class="answer">{d.answer}</p>
+    <p class="byline">By <a href="/about/#randy">Randy Rebenque</a> · Last reviewed {d.reviewed}</p>
     <p class="now"><a href="/been-scammed/">Already clicked, paid or shared details? What to do now</a></p>
 
     <ListenButton />
@@ -159,7 +161,7 @@ const breadcrumb = {
 
     <PrintButton />
 
-    <p class="meta">Last reviewed: {d.reviewed}. Applies to: {d.markets.join(', ')}.</p>
+    <p class="meta">By <a href="/about/#randy">Randy Rebenque</a>, editor. Last reviewed: {d.reviewed}. Applies to: {d.markets.join(', ')}. <a href="/about/#how-we-check">How we check our guides</a></p>
   </div>
 </Base>
 
@@ -194,7 +196,8 @@ const breadcrumb = {
   .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; min-height: 52px; border-radius: 999px; background: var(--red-ink); color: #fff; font-weight: 700; font-size: 1.05rem; white-space: nowrap; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
   .yt:hover .play, .yt:focus-visible .play { background: var(--ink); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .now { font-weight: 700; margin: -14px 0 24px; }
+  .now { font-weight: 700; margin: 0 0 24px; }
+  .byline { color: var(--muted); font-size: 1rem; margin: -14px 0 10px; }
 
   .slick { display: none; }
   .mv { position: relative; margin-top: 8px; }

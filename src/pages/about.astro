@@ -8,6 +8,7 @@ const aboutPage = {
   url: new URL('/about/', site).href,
   inLanguage: 'en',
   about: { '@id': new URL('/#org', site).href },
+  mainEntity: { '@id': new URL('/about/#randy', site).href },
   isPartOf: { '@id': new URL('/#site', site).href },
 };
 ---
@@ -25,20 +26,37 @@ const aboutPage = {
       Grandma June and Slick, to "rewind" a scam and show how it could have gone differently.
     </p>
     <p>
+      Scam-Proof Money is an independent, free publisher of scam guides at scamproofmoney.com. We're not
+      connected to any course, book or product with a similar name, and we don't sell anything.
+    </p>
+    <p>
       The characters and videos are made with the help of AI tools. The facts in the guides come from the
       sources listed on each page.
     </p>
 
-    <h2>How we check our facts</h2>
+    <h2 id="randy">Who's behind it</h2>
+    <p>
+      <strong>Written and edited by Randy Rebenque</strong>, founder of Scam-Proof Money. Randy started the
+      site in 2026 to turn official scam warnings into plain-language steps families can act on. Every guide
+      is checked against official sources such as the FTC, FBI and GOV.UK, and re-reviewed every month.
+      Spotted a mistake? Email <a href="mailto:hello@scamproofmoney.com">hello@scamproofmoney.com</a>.
+    </p>
+
+    <h2 id="how-we-check">How we write and check our guides</h2>
     <ul class="plain">
       <li>Every guide lists its sources at the bottom, so you can read them yourself.</li>
       <li>We rely on government agencies and regulators first, such as the FTC, FBI and FCC, then banks, security researchers and news reports.</li>
       <li>Every guide shows the date we last reviewed it and which countries it applies to.</li>
+      <li>Every month we re-check each guide's facts, sources and links, and update the "Last reviewed" date when we do.</li>
+      <li>We never change a guide to say something its sources don't.</li>
       <li>Rules differ by country. Where they do, we say so, and we link to the official place to report a scam in each country.</li>
     </ul>
+    <h2 id="corrections">Corrections</h2>
     <p>
-      Scams change quickly, so details can go out of date. If you spot a mistake, please tell us on
-      our <a href="/contact/">contact page</a>.
+      Scams change quickly, so details can go out of date. If you spot a mistake, email
+      <a href="mailto:hello@scamproofmoney.com">hello@scamproofmoney.com</a> or use our
+      <a href="/contact/">contact page</a>. We check every report against the official source and fix
+      confirmed mistakes as soon as we can, then update the guide's "Last reviewed" date.
     </p>
 
     <h2>What we don't do</h2>

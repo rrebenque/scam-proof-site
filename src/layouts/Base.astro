@@ -37,6 +37,15 @@ const siteSchema = {
       logo: { '@type': 'ImageObject', url: new URL('/brand/logo-square.png', Astro.site).href, width: 512, height: 512 },
       email: 'hello@scamproofmoney.com',
       sameAs: social.map((x) => x.url),
+      founder: { '@id': `${siteUrl}about/#randy` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}about/#randy`,
+      name: 'Randy Rebenque',
+      jobTitle: 'Founder and editor',
+      url: `${siteUrl}about/#randy`,
+      worksFor: { '@id': `${siteUrl}#org` },
     },
     {
       '@type': 'WebSite',

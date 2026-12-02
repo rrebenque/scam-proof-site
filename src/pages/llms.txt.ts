@@ -12,6 +12,8 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '> Scam-Proof Money is a free, plain-language website about the scams that target ordinary people in the US, UK, Canada and Australia. Each guide explains how one scam works, its warning signs, and the one right move, with links to official sources (FTC, FBI IC3, FCC, CFPB, GOV.UK, CRA, Scamwatch and others) and the date it was last reviewed. Each guide matches a Scam-Proof Money video on YouTube and Facebook.',
     '',
+    `Written and edited by Randy Rebenque, founder (${u('/about/#randy')}). Every guide is checked against official sources and re-reviewed every month.`,
+    '',
     'General information only, not legal or financial advice. Scam-Proof Money cannot confirm whether a specific message is real.',
     '',
     '## Scam guides',
