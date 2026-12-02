@@ -27,6 +27,8 @@ sources:
     url: "https://www.ic3.gov/PSA/2024/PSA241203"
   - label: "McAfee Labs: Artificial Imposters (source of the three-second figure)"
     url: "https://www.mcafee.com/blogs/privacy-identity-protection/artificial-imposters-cybercriminals-turn-to-ai-voice-cloning-for-a-new-breed-of-scam/"
+published: "2026-11-19T16:30:26-08:00"
+description: "Scammers can fake a relative's voice from a short recording. How the fake family emergency call works and the one move that beats it: hang up, call back."
 reviewed: "2026-11-22"
 ---
 

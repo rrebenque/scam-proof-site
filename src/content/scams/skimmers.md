@@ -27,6 +27,7 @@ sources:
     url: "https://consumer.ftc.gov/articles/lost-or-stolen-credit-atm-and-debit-cards"
   - label: "AARP: How to spot and avoid credit card skimmers"
     url: "https://www.aarp.org/money/scams-fraud/info-2024/credit-card-skimmers.html"
+description: "Skimmers hide at gas pumps, ATMs and self-checkouts. How to spot a tampered card reader and what to do if you suspect one."
 reviewed: "2026-11-23"
 ---
 

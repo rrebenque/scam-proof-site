@@ -24,6 +24,7 @@ sources:
     url: "https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/RelationshipInvestmentScam.html"
   - label: "FTC: New data show top text message scams of 2024"
     url: "https://www.ftc.gov/news-events/news/press-releases/2025/04/new-ftc-data-show-top-text-message-scams-2024-overall-losses-text-scams-hit-470-million"
+description: "One \"wrong number\" text can lead to a fake crypto investment app. How pig butchering scams start, the warning signs and why you should never reply."
 reviewed: "2026-11-22"
 ---
 

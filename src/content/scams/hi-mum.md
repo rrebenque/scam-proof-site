@@ -27,6 +27,7 @@ sources:
     url: "https://consumer.ftc.gov/articles/0204-family-emergency-scams"
   - label: "Canadian Anti-Fraud Centre: Emergency scams"
     url: "https://antifraudcentre-centreantifraude.ca/scams-fraudes/emergency-urgence-eng.htm"
+description: "A \"Hi Mum\" or \"Hi Dad\" text from a new number is a scammer, not your child. Call your child on the number you already have, then block and report it."
 reviewed: "2026-11-23"
 ---
 

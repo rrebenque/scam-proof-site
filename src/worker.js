@@ -1,5 +1,16 @@
-// Sends every visitor to https://scamproofmoney.com, then serves the static site.
+// Sends every visitor to https://scamproofmoney.com, then serves the static site
+// with security and caching headers.
 const HOST = 'scamproofmoney.com';
+
+// Sent with every response from the site.
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=15552000; includeSubDomains',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -11,12 +22,31 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     const res = await env.ASSETS.fetch(request);
-    // Brand images (logo) may be loaded by other sites' tools, e.g. the AdSense consent-message editor.
-    if (url.pathname.startsWith('/brand/')) {
-      const out = new Response(res.body, res);
-      out.headers.set('Access-Control-Allow-Origin', '*');
-      return out;
+
+    // Cloudflare adds the trailing slash (/about -> /about/) with a temporary 307.
+    // Make it a permanent 301 so search engines treat /about/ as the real address.
+    if (res.status === 307) {
+      const loc = res.headers.get('Location');
+      if (loc) {
+        const to = new URL(loc, url);
+        if (to.origin === url.origin && to.pathname === `${url.pathname}/`) {
+          return withHeaders(new Response(null, { status: 301, headers: { Location: to.pathname + to.search } }));
+        }
+      }
     }
-    return res;
+
+    const out = new Response(res.body, res);
+    // Brand images (logo) may be loaded by other sites' tools, e.g. the AdSense consent-message editor.
+    if (url.pathname.startsWith('/brand/')) out.headers.set('Access-Control-Allow-Origin', '*');
+    // Built CSS/JS/font files have a content hash in their name, so they never change: cache for a year.
+    if (url.pathname.startsWith('/_astro/') && res.status === 200) {
+      out.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    }
+    return withHeaders(out);
   },
 };
+
+function withHeaders(res) {
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
+  return res;
+}

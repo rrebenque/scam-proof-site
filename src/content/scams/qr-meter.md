@@ -24,6 +24,7 @@ sources:
     url: "https://vancouver.ca/news-calendar/parking-ticket-text-and-qr-code-scams-june-2026.aspx"
   - label: "Global News: Fraudulent QR codes found on 75 Kelowna parking meters (February 2026)"
     url: "https://globalnews.ca/news/11673628/fraudulent-qr-codes-found-kelowna-parking-meters"
+description: "A QR code on a parking meter may be a scammer's sticker. How to spot a fake, how to pay safely instead and how to report the sticker to your city."
 reviewed: "2026-11-23"
 ---
 

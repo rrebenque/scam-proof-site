@@ -34,6 +34,8 @@ sources:
     url: "https://www.bankaust.com.au/blog/could-you-spot-a-scammer-posing-as-your-bank"
   - label: "HousingWire: FBI warning about the Phantom Hacker scam"
     url: "https://www.housingwire.com/articles/fbi-issues-warning-bank-account-scam-cybersecurity/"
+published: "2026-11-21T16:30:26-08:00"
+description: "Your bank will never ask you to move your money to a \"safe account\". How the fake bank call works, and what to do if you already moved money."
 reviewed: "2026-11-22"
 ---
 

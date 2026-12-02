@@ -22,5 +22,7 @@ sources:
     url: "https://www.ic3.gov/PSA/2024/PSA240412"
   - label: "FTC: New data show top text message scams of 2024"
     url: "https://www.ftc.gov/news-events/news/press-releases/2025/04/new-ftc-data-show-top-text-message-scams-2024-overall-losses-text-scams-hit-470-million"
+published: "2026-11-18T16:30:06-08:00"
+description: "A text asking for $6.99 for an unpaid toll is a scam built to steal your card number. See how it works, the warning signs and the right move (US)."
 reviewed: "2026-11-22"
 ---

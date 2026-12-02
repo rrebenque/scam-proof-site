@@ -25,6 +25,7 @@ sources:
     url: "https://www.getcybersafe.gc.ca/en/blogs/threats-intimidation-pay-your-tax-bill-spot-tax-season-scams"
   - label: "RCMP (BC): Beware of fraudulent communications that appear to be from Canada Revenue Agency"
     url: "https://rcmp.ca/en/bc/safety-tips/frauds-and-scams/beware-fraudulent-communications-appear-be-canada-revenue-agency"
+description: "The CRA never demands Bitcoin or threatens arrest. Spot the fake tax-agency call, the warning signs and what to do (Canada)."
 reviewed: "2026-11-23"
 ---
 

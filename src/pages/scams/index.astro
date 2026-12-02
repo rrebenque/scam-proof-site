@@ -26,7 +26,7 @@ const markets = ['US', 'UK', 'Canada', 'Australia'];
     <ul class="lib wide">
       {scams.map((s) => (
         <li data-markets={s.data.markets.join(' ')}>
-          <img class="avatar" src="/img/slick.png" alt="" width="64" height="64" />
+          <img class="avatar" src="/img/slick.webp" loading="lazy" alt="" width="64" height="64" />
           <div class="l-main">
             <span class="l-ep">Episode {s.data.episode}</span>
             <a href={`/scams/${s.id}/`} class="l-title">{s.data.title}</a>

@@ -25,6 +25,8 @@ sources:
     url: "https://www.consumerfinance.gov/compliance/compliance-resources/deposit-accounts-resources/electronic-fund-transfers/electronic-fund-transfers-faqs/"
   - label: "The Record: New York lawsuit against Zelle's creator alleges features allowed $1 billion in thefts"
     url: "https://therecord.media/zelle-lawsuit-new-york-state-scams-fraud"
+published: "2026-11-22T16:30:30-08:00"
+description: "Paid a stranger on Zelle? Banks usually can't recall it. Learn when a transfer counts as unauthorized, what to report and safer ways to pay (US)."
 reviewed: "2026-11-22"
 ---
 

@@ -25,6 +25,7 @@ sources:
     url: "https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2021/10/amazon-tops-list-impersonated-businesses"
   - label: "FTC Consumer Alert: Amazon impersonators: what you need to know (2021)"
     url: "https://consumer.ftc.gov/consumer-alerts/2021/10/amazon-impersonators-what-you-need-know"
+description: "A call about a big Amazon charge that asks you to press 1 is a scam. Hang up, don't call back, and check your orders in the Amazon app yourself."
 reviewed: "2026-11-23"
 ---
 

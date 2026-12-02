@@ -9,6 +9,17 @@ const CHANNEL = 'https://www.youtube.com/@scamproofmoney';
 const data = JSON.parse(readFileSync(FILE, 'utf8'));
 const changed = [];
 
+// The video's YouTube publish time (used as the guide's datePublished). Falls back to now,
+// which is within a few hours of the real time because this runs soon after publishing.
+async function publishedAt(id) {
+  try {
+    const html = await (await fetch(`https://www.youtube.com/watch?v=${id}`, { headers: { 'Accept-Language': 'en' } })).text();
+    const m = html.match(/"publishDate":"([^"]+)"/) || html.match(/"uploadDate":"([^"]+)"/);
+    if (m) return m[1];
+  } catch {}
+  return new Date().toISOString();
+}
+
 for (const v of data.videos) {
   if (v.live) continue;
   const url = `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${v.id}`)}`;
@@ -19,6 +30,7 @@ for (const v of data.videos) {
     if (j.author_url !== CHANNEL) { console.log(`${v.guide} ${v.kind} ${v.id}: public but not on ${CHANNEL} (${j.author_url}); skipped`); continue; }
     v.live = true;
     v.title = j.title;
+    v.published = await publishedAt(v.id);
     changed.push(`${v.guide} ${v.kind} ${v.id}`);
   } catch (e) {
     console.log(`${v.guide} ${v.kind} ${v.id}: check failed (${e.message})`);

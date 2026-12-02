@@ -21,6 +21,7 @@ sources:
     url: "https://consumer.ftc.gov/consumer-alerts/2025/08/how-spot-and-avoid-task-scams"
   - label: "FTC Data Spotlight: Paying to get paid, gamified job scams drive record losses"
     url: "https://ftc.gov/news-events/data-visualizations/data-spotlight/2024/12/paying-get-paid-gamified-job-scams-drive-record-losses"
+description: "A real job never makes you pay to get paid. How \"paid to like videos\" task scams work, why the first payout is real, and what to do."
 reviewed: "2026-11-22"
 ---
 

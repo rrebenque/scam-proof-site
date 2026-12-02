@@ -24,6 +24,7 @@ sources:
     url: "https://www.gov.uk/government/news/scams-warning-as-self-assessment-customers-targeted"
   - label: "Which?: Common HMRC scams to watch out for"
     url: "https://www.which.co.uk/news/article/common-hmrc-scams-to-watch-out-for-a4G5U8m9Wl5e"
+description: "HMRC never texts to offer a tax refund. Don't tap the link: forward the text to 60599 or 7726 and check your tax account in the HMRC app (UK)."
 reviewed: "2026-11-23"
 ---
 

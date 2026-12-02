@@ -1,7 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+const site = Astro.site!;
+const aboutPage = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About Scam-Proof Money',
+  url: new URL('/about/', site).href,
+  inLanguage: 'en',
+  about: { '@id': new URL('/#org', site).href },
+  isPartOf: { '@id': new URL('/#site', site).href },
+};
 ---
-<Base title="About" description="Who is behind Scam-Proof Money, how we write our guides and how we check our facts.">
+<Base title="About" description="Who is behind Scam-Proof Money, how we write our plain-language scam guides, how we check facts against official sources, and how to report a mistake." schema={aboutPage}>
   <div class="page">
     <h1>About Scam-Proof Money</h1>
     <p class="lead">Free, plain-language guides to the scams that cost people the most, and the one right move for each.</p>

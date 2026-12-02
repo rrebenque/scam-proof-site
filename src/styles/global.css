@@ -96,9 +96,23 @@ ol, ul { max-width: var(--measure); }
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
+/* skip link: hidden until focused with the keyboard */
+.skip { position: absolute; left: 12px; top: -200px; z-index: 10; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 10px; font-weight: 700; }
+.skip:focus { top: 12px; color: #fff; }
+main:focus { outline: none; }
+
+/* the menu wrapper is invisible on wide screens; the Menu button only shows on phones */
+.menu { display: contents; }
+.menu-btn { display: none; }
+
 @media (max-width: 560px) {
   .site-header nav { width: 100%; justify-content: space-between; gap: 0 10px; }
   .site-header nav a { font-size: 1rem; }
+  .js .menu-btn { display: inline-flex; align-items: center; font: inherit; font-weight: 700; font-size: 1rem; min-height: 48px; padding: 0 18px; border-radius: 12px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+  .js .site-header .menu { display: none; }
+  .js .site-header.open .menu { display: flex; flex-direction: column; gap: 12px; width: 100%; padding-bottom: 6px; }
+  .js .site-header.open nav { flex-direction: column; gap: 0; }
+  .js .site-header.open nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
 }
 
 /* text size control */

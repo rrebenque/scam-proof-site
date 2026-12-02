@@ -18,6 +18,11 @@ const scams = defineCollection({
     redFlags: z.array(z.string()).default([]),
     related: z.array(z.string()).default([]),
     sources: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
+    // When the guide's first video went public on YouTube (ISO date-time). Guides whose
+    // videos come from src/data/videos.json get this from there instead.
+    published: z.string().optional(),
+    // Search-result description (120-155 characters). Optional; defaults to the answer.
+    description: z.string().optional(),
     reviewed: z.string(),
   }),
 });

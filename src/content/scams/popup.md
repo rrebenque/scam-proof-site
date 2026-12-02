@@ -25,6 +25,7 @@ sources:
     url: "https://consumer.ftc.gov/consumer-alerts/2025/04/seemingly-urgent-security-messages-could-lead-tech-support-scams"
   - label: "Microsoft Q&A: Can't close window"
     url: "https://learn.microsoft.com/en-us/answers/questions/5890836/can-t-close-window-help"
+description: "A \"virus detected\" pop-up is the scam, not your computer. How tech support scams work, how to close the pop-up and what to do right now."
 reviewed: "2026-11-23"
 ---
 

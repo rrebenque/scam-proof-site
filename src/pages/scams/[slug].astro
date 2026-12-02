@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PrintButton from '../../components/PrintButton.astro';
 import ShareBar from '../../components/ShareBar.astro';
 import ListenButton from '../../components/ListenButton.astro';
-import { videosFor } from '../../lib/videos';
+import { videosFor, publishedFor, videoInfo } from '../../lib/videos';
 
 export async function getStaticPaths() {
   const scams = await getCollection('scams');
@@ -22,6 +22,25 @@ const related = d.related
   .filter((s) => s !== undefined);
 const site = Astro.site!;
 const pageUrl = new URL(`/scams/${entry.id}/`, site).href;
+const description = d.description ?? d.answer;
+const ogImage = new URL(`/og/scams-${entry.id}.png`, site).href;
+// Published = when the guide's first video went public on YouTube.
+const published = publishedFor(entry);
+// The page can't have been modified before it was published.
+const modified = published && Date.parse(published) > Date.parse(d.reviewed) ? published : d.reviewed;
+const videoNodes = [vid.short, vid.long]
+  .filter((id): id is string => !!id)
+  .map((id) => videoInfo(entry, id))
+  .filter((v) => !!v.uploadDate)
+  .map((v) => ({
+    '@type': 'VideoObject',
+    name: (v.title ?? d.title).replace(/\s*#shorts$/i, ''),
+    description: d.answer,
+    thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+    uploadDate: v.uploadDate,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+    contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+  }));
 const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -29,16 +48,28 @@ const article = {
   description: `${d.answer} ${d.rightMove}`,
   url: pageUrl,
   mainEntityOfPage: pageUrl,
-  dateModified: d.reviewed,
+  image: ogImage,
+  ...(published ? { datePublished: published } : {}),
+  dateModified: modified,
   inLanguage: 'en',
   author: { '@id': new URL('/#org', site).href },
   publisher: { '@id': new URL('/#org', site).href },
   isPartOf: { '@id': new URL('/#site', site).href },
-  about: d.title,
+  about: { '@type': 'Thing', name: d.title },
   citation: d.sources.map((x) => ({ '@type': 'CreativeWork', name: x.label, url: x.url })),
+  ...(videoNodes.length ? { video: videoNodes } : {}),
+};
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', site).href },
+    { '@type': 'ListItem', position: 2, name: 'Scam guides', item: new URL('/scams/', site).href },
+    { '@type': 'ListItem', position: 3, name: d.title, item: pageUrl },
+  ],
 };
 ---
-<Base title={d.pageTitle} description={d.answer} schema={article}>
+<Base title={d.pageTitle} description={description} schema={[article, breadcrumb]}>
   <div class="page">
     <p class="crumb"><a href="/scams/">All scam guides</a></p>
     <ul class="chips">
@@ -46,17 +77,16 @@ const article = {
     </ul>
     <h1>{d.pageTitle}</h1>
     <p class="answer">{d.answer}</p>
+    <p class="now"><a href="/been-scammed/">Already clicked, paid or shared details? What to do now</a></p>
 
     <ListenButton />
 
     {vid.short && (
       <div class:list={["video", "wide", { short: isShort }]}>
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${vid.short}`}
-          title={d.title}
-          loading="lazy"
-          allowfullscreen
-        ></iframe>
+        <a class="yt" href={`https://www.youtube.com/watch?v=${vid.short}`} data-yt={vid.short} data-title={d.title}>
+          <img src={`https://i.ytimg.com/vi/${vid.short}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+          <span class="play"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Play video<span class="sr">: {d.title}</span></span>
+        </a>
       </div>
     )}
 
@@ -64,19 +94,17 @@ const article = {
       <section class="longvid wide" aria-labelledby="long-h">
         <h2 id="long-h">Watch the full video</h2>
         <div class="video">
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${vid.long}`}
-            title={`${d.title} (full video)`}
-            loading="lazy"
-            allowfullscreen
-          ></iframe>
+          <a class="yt" href={`https://www.youtube.com/watch?v=${vid.long}`} data-yt={vid.long} data-title={`${d.title} (full video)`}>
+            <img src={`https://i.ytimg.com/vi/${vid.long}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+            <span class="play"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Play the full video<span class="sr">: {d.title}</span></span>
+          </a>
         </div>
       </section>
     )}
 
     {(d.steps.length > 0 || d.redFlags.length > 0) && (
       <section class="scam-side">
-        <img class="slick" src="/img/slick.png" alt="" width="104" height="218" />
+        <img class="slick" src="/img/slick.webp" alt="" width="104" height="218" loading="lazy" />
         {d.steps.length > 0 && (
           <>
             <h2>How the scam works</h2>
@@ -98,7 +126,7 @@ const article = {
     </div>
 
     <div class="mv">
-      <img class="june" src="/img/june.png" alt="" width="64" height="173" />
+      <img class="june" src="/img/june.webp" alt="" width="64" height="173" loading="lazy" />
       <section class="move">
         <strong>The right move</strong>
         {d.rightMove}
@@ -135,6 +163,22 @@ const article = {
   </div>
 </Base>
 
+<script is:inline>
+  // Load the YouTube player only when someone presses play (saves about 1 MB per page).
+  document.querySelectorAll('a.yt').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1';
+      f.title = a.dataset.title;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      a.replaceWith(f);
+      f.focus();
+    });
+  });
+</script>
+
 <style>
   .crumb { margin: 0 0 18px; font-weight: 700; }
   .answer { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.3; margin: 16px 0 28px; }
@@ -145,6 +189,12 @@ const article = {
   .longvid h2 { margin: 0 0 12px; font-size: 1.4rem; }
   .longvid .video { margin: 0; }
   .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 14px; }
+  .yt { position: absolute; inset: 0; display: block; border-radius: 14px; overflow: hidden; background: #000; }
+  .yt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; min-height: 52px; border-radius: 999px; background: var(--red-ink); color: #fff; font-weight: 700; font-size: 1.05rem; white-space: nowrap; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  .yt:hover .play, .yt:focus-visible .play { background: var(--ink); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .now { font-weight: 700; margin: -14px 0 24px; }
 
   .slick { display: none; }
   .mv { position: relative; margin-top: 8px; }

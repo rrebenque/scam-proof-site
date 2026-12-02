@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 
 const latest = (await getCollection('scams')).sort((a, b) => b.data.episode - a.data.episode).slice(0, 3);
 ---
-<Base title="Scam-Proof Money">
+<Base title="Scam-Proof Money: Plain-Language Scam Guides and What To Do">
   <div class="band">
     <div class="wrap hero">
       <div class="hero-copy">
@@ -33,13 +33,13 @@ const latest = (await getCollection('scams')).sort((a, b) => b.data.episode - a.
                 <span class="pill pill-red">Scam example</span>
                 <p class="from">State Toll Svcs</p>
                 <p class="bubble">Your toll balance of $6.99 is overdue. Pay today to avoid a late fee. <span class="fake-link">tolls-pay-now.com</span></p>
-                <img class="char" src="/img/slick.png" alt="Slick, the scammer character, flexing" width="143" height="300" />
+                <img class="char" src="/img/slick.webp" alt="Slick, the scammer character, flexing" width="143" height="300" />
               </div>
               <div class="state" id="state-safe" hidden>
                 <span class="pill pill-green">The right move</span>
                 <p class="move-big">Don't tap the link.</p>
                 <p class="move-text">Open your real toll app yourself. Then forward the text to 7726.</p>
-                <img class="char" src="/img/june.png" alt="Grandma June, smiling" width="110" height="298" />
+                <img class="char" src="/img/june.webp" loading="lazy" alt="Grandma June, smiling" width="110" height="298" />
               </div>
             </div>
           </div>
@@ -183,7 +183,7 @@ const latest = (await getCollection('scams')).sort((a, b) => b.data.episode - a.
 
   .rewind { margin-top: 22px; display: inline-flex; align-items: center; gap: 12px; font: inherit; font-family: var(--display); font-weight: 700; font-size: 1.25rem; min-height: 52px; padding: 12px 26px; border-radius: 999px; border: 3px solid #fff; background: #fff; color: var(--navy); cursor: pointer; }
   .rewind:hover { background: var(--navy); color: #fff; }
-  .demo-note { margin: 12px 0 0; color: #c7d3df; font-size: 1rem; text-align: center; }
+  .demo-note { margin: 12px 0 0; color: #eef2f6; font-size: 1.05rem; text-align: center; }
 
   .alert { background: var(--red-ink); color: #fff; font-weight: 700; }
   .alert .wrap { padding-top: 16px; padding-bottom: 16px; }
