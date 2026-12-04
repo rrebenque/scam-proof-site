@@ -114,7 +114,9 @@
       "kind": "long",
       "id": "RCZBPhcVX34",
       "scheduled": "2026-12-05",
-      "live": false
+      "live": true,
+      "title": "\"Is This You in This Video?\" Scam: How Hacked Friends' Accounts Steal Your Password (and What to Do)",
+      "published": "2026-12-04T19:28:26.523Z"
     },
     {
       "guide": "hmrc-refund",
