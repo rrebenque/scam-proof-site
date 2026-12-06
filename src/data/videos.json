@@ -198,6 +198,13 @@
       "id": "pw0Q18-Alg4",
       "scheduled": "2026-12-13",
       "live": false
+    },
+    {
+      "guide": "phone-security-settings",
+      "kind": "long",
+      "id": "rRkckZccEts",
+      "scheduled": "2026-12-14",
+      "live": false
     }
   ]
 }
