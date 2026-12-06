@@ -136,6 +136,21 @@ export const groups: { name: string; items: Question[] }[] = [
         a: 'Yes. In a SIM swap, a scammer talks your phone company into moving your number to their SIM, then catches your sign-in codes. Call your phone company and add a PIN or password to your account.',
         guide: 'sim-swap',
       },
+      {
+        q: 'Can a public USB charger steal my data?',
+        a: 'Mostly a myth. Researchers have shown it can work in tests, but no confirmed real attacks have been found. If a charger asks to allow access to your data, tap Don\'t allow, or use your own plug or a power bank.',
+        guide: 'juice-jacking',
+      },
+      {
+        q: 'Is it dangerous to say "yes" when a caller asks "Can you hear me?"',
+        a: 'There\'s little proof a recorded "yes" gets used for charges. The danger is what comes next: pitches and requests for your card number. Let unknown numbers go to voicemail, and if one gets through, hang up.',
+        guide: 'can-you-hear-me',
+      },
+      {
+        q: 'Which phone settings protect me from scammers?',
+        a: 'Silence unknown callers, turn on automatic updates, add two-step login to your email and bank, and use a six-digit screen lock.',
+        guide: 'phone-security-settings',
+      },
     ],
   },
 ];
