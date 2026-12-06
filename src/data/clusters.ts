@@ -34,7 +34,7 @@ export const clusters: Cluster[] = [
   {
     id: 'fake-companies',
     name: 'Fake bank, store and tech support calls',
-    guides: ['safe-account', 'amazon-call', 'popup', 'paypal-invoice'],
+    guides: ['safe-account', 'amazon-call', 'popup', 'paypal-invoice', 'can-you-hear-me'],
     pages: [{ href: '/what-scammers-say/', label: 'What scammers say, and what to say back' }],
   },
   {
@@ -52,7 +52,7 @@ export const clusters: Cluster[] = [
   {
     id: 'card-phone',
     name: 'Card and phone number theft',
-    guides: ['skimmers', 'sim-swap', 'qr-meter'],
+    guides: ['skimmers', 'sim-swap', 'qr-meter', 'juice-jacking', 'phone-security-settings'],
     pages: [{ href: '/phone-checklist/', label: 'Scam-proof a phone in 10 minutes' }],
   },
 ];

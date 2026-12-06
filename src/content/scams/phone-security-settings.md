@@ -17,6 +17,8 @@ redFlags:
   - "Apps you don't remember installing"
 related: ["sim-swap", "can-you-hear-me", "juice-jacking"]
 sources:
+  - label: "The Spokesman-Review: Americans lost a record $15.9 billion to scams in 2025, FTC says"
+    url: "https://www.spokesman.com/stories/2026/apr/03/americans-lost-a-record-159-billion-to-scams-in-20"
   - label: "FTC: How to protect your phone from hackers (lock it, update it automatically)"
     url: "https://consumer.ftc.gov/articles/how-protect-your-phone-hackers"
   - label: "FTC Consumer Alert: Five ways to keep scammers and hackers away (two-factor authentication)"
@@ -38,7 +40,7 @@ reviewed: "2026-12-06"
 
 Americans reported losing a record of nearly $16 billion to fraud in 2025, and much of it started with a call, a text or a stolen login. Your phone already has strong protections built in. Most of them are simply switched off.
 
-## The four settings
+## Which four phone settings should I turn on?
 
 **1. Silence unknown callers.** On an iPhone, open Settings, find Phone and turn on the option to silence (or screen) unknown callers. On most Android phones, open the Phone app's settings and turn on caller ID and spam protection. Do the same for texts by filtering unknown senders. Expecting a call from a new number, like a doctor's office? Switch it off for that day.
 
