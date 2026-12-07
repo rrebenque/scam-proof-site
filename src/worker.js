@@ -35,6 +35,13 @@ export default {
       }
     }
 
+    // Not found: some Facebook apps glue the next word of a post onto a link
+    // (e.g. /scams/zelle/What's). Send the visitor to the nearest real page above it.
+    if (res.status === 404 && (request.method === 'GET' || request.method === 'HEAD')) {
+      const parent = await nearestPage(url, env);
+      if (parent) return withHeaders(new Response(null, { status: 301, headers: { Location: parent + url.search } }));
+    }
+
     const out = new Response(res.body, res);
     // Brand images (logo) may be loaded by other sites' tools, e.g. the AdSense consent-message editor.
     if (url.pathname.startsWith('/brand/')) out.headers.set('Access-Control-Allow-Origin', '*');
@@ -45,6 +52,18 @@ export default {
     return withHeaders(out);
   },
 };
+
+// Walks up the path (/scams/zelle/What's -> /scams/zelle/) and returns the first
+// existing page, or null. Stops before the home page so real 404s still show.
+async function nearestPage(url, env) {
+  const parts = url.pathname.split('/').filter(Boolean);
+  for (let n = parts.length - 1; n >= 1; n--) {
+    const path = `/${parts.slice(0, n).join('/')}/`;
+    const r = await env.ASSETS.fetch(new Request(new URL(path, url.origin)));
+    if (r.status === 200) return path;
+  }
+  return null;
+}
 
 function withHeaders(res) {
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
