@@ -32,22 +32,53 @@ sources:
     url: "https://www.qut.edu.au/news/realfocus/its-tax-time-and-scammers-are-targeting-your-mygov-account.-heres-how-to-stay-safe"
   - label: "Services Australia: Help if a scam or identity theft has affected you"
     url: "https://www.servicesaustralia.gov.au/help-if-scam-or-identity-theft-has-affected-you"
-reviewed: "2026-11-23"
+reviewed: "2026-12-08"
 ---
 
 The ACMA says myGov will never send you an email or SMS with a link. myGov does send messages to say you have something new in your myGov Inbox, but they never include a link to sign in. Scammers copy those messages with lines like "You have a new message in your myGov inbox – click here to view."
 
 If a scammer gets your sign-in details, they can sign in to your real myGov account and change your bank details, so refunds from the ATO or other linked services go to them.
 
+## What do fake myGov messages look like?
+
+According to myGov and the ACMA, the warning signs are a message that:
+
+- Includes a link, button, QR code or attachment
+- Promises a refund or tax repayment, or says you must update your details
+- Asks for your myGov username, password or the code sent to your phone
+- Asks for bank details or other personal information, or for money
+- Uses urgent language, like "act now" or "your account will be suspended"
+- Uses government logos or mentions the ATO or Medicare to look official
+
+The link leads to a fake sign-in page that looks just like myGov.
+
+## What does the real myGov do?
+
+myGov says that when it contacts you, it will never ask you to reply with your personal information or sign-in details. It will only ever ask you to sign in yourself, using the official myGov app or by typing my.gov.au into your browser. The ATO, too, says it will never send an unexpected message with a link claiming to be from the ATO.
+
+## Why do these scams peak at tax time?
+
+Many people are expecting a tax refund from July onwards, so a message about one doesn't seem strange. Scamwatch, the ATO and Victoria Police all issue tax-time warnings about fake myGov and ATO messages. But they arrive all year round.
+
 ## What should I do with a myGov email or text that has a link?
 
-- Don't click the link, button or QR code, and don't reply.
-- Sign in to myGov yourself, in the official myGov app or by typing my.gov.au into your browser.
+- Don't click the link, button or QR code, and don't reply. myGov says it's important not to reply at all.
+- Sign in to myGov yourself, in the official myGov app or by typing my.gov.au into your browser. Anything real will be in your myGov Inbox.
 - Email the scam to reportascam@servicesaustralia.gov.au, or report it at scamwatch.gov.au.
+- If it claims to be from the ATO and you're unsure, check in the ATO app or website, or call the ATO on 1800 008 540, as Scamwatch advises.
+
+## How can I protect my myGov account?
+
+- Only ever sign in through the myGov app or by typing my.gov.au.
+- Never share the code sent to your phone, even with someone who says they're from myGov, Services Australia or the ATO.
+- Use a strong password that you don't use anywhere else.
+- Check the bank details in your linked services from time to time, so you'd notice a change.
 
 ## What if I already entered my myGov details?
 
 - Sign in to myGov yourself and change your password, then check your contact and bank details.
-- Call the Services Australia Scams and Identity Theft Helpdesk. Find the number on Services Australia's "Help if a scam or identity theft has affected you" page.
+- Call the Services Australia Scams and Identity Theft Helpdesk. The ACMA lists the number as 1800 941 126.
+- If the message claimed to be from the ATO, call the ATO on 1800 008 540 so it can help protect your tax account.
 - If you gave bank details or sent money, call your bank now.
+- For free help securing your identity, contact IDCARE on 1800 595 160.
 - See [I've been scammed](/been-scammed/) for the other steps.
