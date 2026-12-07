@@ -28,10 +28,20 @@ sources:
   - label: "AARP: How to spot and avoid credit card skimmers"
     url: "https://www.aarp.org/money/scams-fraud/info-2024/credit-card-skimmers.html"
 description: "Skimmers hide at gas pumps, ATMs and self-checkouts. How to spot a tampered card reader and what to do if you suspect one."
-reviewed: "2026-11-23"
+reviewed: "2026-12-08"
 ---
 
-AARP reports the FBI's estimate that skimming costs more than $1 billion a year. Skimmers are built to look like part of the machine, so the checks below are about touch and comparison, not just looking.
+AARP reports the FBI's estimate that skimming costs more than $1 billion a year. The U.S. Secret Service says the skimming cases it investigated in a single year caused more than $115 million in losses and led to over 350 arrests. Skimmers are built to look like part of the machine, so the checks below are about touch and comparison, not just looking.
+
+## What is a card skimmer?
+
+A small device criminals attach to a card reader to copy your card details as you pay. Some also catch your PIN, with a fake keypad on top of the real one. The Secret Service says the stolen data is copied onto blank cards for cash withdrawals and purchases, or sold to other criminals.
+
+There are a few kinds:
+
+- **Overlays** that sit on top of a card reader or keypad, common at gas pumps and store checkouts
+- **Deep-insert skimmers** hidden inside an ATM's card slot, which the Secret Service says are usually hard to see from outside
+- **Internal skimmers** fitted inside gas pumps, which is why stations use security seals on the pump panel
 
 ## How do I spot a skimmer at a gas pump?
 
@@ -43,20 +53,35 @@ AARP reports the FBI's estimate that skimming costs more than $1 billion a year.
 ## How do I spot a skimmer at an ATM?
 
 - Pull gently on the card slot and look for anything stuck on.
+- Look for loose parts, broken lights, a raised PIN pad or odd stickers, which the Secret Service lists as warning signs.
 - Cover the keypad with your other hand while you type your PIN.
-- An ATM inside a bank branch is harder to tamper with.
+- An ATM inside a bank branch is harder to tamper with. The Secret Service also suggests machines in camera-monitored areas or near drive-up windows.
 - If your card gets stuck, call your bank from where you are.
 
 ## How do I spot a skimmer at a self-checkout?
 
-- Card terminals can have an overlay that sits on top of the real one. The U.S. Secret Service suggests pulling on the corners.
+- Card terminals can have an overlay that sits on top of the real one. The U.S. Secret Service suggests gently pulling on the corners and the cover around the keypad. If anything feels loose, don't use it.
+- Compare it with the terminal at the next checkout.
 
 ## Does tapping my card protect me from skimmers?
 
-Tapping your card, or paying with your phone's wallet, means a skimmer can't read your card's magnetic stripe.
+Tapping your card, or paying with your phone's wallet, means a skimmer can't read your card's magnetic stripe. The Secret Service suggests using tap-to-pay or the chip instead of swiping, and choosing credit rather than debit at store terminals, because credit cards have stronger protection if something goes wrong.
+
+## Why credit is safer than debit for card readers
+
+In the US, the FTC says your liability for unauthorized credit card charges is capped at $50. A debit card is tied straight to your bank account, and how much you could lose depends on how fast you report it:
+
+- Reported before any charges: $0
+- Within 2 business days of learning about it: up to $50
+- Within 60 days of your statement being sent: up to $500
+- After that: possibly all the money taken
+
+So check your statements often, and report anything strange right away.
 
 ## What if my card was skimmed?
 
-- Call your card company or bank straight away.
-- In the US, the FTC says your liability for a credit card is capped at $50. For a debit card, it depends on how fast you report it.
+- Call your card company or bank straight away, using the number on the back of the card. Ask for a new card, and a new PIN if it's a debit card.
+- Follow up in writing, as the FTC advises, and keep a copy. Dispute any charges you don't recognise.
+- Keep an eye on your account for the next few months.
+- Report it to the store or gas station, and to local police. The Secret Service also suggests filing a fraud affidavit with your bank.
 - Go to [I've been scammed](/been-scammed/) for where to report.
