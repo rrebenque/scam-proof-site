@@ -39,7 +39,7 @@ Very. When the FTC looked at a year of reports (July 2020 to June 2021), about o
 
 ## How does the fake Amazon charge call work?
 
-1. A recorded call or text says there's a big, suspicious charge on your account, often for an expensive phone or laptop.
+1. A recorded call or text says there's a big, suspicious charge on your account, like the $1,499 in the FTC's recording.
 2. It tells you to press 1 or call a number to cancel it.
 3. A friendly "Amazon agent" offers to help. They may ask you to install software so they can "fix" your account, read them a code, or buy gift cards to "verify" a refund.
 4. In the bigger version, the FTC says the caller spins a story that your identity or Social Security number was used for fraud, threatens arrest, and ends with you moving money out of your bank or retirement account "to protect it".
