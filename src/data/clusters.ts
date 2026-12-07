@@ -4,7 +4,9 @@
 // Add every new guide to one group.
 export interface Cluster {
   id: string;
+  slug: string; // topic page: /topics/<slug>/
   name: string;
+  intro: string; // one or two plain sentences for the topic page; no facts beyond the guides
   guides: string[];
   pages: { href: string; label: string }[];
 }
@@ -12,12 +14,16 @@ export interface Cluster {
 export const clusters: Cluster[] = [
   {
     id: 'family',
+    slug: 'family-and-friends',
+    intro: "Scammers pretend to be someone you love: a child with a new number, a relative in trouble, or a friend whose account was hacked. These guides show the tricks and how to check who you're really talking to.",
     name: 'Fake family and friends',
     guides: ['hi-mum', 'voice-clone', 'safe-word', 'is-this-you'],
     pages: [{ href: '/family-kit/', label: 'Family Protection Kit (free printables)' }],
   },
   {
     id: 'texts',
+    slug: 'texts-about-bills-and-deliveries',
+    intro: 'Texts about unpaid tolls, parcels on hold and parking fees push you to tap a link and pay a small amount. These guides show the giveaways and where to check instead.',
     name: 'Scam texts about bills and deliveries',
     guides: ['toll-text', 'parcel-redelivery-fee', 'qr-meter'],
     pages: [
@@ -27,34 +33,83 @@ export const clusters: Cluster[] = [
   },
   {
     id: 'payments',
+    slug: 'payments-scammers-ask-for',
+    intro: "How someone asks you to pay can tell you it's a scam. These guides cover the payment methods scammers prefer, and the payment tricks that catch buyers and sellers.",
     name: 'Payments scammers ask for',
     guides: ['pay-methods', 'zelle', 'overpay', 'paypal-invoice'],
     pages: [{ href: '/how-to-pay-safely/', label: 'Which payments protect you' }],
   },
   {
     id: 'fake-companies',
+    slug: 'fake-bank-store-and-tech-support',
+    intro: 'Calls, pop-ups and invoices that look like they come from your bank, a big store or tech support. These guides show how the fake ones work and how to reach the real company yourself.',
     name: 'Fake bank, store and tech support calls',
     guides: ['safe-account', 'amazon-call', 'popup', 'paypal-invoice', 'can-you-hear-me'],
     pages: [{ href: '/what-scammers-say/', label: 'What scammers say, and what to say back' }],
   },
   {
     id: 'government',
+    slug: 'fake-tax-office-and-government',
+    intro: 'Messages that claim to be from a tax office or government service, offering a refund or threatening a penalty. These guides show what the real agencies never do.',
     name: 'Fake tax office and government messages',
     guides: ['hmrc-refund', 'cra-call', 'mygov-email'],
     pages: [{ href: '/what-scammers-say/', label: 'What scammers say, and what to say back' }],
   },
   {
     id: 'romance-money',
+    slug: 'romance-investment-and-job-scams',
+    intro: 'Scams that build trust slowly: an online match, a friendly wrong-number text, or an easy job offer. These guides show the signs before money changes hands.',
     name: 'Romance, investment and job scams',
     guides: ['pig-butchering', 'romance-red-flags', 'likes'],
     pages: [{ href: '/help-someone-scammed/', label: 'Help someone who was scammed' }],
   },
   {
     id: 'card-phone',
+    slug: 'card-and-phone-number-theft',
+    intro: 'Ways scammers get hold of your card details or your phone number, and the simple settings and habits that stop them.',
     name: 'Card and phone number theft',
     guides: ['skimmers', 'sim-swap', 'qr-meter', 'juice-jacking', 'phone-security-settings'],
     pages: [{ href: '/phone-checklist/', label: 'Scam-proof a phone in 10 minutes' }],
   },
 ];
 
+// How the scam usually reaches you, for the filter on /scams/. A guide can have several.
+export const channels = [
+  { id: 'text', label: 'Text or chat' },
+  { id: 'call', label: 'Phone call' },
+  { id: 'email', label: 'Email' },
+  { id: 'online', label: 'Website, app or social media' },
+  { id: 'in-person', label: 'In person' },
+] as const;
+export type ChannelId = (typeof channels)[number]['id'];
+
+export const guideChannels: Record<string, ChannelId[]> = {
+  'amazon-call': ['call'],
+  'can-you-hear-me': ['call'],
+  'cra-call': ['call'],
+  'hi-mum': ['text'],
+  'hmrc-refund': ['text', 'email'],
+  'is-this-you': ['online', 'text'],
+  'juice-jacking': ['in-person'],
+  likes: ['text', 'online'],
+  'mygov-email': ['email', 'text'],
+  overpay: ['online'],
+  'parcel-redelivery-fee': ['text'],
+  'pay-methods': ['call', 'text', 'email', 'online'],
+  'paypal-invoice': ['email'],
+  'phone-security-settings': ['call', 'text'],
+  'pig-butchering': ['text', 'online'],
+  popup: ['online'],
+  'qr-meter': ['in-person'],
+  'romance-red-flags': ['online'],
+  'safe-account': ['call', 'text'],
+  'safe-word': ['call'],
+  'sim-swap': [], // the scammer calls your phone company, not you: shown under "Any way" only
+  skimmers: ['in-person'],
+  'toll-text': ['text'],
+  'voice-clone': ['call'],
+  zelle: ['online'],
+};
+
+export const clusterBySlug = (slug: string) => clusters.find((c) => c.slug === slug);
 export const clustersFor = (guide: string) => clusters.filter((c) => c.guides.includes(guide));

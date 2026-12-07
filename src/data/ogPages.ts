@@ -7,6 +7,8 @@ export const ogPages: Record<string, Card> = {
   '/questions/': { kicker: 'Quick answers', title: 'Is it a scam? Quick answers to the questions people ask most', pill: 'Free · scamproofmoney.com', who: 'june' },
   '/examples/': { kicker: 'Scam text examples', title: 'Real-looking scam texts, with every warning sign marked', pill: 'Learn to spot them', who: 'slick' },
   '/check/': { kicker: 'Is it a scam?', title: 'Answer 3 quick questions about a message or call', pill: 'Free scam checker', who: 'june' },
+  '/already-clicked/': { kicker: 'Right now', title: 'Just clicked, paid or shared something? Do this now', pill: 'First steps, free', who: 'june' },
+  '/tools/': { kicker: 'Help and tools', title: 'Every free scam help page and tool in one place', pill: 'Free · scamproofmoney.com', who: 'june' },
   '/been-scammed/': { kicker: 'Help after a scam', title: "I've been scammed. What now?", pill: 'First steps, by country', who: 'june' },
   '/help-someone-scammed/': { kicker: 'Help after a scam', title: 'Someone I love got scammed. How can I help?', pill: 'What to say, what to do', who: 'june' },
   '/red-flags/': { kicker: 'Warning signs', title: 'Scam warning signs, grouped by what scammers do', pill: 'Free · scamproofmoney.com', who: 'slick' },

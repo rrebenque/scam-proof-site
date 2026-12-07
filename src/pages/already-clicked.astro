@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import { countries, situations, sources } from '../data/countries';
+import { countryLinks } from '../data/tools';
+
+// First aid for the moment right after a mistake: pick what happened, see only those steps.
+// Steps and agencies come from src/data/countries.ts (shared with /been-scammed/ and the country pages).
+const countryPage: Record<string, string> = { us: '/us/', uk: '/uk/', ca: '/canada/', au: '/australia/' };
+---
+<Base title="Just clicked, paid or shared something? Do this now" description="Clicked a scam link, gave a code, paid a scammer or let someone into your computer? Pick what happened and get the first steps for that, by country.">
+  <div class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/tools/">Help and tools</a></li><li aria-current="page">Just clicked, paid or shared?</li></ol>
+    </nav>
+    <h1>Just clicked, paid or shared something? Do this now.</h1>
+    <p class="lead">Take a breath. It can happen to anyone, and acting quickly helps.</p>
+
+    <div class="move first">
+      <strong>First, whatever happened</strong>
+      Stop all contact. Don't reply, don't call back, and don't send any more money or information, even if they threaten you or promise a refund.
+    </div>
+
+    <h2 id="what-h">What happened?</h2>
+    <p class="hint">Pick the one that fits best. You can pick another after.</p>
+    <div class="choices" role="group" aria-labelledby="what-h">
+      {situations.map((s) => (
+        <button type="button" class="choice" data-pick={s.id} aria-pressed="false" aria-controls={`s-${s.id}`}>{s.label}</button>
+      ))}
+    </div>
+
+    {situations.map((s) => (
+      <section class="steps-box" id={`s-${s.id}`} data-situation={s.id} hidden tabindex="-1" aria-labelledby={`sh-${s.id}`}>
+        <h2 id={`sh-${s.id}`}>{s.label}: do this next</h2>
+        <ol class="do">
+          {s.steps.filter((st) => !st.countries).map((st) => <li>{st.text}</li>)}
+        </ol>
+        {s.steps.some((st) => st.countries) && (
+          <>
+            <p class="cn">If you live in:</p>
+            <ul class="plain">
+              {s.steps.filter((st) => st.countries).map((st) => (
+                <li><strong>{st.countries!.map((c) => countries.find((x) => x.id === c)?.name).join(', ')}:</strong> {st.text}</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+    ))}
+
+    <h2>Then report it</h2>
+    <p>Reporting is worth doing even if you lost nothing: it helps stop the scammer reaching others.</p>
+    <div class="cards">
+      {countries.map((c) => (
+        <div class="card">
+          <h3><a href={countryPage[c.id]}>{c.name}</a></h3>
+          <p>{c.agencies[0].url ? <a href={c.agencies[0].url} rel="noopener">{c.agencies[0].name}</a> : c.agencies[0].name}. {c.agencies[0].note}</p>
+        </div>
+      ))}
+    </div>
+    <p>Every agency and phone number, step by step: <a href="/been-scammed/">I've been scammed: what now?</a></p>
+
+    <h2>Watch for the second scam</h2>
+    <p>After a scam, other scammers may offer to get your money back for a fee, or pretend to be a fraud investigator. Don't pay anyone who contacts you offering this.</p>
+
+    <p class="sheet">Helping someone else through this? Read <a href="/help-someone-scammed/">how to help someone who was scammed</a>.</p>
+
+    <p class="meta">
+      General first steps only. We can't promise you'll get your money back, but acting within hours gives you the best chance.
+      Agency names and numbers change, so confirm them on the agency's own website. Where to report, by country:
+      {countryLinks.map((c, i) => <>{i > 0 && ', '}<a href={c.href}>{c.label}</a></>)}.
+    </p>
+
+    <h2>Sources</h2>
+    <ul class="plain sources">
+      {sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
+      <li><a href="https://consumer.ftc.gov/articles/what-do-if-you-were-scammed" rel="noopener">FTC: What to do if you were scammed (if you gave a scammer access to your computer or phone)</a></li>
+    </ul>
+
+    <noscript>
+      <style>[hidden] { display: block !important; } .hint, .choices { display: none; }</style>
+    </noscript>
+  </div>
+</Base>
+
+<style>
+  .first { margin: 8px 0 8px; }
+  .hint { color: var(--muted); margin-top: -6px; }
+  .choices { display: grid; gap: 10px; max-width: var(--measure); margin: 12px 0 8px; }
+  .choice { text-align: left; font: inherit; font-weight: 700; font-size: 1.1rem; min-height: 60px; padding: 14px 20px; border-radius: 14px; border: 2px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+  .choice:hover { background: var(--mist); }
+  .choice[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .steps-box { margin: 20px 0 8px; padding: 20px 24px; border-left: 8px solid var(--green); background: var(--mist); border-radius: 0 14px 14px 0; max-width: var(--measure); }
+  .steps-box h2 { margin-top: 0; font-size: 1.4rem; }
+  .do { margin: 0; padding-left: 1.4em; }
+  .do li { margin-bottom: 10px; }
+  .cn { font-weight: 700; margin: 14px 0 6px; }
+  .sources li { overflow-wrap: anywhere; }
+</style>
+
+<script>
+  const btns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-pick]'));
+  const ids = btns.map((b) => b.dataset.pick || '');
+  function show(id: string | null, focus: boolean) {
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === id)));
+    document.querySelectorAll<HTMLElement>('[data-situation]').forEach((el) => {
+      el.hidden = el.dataset.situation !== id;
+      if (!el.hidden && focus) el.focus();
+    });
+  }
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const id = b.dataset.pick || null;
+    if (id) history.replaceState(null, '', '#' + id);
+    show(id, true);
+  }));
+  const h = location.hash.replace('#', '');
+  show(ids.includes(h) ? h : null, false);
+</script>

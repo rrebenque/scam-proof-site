@@ -22,6 +22,7 @@ const isShort = d.videoId ? d.videoShort : true;
 const groups = clustersFor(entry.id);
 const moreIds = [...new Set([...d.related, ...groups.flatMap((g) => g.guides)])].filter((id) => id !== entry.id);
 const more = moreIds.map((id) => all.find((s) => s.id === id)).filter((s) => s !== undefined);
+const topic = groups[0]; // a guide's first group is its home in breadcrumbs
 const groupPages = [...new Map(groups.flatMap((g) => g.pages).map((p) => [p.href, p])).values()];
 const countryLinks = [
   { market: 'US', href: '/us/', label: 'United States' },
@@ -75,20 +76,27 @@ const breadcrumb = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', site).href },
     { '@type': 'ListItem', position: 2, name: 'Scam guides', item: new URL('/scams/', site).href },
-    { '@type': 'ListItem', position: 3, name: d.title, item: pageUrl },
+    ...(topic ? [{ '@type': 'ListItem', position: 3, name: topic.name, item: new URL(`/topics/${topic.slug}/`, site).href }] : []),
+    { '@type': 'ListItem', position: topic ? 4 : 3, name: d.title, item: pageUrl },
   ],
 };
 ---
 <Base title={d.pageTitle} description={description} schema={[article, breadcrumb]}>
   <div class="page">
-    <p class="crumb"><a href="/scams/">All scam guides</a></p>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/scams/">Scam guides</a></li>
+        {topic && <li><a href={`/topics/${topic.slug}/`}>{topic.name}</a></li>}
+      </ol>
+    </nav>
     <ul class="chips">
       {d.markets.map((m) => <li class="chip">{m}</li>)}
     </ul>
     <h1>{d.pageTitle}</h1>
     <p class="answer">{d.answer}</p>
     <p class="byline">By <a href="/about/#randy">Randy Rebenque</a> · Last reviewed {d.reviewed}</p>
-    <p class="now"><a href="/been-scammed/">Already clicked, paid or shared details? What to do now</a></p>
+    <p class="now"><a href="/already-clicked/">Already clicked, paid or shared details? What to do now</a></p>
 
     <ListenButton />
 
@@ -150,13 +158,13 @@ const breadcrumb = {
 
     <section class="more" aria-labelledby="more-h">
       <h2 id="more-h">More guides like this</h2>
-      {groups.length > 0 && <p class="group">{groups.map((g) => g.name).join(' · ')}</p>}
+      {groups.length > 0 && <p class="group">{groups.map((g, i) => <>{i > 0 && ' · '}<a href={`/topics/${g.slug}/`}>{g.name}</a></>)}</p>}
       <ul class="plain">
         {more.map((s) => <li><a href={`/scams/${s.id}/`}>{s.data.title}</a></li>)}
         {groupPages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
       </ul>
       <p class="hubs">
-        <a href="/scams/">All scam guides</a> · <a href="/been-scammed/">I've been scammed: what now?</a>
+        <a href="/scams/">All scam guides</a> · <a href="/tools/">Help and tools</a> · <a href="/been-scammed/">I've been scammed: what now?</a>
         {countryLinks.length > 0 && <><br />Where to report in {countryLinks.map((c, i) => <>{i > 0 && ', '}<a href={c.href}>{c.label}</a></>)}</>}
       </p>
     </section>
@@ -170,9 +178,9 @@ const breadcrumb = {
       </>
     )}
 
-    <ShareBar title={d.title} />
+    <ShareBar title={d.title} heading="Send this to someone in your family" blurb="Scammers target people of every age. A quick message could save them thousands." />
 
-    <PrintButton />
+    <p class="keep"><PrintButton /> <span>Print it and keep it by the phone or the computer.</span></p>
 
     <p class="meta">By <a href="/about/#randy">Randy Rebenque</a>, editor. Last reviewed: {d.reviewed}. Applies to: {d.markets.join(', ')}. <a href="/about/#how-we-check">How we check our guides</a></p>
   </div>
@@ -195,7 +203,9 @@ const breadcrumb = {
 </script>
 
 <style>
-  .crumb { margin: 0 0 18px; font-weight: 700; }
+  .keep { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 28px; }
+  .keep :global(.print-btn) { margin-top: 0; }
+  .keep span { color: var(--muted); }
   .answer { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.3; margin: 16px 0 28px; }
 
   .video { position: relative; aspect-ratio: 16 / 9; margin: 8px 0 28px; max-width: 760px; }

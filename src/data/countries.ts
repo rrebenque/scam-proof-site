@@ -89,6 +89,15 @@ export const situations: Situation[] = [
     ],
   },
   {
+    id: 'remote',
+    label: 'I let someone into my computer or phone (remote access)',
+    steps: [
+      { text: 'Turn off the device\'s internet connection (Wi-Fi off, or unplug the cable).' },
+      { text: 'Update your security software, run a scan and delete anything it flags. If you need help, ask the device maker or someone you trust.' },
+      { text: 'Change your passwords from a different device and turn on two-step sign-in. If they could see your banking, call your bank on the number on your card.' },
+    ],
+  },
+  {
     id: 'info',
     label: 'I shared an ID or personal details',
     steps: [

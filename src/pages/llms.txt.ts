@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { clusters } from '../data/clusters';
 import { getCollection } from 'astro:content';
 
 // Plain-text summary of the site for AI assistants (llms.txt convention).
@@ -29,6 +30,10 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Scams in Canada](${u('/canada/')}): where to report and the scams aimed at people in Canada`,
     `- [Scams in Australia](${u('/australia/')}): where to report and the scams aimed at people in Australia`,
     `- [Is it a scam? 3-question checker](${u('/check/')}): answer three questions about a message or call`,
+    `- [Just clicked, paid or shared something?](${u('/already-clicked/')}): first steps for what happened (clicked a link, gave a code, paid by card, transfer, gift card or crypto, gave remote access, shared ID details)`,
+    `- [Help and tools](${u('/tools/')}): every help page and tool, grouped`,
+    `- [Types of scam](${u('/topics/')}): the guides grouped by type of scam`,
+    ...clusters.map((c) => `- [${c.name}](${u(`/topics/${c.slug}/`)}): ${c.intro}`),
     `- [I've been scammed: what now?](${u('/been-scammed/')}): first steps and where to report in the US, UK, Canada and Australia`,
     `- [Help someone who was scammed](${u('/help-someone-scammed/')})`,
     `- [Warning signs](${u('/red-flags/')}): red flags grouped by what the scammer is doing`,

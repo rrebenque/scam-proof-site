@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { toolGroups, countryLinks } from '../data/tools';
+import { clusters } from '../data/clusters';
+---
+<Base title="Help and tools" description="Every free help page and tool on Scam-Proof Money in one place: check a message, learn the warning signs, protect your family, and what to do after a scam.">
+  <div class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li aria-current="page">Help and tools</li></ol>
+    </nav>
+    <h1>Help and tools</h1>
+    <p class="lead">Everything on the site that isn't a single scam guide, sorted by what you need right now. All free.</p>
+
+    {toolGroups.map((g) => (
+      <section aria-labelledby={`tg-${g.id}`}>
+        <h2 id={`tg-${g.id}`}>{g.name}</h2>
+        <ul class="more">
+          {g.links.map((l) => <li><a href={l.href}><strong>{l.label}</strong><span>{l.blurb}</span></a></li>)}
+        </ul>
+        {g.id === 'after' && (
+          <p class="by-country"><strong>Where to report, by country:</strong> {countryLinks.map((c, i) => <>{i > 0 && ' · '}<a href={c.href}>{c.label}</a></>)}</p>
+        )}
+      </section>
+    ))}
+
+    <h2>Scam guides by type</h2>
+    <ul class="plain">
+      {clusters.map((c) => <li><a href={`/topics/${c.slug}/`}>{c.name}</a></li>)}
+    </ul>
+    <p><a href="/scams/"><strong>All scam guides</strong></a></p>
+  </div>
+</Base>
+
+<style>
+  .more { list-style: none; padding: 0; margin: 12px 0 8px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .more a { display: grid; gap: 4px; height: 100%; padding: 16px 18px; border: 2px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); background: #fff; }
+  .more a:hover, .more a:focus-visible { border-color: var(--navy); }
+  .more strong { color: var(--navy); font-size: 1.1rem; text-decoration: underline; text-decoration-thickness: 2px; }
+  .more span { color: var(--muted); }
+  .by-country { margin-top: 12px; }
+  section { margin-bottom: 12px; }
+</style>

@@ -2,7 +2,17 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-const latest = (await getCollection('scams')).sort((a, b) => b.data.episode - a.data.episode).slice(0, 3);
+import { publishedFor } from '../lib/videos';
+import { clusters } from '../data/clusters';
+
+// Newest guides = the guides whose videos went public most recently (guides for
+// videos that aren't out yet don't show here until their video is live).
+const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const latest = (await getCollection('scams'))
+  .map((s) => ({ s, pub: publishedFor(s) }))
+  .filter((x) => x.pub)
+  .sort((a, b) => Date.parse(b.pub!) - Date.parse(a.pub!))
+  .slice(0, 4);
 ---
 <Base title="Scam-Proof Money: Plain-Language Scam Guides and What To Do">
   <div class="band">
@@ -56,17 +66,17 @@ const latest = (await getCollection('scams')).sort((a, b) => b.data.episode - a.
   <div class="alert">
     <div class="wrap">
       Already lost money? Stop contact, then call your bank using the number on your card.{' '}
-      <a href="/been-scammed/">Get step-by-step help</a>
+      <a href="/already-clicked/">What to do right now</a>
     </div>
   </div>
 
   <div class="wrap section first">
-    <h2>Latest scam guides</h2>
-    <p class="sub">Each one lists its sources and the date we last reviewed it.</p>
+    <h2>Newest guides</h2>
+    <p class="sub">Added as each new video comes out. Every guide lists its sources and the date we last reviewed it.</p>
     <ul class="guide-list">
-      {latest.map((s) => (
+      {latest.map(({ s, pub }) => (
         <li>
-          <span class="g-ep">Episode {s.data.episode}</span>
+          <span class="g-ep">{fmt(pub!)}</span>
           <div class="g-main">
             <a href={`/scams/${s.id}/`} class="g-title">{s.data.title}</a>
             <p class="g-move"><strong>Right move:</strong> {s.data.rightMove}</p>
@@ -76,6 +86,13 @@ const latest = (await getCollection('scams')).sort((a, b) => b.data.episode - a.
       ))}
     </ul>
     <p><a href="/scams/"><strong>See all scam guides</strong></a></p>
+  </div>
+
+  <div class="wrap section">
+    <h2>Browse by type of scam</h2>
+    <ul class="topics">
+      {clusters.map((c) => <li><a href={`/topics/${c.slug}/`}>{c.name}</a></li>)}
+    </ul>
   </div>
 
   <div class="wrap section">
@@ -113,6 +130,7 @@ const latest = (await getCollection('scams')).sort((a, b) => b.data.episode - a.
       <li><a href="/watch/"><strong>Watch our videos</strong><span>Every episode, with its written guide.</span></a></li>
       <li><a href="/glossary/"><strong>Scam words explained</strong><span>Phishing, spoofing and more, in plain English.</span></a></li>
     </ul>
+    <p><a href="/tools/"><strong>See all help and tools</strong></a></p>
   </div>
 
   <div class="wrap section last">
@@ -127,6 +145,9 @@ const latest = (await getCollection('scams')).sort((a, b) => b.data.episode - a.
 </Base>
 
 <style>
+  .topics { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .topics a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; border: 2px solid var(--navy); border-radius: 999px; font-weight: 700; color: var(--navy); text-decoration: none; background: #fff; }
+  .topics a:hover, .topics a:focus-visible { background: var(--navy); color: #fff; }
   .band { background: var(--navy); color: #fff; }
   .band h1 { color: #fff; }
   .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 64px; }

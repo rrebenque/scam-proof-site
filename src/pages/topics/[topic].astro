@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { clusters, clusterBySlug } from '../../data/clusters';
+
+// One page per type of scam (the groups in src/data/clusters.ts): a short intro,
+// every guide in the group with its answer and right move, and the group's help pages.
+export function getStaticPaths() {
+  return clusters.map((c) => ({ params: { topic: c.slug } }));
+}
+
+const c = clusterBySlug(Astro.params.topic!)!;
+const all = await getCollection('scams');
+const items = c.guides
+  .map((id) => all.find((s) => s.id === id))
+  .filter((s) => s !== undefined)
+  .sort((a, b) => b.data.episode - a.data.episode);
+const others = clusters.filter((x) => x.id !== c.id);
+const site = Astro.site!;
+const pageUrl = new URL(`/topics/${c.slug}/`, site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: c.name,
+    description: c.intro,
+    url: pageUrl,
+    inLanguage: 'en',
+    isPartOf: { '@id': new URL('/#site', site).href },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: items.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/scams/${s.id}/`, site).href, name: s.data.title })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', site).href },
+      { '@type': 'ListItem', position: 2, name: 'Scam guides', item: new URL('/scams/', site).href },
+      { '@type': 'ListItem', position: 3, name: c.name, item: pageUrl },
+    ],
+  },
+];
+---
+<Base title={c.name} description={c.intro.length > 160 ? c.intro.split('. ')[0] + '.' : c.intro} schema={schema}>
+  <div class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/scams/">Scam guides</a></li><li aria-current="page">{c.name}</li></ol>
+    </nav>
+    <h1>{c.name}</h1>
+    <p class="lead">{c.intro}</p>
+
+    <ul class="cards-list">
+      {items.map((s) => (
+        <li>
+          <h2><a href={`/scams/${s.id}/`}>{s.data.title}</a></h2>
+          <p class="a">{s.data.answer}</p>
+          <p class="m"><strong>Right move:</strong> {s.data.rightMove}</p>
+          <p class="mk">{s.data.markets.length === 4 ? 'US · UK · Canada · Australia' : s.data.markets.join(' · ')}</p>
+        </li>
+      ))}
+    </ul>
+
+    {c.pages.length > 0 && (
+      <>
+        <h2>Help for this type of scam</h2>
+        <ul class="plain">{c.pages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}</ul>
+      </>
+    )}
+
+    <p class="now">Already clicked, paid or shared something? <a href="/already-clicked/">What to do right now</a></p>
+
+    <h2>Other types of scam</h2>
+    <ul class="plain">{others.map((o) => <li><a href={`/topics/${o.slug}/`}>{o.name}</a></li>)}</ul>
+    <p><a href="/scams/"><strong>All scam guides</strong></a> · <a href="/tools/">Help and tools</a></p>
+  </div>
+</Base>
+
+<style>
+  .cards-list { list-style: none; padding: 0; margin: 24px 0 8px; border-top: 3px solid var(--navy); max-width: var(--measure); }
+  .cards-list li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .cards-list h2 { font-size: 1.4rem; margin: 0 0 6px; line-height: 1.25; }
+  .cards-list h2 a { color: var(--navy); text-decoration-thickness: 2px; }
+  .cards-list .a { margin: 0 0 6px; }
+  .cards-list .m { margin: 0 0 4px; color: var(--green); }
+  .cards-list .m strong { color: var(--green); }
+  .cards-list .mk { margin: 0; font-weight: 700; color: var(--muted); font-size: 0.95rem; }
+  .now { font-weight: 700; margin: 32px 0; }
+</style>

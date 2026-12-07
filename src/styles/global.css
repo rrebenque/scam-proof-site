@@ -147,3 +147,18 @@ main:focus { outline: none; }
   .site-footer { background: #fff; border-top: 1px solid #000; }
   .site-footer .wrap { color: #000; font-size: 10pt; }
 }
+
+/* Footer link columns (grouped like /tools/) */
+.foot-cols { display: grid; gap: 8px 28px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin: 8px 0 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.25); }
+.foot-col ul { list-style: none; margin: 0; padding: 0; }
+.foot-col li a { display: inline-block; padding: 7px 0; }
+.foot-h { font-weight: 700; margin: 10px 0 2px; color: #fff; text-transform: none; }
+
+/* Visible breadcrumbs */
+.crumbs { margin: 0 0 18px; font-size: 1rem; }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; }
+.crumbs li { display: inline; }
+.crumbs li + li::before { content: '\203A'; margin: 0 10px; color: var(--muted); }
+.crumbs a { font-weight: 700; }
+.crumbs [aria-current] { color: var(--muted); }
+@media print { .crumbs, .foot-cols { display: none; } }

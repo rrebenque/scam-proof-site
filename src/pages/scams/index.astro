@@ -1,14 +1,28 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { clusters, channels, guideChannels } from '../../data/clusters';
 
-const scams = (await getCollection('scams')).sort((a, b) => b.data.episode - a.data.episode);
+const all = await getCollection('scams');
+const byId = new Map(all.map((s) => [s.id, s]));
 const markets = ['US', 'UK', 'Canada', 'Australia'];
+// Guides in topic order; within a topic, newest episode first.
+const groups = clusters.map((c) => ({
+  ...c,
+  items: c.guides
+    .map((id) => byId.get(id))
+    .filter((s) => s !== undefined)
+    .sort((a, b) => b.data.episode - a.data.episode),
+}));
+// Safety net: a guide not yet added to a topic still shows up.
+const grouped = new Set(clusters.flatMap((c) => c.guides));
+const other = all.filter((s) => !grouped.has(s.id)).sort((a, b) => b.data.episode - a.data.episode);
+if (other.length) groups.push({ id: 'other', slug: '', name: 'More guides', intro: '', guides: [], pages: [], items: other });
 ---
-<Base title="Scam guides" description="Every scam we've covered: how it works, the warning signs, and the right move.">
+<Base title="Scam guides" description={`All ${all.length} scam guides, grouped by type of scam: how each one works, the warning signs, and the one right move. Filter by country or by how the scam reached you.`}>
   <div class="page">
     <h1>Scam guides</h1>
-    <p class="lead">Each guide shows how the scam works and the one right move.</p>
+    <p class="lead">{all.length} guides, grouped by type of scam. Each one shows how the scam works and the one right move.</p>
 
     <form class="gsearch" role="search" action="/search/" method="get">
       <label for="gq">Search the guides</label>
@@ -18,39 +32,73 @@ const markets = ['US', 'UK', 'Canada', 'Australia'];
       </div>
     </form>
 
-    <div class="picker" role="group" aria-label="Show guides for">
-      <button type="button" class="pick" data-market="all" aria-pressed="true">All countries</button>
-      {markets.map((m) => <button type="button" class="pick" data-market={m} aria-pressed="false">{m}</button>)}
+    <div class="filters">
+      <div class="f-row">
+        <p class="f-label" id="ch-label">How did it reach you?</p>
+        <div class="picker" role="group" aria-labelledby="ch-label">
+          <button type="button" class="pick" data-channel="all" aria-pressed="true">Any way</button>
+          {channels.map((c) => <button type="button" class="pick" data-channel={c.id} aria-pressed="false">{c.label}</button>)}
+        </div>
+      </div>
+      <div class="f-row">
+        <p class="f-label" id="mk-label">Where do you live?</p>
+        <div class="picker" role="group" aria-labelledby="mk-label">
+          <button type="button" class="pick" data-market="all" aria-pressed="true">All countries</button>
+          {markets.map((m) => <button type="button" class="pick" data-market={m} aria-pressed="false">{m}</button>)}
+        </div>
+      </div>
+      <p class="count" id="count" role="status" aria-live="polite"></p>
     </div>
 
-    <ul class="lib wide">
-      {scams.map((s) => (
-        <li data-markets={s.data.markets.join(' ')}>
-          <img class="avatar" src="/img/slick.webp" loading="lazy" alt="" width="64" height="64" />
-          <div class="l-main">
-            <span class="l-ep">Episode {s.data.episode}</span>
-            <a href={`/scams/${s.id}/`} class="l-title">{s.data.title}</a>
-            <p class="l-move"><strong>Right move:</strong> {s.data.rightMove}</p>
-          </div>
-          <span class="l-markets">{s.data.markets.length === 4 ? 'US · UK · Canada · Australia' : s.data.markets.join(' · ')}</span>
-        </li>
-      ))}
-    </ul>
-    <p class="empty" id="empty" hidden>No guides for that country yet.</p>
+    <nav class="jump" aria-label="Types of scam">
+      <p class="f-label">Jump to a type of scam</p>
+      <ul>
+        {groups.map((g) => <li data-jump={g.id}><a href={`#${g.id}`}>{g.name}</a></li>)}
+      </ul>
+    </nav>
+
+    {groups.map((g) => (
+      <section class="topic" id={g.id} data-topic={g.id} aria-labelledby={`h-${g.id}`}>
+        <h2 id={`h-${g.id}`}>{g.name}</h2>
+        {g.slug && <p class="t-more"><a href={`/topics/${g.slug}/`}>This type of scam on one page, with help pages</a></p>}
+        <ul class="lib wide">
+          {g.items.map((s) => (
+            <li data-markets={s.data.markets.join(' ')} data-channels={(guideChannels[s.id] ?? []).join(' ')} data-guide={s.id}>
+              <div class="l-main">
+                <a href={`/scams/${s.id}/`} class="l-title">{s.data.title}</a>
+                <p class="l-move"><strong>Right move:</strong> {s.data.rightMove}</p>
+              </div>
+              <span class="l-markets">{s.data.markets.length === 4 ? 'US · UK · Canada · Australia' : s.data.markets.join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="empty" id="empty" hidden>No guides match both choices yet. Try "Any way" or "All countries".</p>
+    <p class="after">Already clicked, paid or shared something? <a href="/already-clicked/">What to do right now</a></p>
   </div>
 </Base>
 
 <style>
-  .lib { list-style: none; margin: 28px 0 0; padding: 0; max-width: none; border-top: 3px solid var(--navy); }
-  .lib > li { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-start; padding: 24px 0; border-bottom: 1px solid var(--line); }
-  .avatar { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 8%; background: var(--mist); }
+  .filters { margin: 8px 0 20px; }
+  .f-row { margin-bottom: 14px; }
+  .f-label { font-weight: 700; margin: 0 0 8px; }
+  .count { color: var(--muted); font-weight: 700; margin: 4px 0 0; min-height: 1.5em; }
+  .jump { margin: 8px 0 12px; padding: 16px 20px; border-radius: 14px; background: var(--mist); }
+  .jump ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .jump a { font-weight: 700; }
+  .topic { margin-top: 40px; scroll-margin-top: 16px; }
+  .topic h2 { margin-bottom: 4px; }
+  .t-more { margin: 0 0 8px; }
+  .lib { list-style: none; margin: 12px 0 0; padding: 0; max-width: none; border-top: 3px solid var(--navy); }
+  .lib > li { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--line); }
   .l-main { flex: 1 1 380px; min-width: 0; }
-  .l-ep { display: block; font-weight: 700; color: var(--muted); }
-  .l-title { font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.25; text-decoration-thickness: 2px; color: var(--navy); }
+  .l-title { font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.25; text-decoration-thickness: 2px; color: var(--navy); }
   .l-move { margin: 6px 0 0; color: var(--green); max-width: var(--measure); }
   .l-move strong { color: var(--green); }
   .l-markets { flex: 0 0 auto; font-weight: 700; color: var(--navy); }
-  .empty { color: var(--muted); }
+  .empty { color: var(--muted); margin-top: 24px; }
+  .after { margin-top: 40px; font-weight: 700; }
   .gsearch { max-width: 760px; margin: 8px 0 24px; }
   .gsearch label { display: block; font-weight: 700; margin-bottom: 8px; }
   .gs-row { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -60,21 +108,35 @@ const markets = ['US', 'UK', 'Canada', 'Australia'];
 </style>
 
 <script>
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-market]'));
+  const chBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-channel]'));
+  const mkBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-market]'));
   const items = Array.from(document.querySelectorAll<HTMLElement>('.lib > li'));
+  const topics = Array.from(document.querySelectorAll<HTMLElement>('[data-topic]'));
   const empty = document.getElementById('empty');
+  const count = document.getElementById('count');
+  let channel = 'all';
+  let market = 'all';
 
-  function apply(market: string) {
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.market === market)));
-    let shown = 0;
+  function apply() {
+    chBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.channel === channel)));
+    mkBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.market === market)));
+    const shown = new Set<string>();
     items.forEach((li) => {
-      const list = (li.dataset.markets || '').split(' ');
-      const ok = market === 'all' || list.includes(market);
-      li.hidden = !ok;
-      if (ok) shown += 1;
+      const okM = market === 'all' || (li.dataset.markets || '').split(' ').includes(market);
+      const okC = channel === 'all' || (li.dataset.channels || '').split(' ').includes(channel);
+      li.hidden = !(okM && okC);
+      if (!li.hidden) shown.add(li.dataset.guide || '');
     });
-    if (empty) empty.hidden = shown !== 0;
+    topics.forEach((t) => {
+      const any = Array.from(t.querySelectorAll<HTMLElement>('.lib > li')).some((li) => !li.hidden);
+      t.hidden = !any;
+      const j = document.querySelector<HTMLElement>(`[data-jump="${t.dataset.topic}"]`);
+      if (j) j.hidden = !any;
+    });
+    if (empty) empty.hidden = shown.size !== 0;
+    if (count) count.textContent = channel === 'all' && market === 'all' ? '' : `Showing ${shown.size} ${shown.size === 1 ? 'guide' : 'guides'}.`;
   }
 
-  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.market || 'all')));
+  chBtns.forEach((b) => b.addEventListener('click', () => { channel = b.dataset.channel || 'all'; apply(); }));
+  mkBtns.forEach((b) => b.addEventListener('click', () => { market = b.dataset.market || 'all'; apply(); }));
 </script>

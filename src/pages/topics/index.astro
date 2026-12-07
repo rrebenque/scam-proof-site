@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { clusters } from '../../data/clusters';
+---
+<Base title="Types of scam" description="Scam guides grouped by type of scam: fake family members, scam texts, payment tricks, fake bank and tech support calls, fake tax offices, romance and job scams, and card and phone theft.">
+  <div class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/scams/">Scam guides</a></li><li aria-current="page">Types of scam</li></ol>
+    </nav>
+    <h1>Types of scam</h1>
+    <p class="lead">Pick the kind of scam you're worried about to see every guide on it.</p>
+    <ul class="topic-list">
+      {clusters.map((c) => (
+        <li>
+          <a href={`/topics/${c.slug}/`}><strong>{c.name}</strong></a>
+          <span>{c.intro.split('. ')[0]}.</span>
+          <span class="n">{c.guides.length} guides</span>
+        </li>
+      ))}
+    </ul>
+    <p><a href="/scams/"><strong>See all scam guides in one list</strong></a></p>
+  </div>
+</Base>
+
+<style>
+  .topic-list { list-style: none; padding: 0; margin: 24px 0; max-width: var(--measure); }
+  .topic-list li { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+  .topic-list a { font-size: 1.25rem; }
+  .topic-list .n { color: var(--muted); font-weight: 700; font-size: 0.95rem; }
+</style>

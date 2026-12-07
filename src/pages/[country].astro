@@ -32,7 +32,9 @@ const title = `Scams in ${p.name}: where to report and how to get help`;
 ---
 <Base title={title} description={`Who to report a scam to in ${p.name}, what to do first, and the scams aimed at people in ${p.name}, with the one right move for each.`}>
   <div class="page">
-    <p class="crumb"><a href="/been-scammed/">I've been scammed</a></p>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/been-scammed/">I've been scammed</a></li><li aria-current="page">{p.long}</li></ol>
+    </nav>
     <h1>Scams in {p.name}</h1>
     <p class="lead">Where to report a scam in {p.name}, what to do first, and the scams aimed at people there.</p>
 
