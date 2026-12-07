@@ -1,4 +1,5 @@
 ---
+import { fmtDate } from '../lib/dates';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PrintButton from '../components/PrintButton.astro';
@@ -131,7 +132,7 @@ const themes = [
 
     <PrintButton />
 
-    <p class="meta">Built from the warning signs in our guides. Last reviewed: 2026-11-23.</p>
+    <p class="meta">Built from the warning signs in our guides. Last reviewed: {fmtDate('2026-11-23')}.</p>
   </div>
 </Base>
 

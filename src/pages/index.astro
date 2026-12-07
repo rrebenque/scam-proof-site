@@ -1,4 +1,5 @@
 ---
+import TopicIcon from '../components/TopicIcon.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
@@ -91,7 +92,7 @@ const latest = (await getCollection('scams'))
   <div class="wrap section">
     <h2>Browse by type of scam</h2>
     <ul class="topics">
-      {clusters.map((c) => <li><a href={`/topics/${c.slug}/`}>{c.name}</a></li>)}
+      {clusters.map((c) => <li><a href={`/topics/${c.slug}/`}><TopicIcon id={c.id} />{c.name}</a></li>)}
     </ul>
   </div>
 
@@ -146,7 +147,7 @@ const latest = (await getCollection('scams'))
 
 <style>
   .topics { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .topics a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; border: 2px solid var(--navy); border-radius: 999px; font-weight: 700; color: var(--navy); text-decoration: none; background: #fff; }
+  .topics a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px; border: 2px solid var(--navy); border-radius: 999px; font-weight: 700; color: var(--navy); text-decoration: none; background: #fff; }
   .topics a:hover, .topics a:focus-visible { background: var(--navy); color: #fff; }
   .band { background: var(--navy); color: #fff; }
   .band h1 { color: #fff; }

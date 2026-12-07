@@ -1,4 +1,5 @@
 ---
+import TopicIcon from '../../components/TopicIcon.astro';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { clusters, channels, guideChannels } from '../../data/clusters';
@@ -53,13 +54,13 @@ if (other.length) groups.push({ id: 'other', slug: '', name: 'More guides', intr
     <nav class="jump" aria-label="Types of scam">
       <p class="f-label">Jump to a type of scam</p>
       <ul>
-        {groups.map((g) => <li data-jump={g.id}><a href={`#${g.id}`}>{g.name}</a></li>)}
+        {groups.map((g) => <li data-jump={g.id}><a href={`#${g.id}`}><TopicIcon id={g.id} size={20} />{g.name}</a></li>)}
       </ul>
     </nav>
 
     {groups.map((g) => (
       <section class="topic" id={g.id} data-topic={g.id} aria-labelledby={`h-${g.id}`}>
-        <h2 id={`h-${g.id}`}>{g.name}</h2>
+        <h2 id={`h-${g.id}`} class="t-h"><TopicIcon id={g.id} size={30} />{g.name}</h2>
         {g.slug && <p class="t-more"><a href={`/topics/${g.slug}/`}>This type of scam on one page, with help pages</a></p>}
         <ul class="lib wide">
           {g.items.map((s) => (
@@ -86,7 +87,9 @@ if (other.length) groups.push({ id: 'other', slug: '', name: 'More guides', intr
   .count { color: var(--muted); font-weight: 700; margin: 4px 0 0; min-height: 1.5em; }
   .jump { margin: 8px 0 12px; padding: 16px 20px; border-radius: 14px; background: var(--mist); }
   .jump ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
-  .jump a { font-weight: 700; }
+  .jump a { font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .t-h { display: flex; align-items: center; gap: 12px; }
+  .t-h :global(.topic-icon) { flex: none; color: var(--red-ink); }
   .topic { margin-top: 40px; scroll-margin-top: 16px; }
   .topic h2 { margin-bottom: 4px; }
   .t-more { margin: 0 0 8px; }

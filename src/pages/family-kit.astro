@@ -1,4 +1,5 @@
 ---
+import { fmtDate } from '../lib/dates';
 import Base from '../layouts/Base.astro';
 import ShareBar from '../components/ShareBar.astro';
 
@@ -46,7 +47,7 @@ const items = [
     <h2>Free to share</h2>
     <p>Print as many as you like, and pass them to family, friends and neighbours. Please don't edit them or sell them.</p>
     <p>Not sure which paper size? The US and Canada use Letter. The UK and Australia use A4.</p>
-    <p class="meta">Last reviewed: 2026-11-22. General information only.</p>
+    <p class="meta">Last reviewed: {fmtDate('2026-11-22')}. General information only.</p>
   </div>
 </Base>
 

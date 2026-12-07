@@ -6,6 +6,10 @@ import ShareBar from '../../components/ShareBar.astro';
 import ListenButton from '../../components/ListenButton.astro';
 import { videosFor, publishedFor, videoInfo } from '../../lib/videos';
 import { clustersFor } from '../../data/clusters';
+import { examples } from '../../data/examples';
+import ScamMock from '../../components/ScamMock.astro';
+import TopicIcon from '../../components/TopicIcon.astro';
+import { fmtDate } from '../../lib/dates';
 
 export async function getStaticPaths() {
   const scams = await getCollection('scams');
@@ -14,7 +18,13 @@ export async function getStaticPaths() {
 
 const { entry, all } = Astro.props;
 const d = entry.data;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const example = examples.find((e) => e.guide === entry.id);
+if (example) {
+  for (const m of example.messages.join(' ').matchAll(/\[\[(\d+):/g)) {
+    if (!d.redFlags[Number(m[1]) - 1]) throw new Error(`examples.ts: ${entry.id} has no red flag #${m[1]}`);
+  }
+}
 const vid = videosFor(entry);
 // Frontmatter videos say whether they're vertical; scheduled ones from videos.json are always Shorts.
 const isShort = d.videoId ? d.videoShort : true;
@@ -23,6 +33,16 @@ const groups = clustersFor(entry.id);
 const moreIds = [...new Set([...d.related, ...groups.flatMap((g) => g.guides)])].filter((id) => id !== entry.id);
 const more = moreIds.map((id) => all.find((s) => s.id === id)).filter((s) => s !== undefined);
 const topic = groups[0]; // a guide's first group is its home in breadcrumbs
+// "On this page": the fixed sections, then the guide's own question headings.
+const toc = [
+  ...(example ? [{ href: '#looks-like', text: 'What the scam looks like' }] : []),
+  ...(d.steps.length ? [{ href: '#how-it-works', text: 'How the scam works' }] : []),
+  ...(d.redFlags.length ? [{ href: '#warning-signs', text: 'Warning signs' }] : []),
+  { href: '#right-move', text: 'The right move' },
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ href: `#${h.slug}`, text: h.text })),
+  { href: '#more-h', text: 'More guides like this' },
+  ...(d.sources.length ? [{ href: '#sources', text: 'Sources' }] : []),
+];
 const groupPages = [...new Map(groups.flatMap((g) => g.pages).map((p) => [p.href, p])).values()];
 const countryLinks = [
   { market: 'US', href: '/us/', label: 'United States' },
@@ -95,13 +115,30 @@ const breadcrumb = {
     </ul>
     <h1>{d.pageTitle}</h1>
     <p class="answer">{d.answer}</p>
-    <p class="byline">By <a href="/about/#randy">Randy Rebenque</a> · Last reviewed {d.reviewed}</p>
-    <p class="now"><a href="/already-clicked/">Already clicked, paid or shared details? What to do now</a></p>
+    <p class="byline">By <a href="/about/#randy">Randy Rebenque</a> · Last reviewed {fmtDate(d.reviewed)}</p>
+    <nav class="toc" aria-label="On this page">
+      <div class="toc-quick">
+        <a class="q-move" href="#right-move">Skip to the right move</a>
+        <a class="q-now" href="/already-clicked/">Already clicked, paid or shared? What to do now</a>
+      </div>
+      <details>
+        <summary>On this page</summary>
+        <ol>{toc.map((t) => <li><a href={t.href}>{t.text}</a></li>)}</ol>
+      </details>
+    </nav>
+
+    {example && (
+      <section class="looks wide" id="looks-like" aria-labelledby="looks-h">
+        <h2 id="looks-h">What the scam looks like</h2>
+        <ScamMock ex={example} />
+        <p class="looks-note">The numbers match the warning signs below. Every name, number and link here is made up, and links are broken with [.] so they can't be tapped.</p>
+      </section>
+    )}
 
     <ListenButton />
 
     {vid.short && (
-      <div class:list={["video", "wide", { short: isShort }]}>
+      <div class:list={["video", "wide", { short: isShort }]} id="video">
         <a class="yt" href={`https://www.youtube.com/watch?v=${vid.short}`} data-yt={vid.short} data-title={d.title}>
           <img src={`https://i.ytimg.com/vi/${vid.short}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
           <span class="play"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Play video<span class="sr">: {d.title}</span></span>
@@ -121,19 +158,22 @@ const breadcrumb = {
       </section>
     )}
 
+
     {(d.steps.length > 0 || d.redFlags.length > 0) && (
       <section class="scam-side">
         <img class="slick" src="/img/slick.webp" alt="" width="104" height="218" loading="lazy" />
         {d.steps.length > 0 && (
           <>
-            <h2>How the scam works</h2>
+            <h2 id="how-it-works">How the scam works</h2>
             <ol class="steps">{d.steps.map((s) => <li>{s}</li>)}</ol>
           </>
         )}
         {d.redFlags.length > 0 && (
           <>
-            <h2>Warning signs</h2>
-            <ul class="flags">{d.redFlags.map((s) => <li>{s}</li>)}</ul>
+            <h2 id="warning-signs">Warning signs</h2>
+            {example
+              ? <ol class="flags numbered">{d.redFlags.map((s, i) => <li data-n={i + 1}>{s}</li>)}</ol>
+              : <ul class="flags">{d.redFlags.map((s) => <li>{s}</li>)}</ul>}
           </>
         )}
       </section>
@@ -146,7 +186,7 @@ const breadcrumb = {
 
     <div class="mv">
       <img class="june" src="/img/june.webp" alt="" width="64" height="173" loading="lazy" />
-      <section class="move">
+      <section class="move" id="right-move">
         <strong>The right move</strong>
         {d.rightMove}
       </section>
@@ -158,7 +198,7 @@ const breadcrumb = {
 
     <section class="more" aria-labelledby="more-h">
       <h2 id="more-h">More guides like this</h2>
-      {groups.length > 0 && <p class="group">{groups.map((g, i) => <>{i > 0 && ' · '}<a href={`/topics/${g.slug}/`}>{g.name}</a></>)}</p>}
+      {groups.length > 0 && <p class="group">{groups.map((g) => <a href={`/topics/${g.slug}/`}><TopicIcon id={g.id} />{g.name}</a>)}</p>}
       <ul class="plain">
         {more.map((s) => <li><a href={`/scams/${s.id}/`}>{s.data.title}</a></li>)}
         {groupPages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
@@ -171,7 +211,7 @@ const breadcrumb = {
 
     {d.sources.length > 0 && (
       <>
-        <h2>Sources</h2>
+        <h2 id="sources">Sources</h2>
         <ul class="plain sources">
           {d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
         </ul>
@@ -182,7 +222,7 @@ const breadcrumb = {
 
     <p class="keep"><PrintButton /> <span>Print it and keep it by the phone or the computer.</span></p>
 
-    <p class="meta">By <a href="/about/#randy">Randy Rebenque</a>, editor. Last reviewed: {d.reviewed}. Applies to: {d.markets.join(', ')}. <a href="/about/#how-we-check">How we check our guides</a></p>
+    <p class="meta">By <a href="/about/#randy">Randy Rebenque</a>, editor. Last reviewed: {fmtDate(d.reviewed)}. Applies to: {d.markets.join(', ')}. <a href="/about/#how-we-check">How we check our guides</a></p>
   </div>
 </Base>
 
@@ -219,19 +259,37 @@ const breadcrumb = {
   .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; min-height: 52px; border-radius: 999px; background: var(--red-ink); color: #fff; font-weight: 700; font-size: 1.05rem; white-space: nowrap; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
   .yt:hover .play, .yt:focus-visible .play { background: var(--ink); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .now { font-weight: 700; margin: 0 0 24px; }
+  .toc { margin: 0 0 24px; max-width: var(--measure); }
+  .toc-quick { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+  .toc-quick a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+  .q-move { background: var(--green); color: #fff; }
+  .q-move:hover, .q-move:focus-visible { background: var(--ink); color: #fff; }
+  .q-now { border: 2px solid var(--red-ink); color: var(--red-ink); background: #fff; }
+  .q-now:hover, .q-now:focus-visible { background: var(--red-ink); color: #fff; }
+  .toc details { border: 2px solid var(--line); border-radius: 12px; padding: 0 16px; background: #fff; }
+  .toc summary { cursor: pointer; font-weight: 700; min-height: 48px; display: flex; align-items: center; }
+  .toc ol { margin: 0 0 14px; padding-left: 1.3em; }
+  .toc li { margin: 6px 0; }
+  .looks { margin: 8px 0 32px; max-width: var(--measure); }
+  .looks h2 { margin: 0 0 12px; }
+  .looks-note { color: var(--muted); font-size: 0.95rem; margin: 10px 0 0; }
+  .flags.numbered li::before { content: attr(data-n); left: 0; top: 2px; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--red-ink); color: #fff; font-family: inherit; font-size: 0.85rem; line-height: 1.6em; text-align: center; font-weight: 700; }
+  .more .group { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .more .group a { display: inline-flex; align-items: center; gap: 8px; }
+  #how-it-works, #warning-signs, #right-move, #looks-like, #sources, #more-h { scroll-margin-top: 16px; }
   .more .group { color: var(--muted); font-weight: 700; margin: -6px 0 10px; }
   .more .hubs { margin-top: 14px; }
   .byline { color: var(--muted); font-size: 1rem; margin: -14px 0 10px; }
 
-  .slick { display: none; }
-  .mv { position: relative; margin-top: 8px; }
-  .june { display: none; }
+  /* Phones: small Slick beside "How the scam works", small June peeking over the right move */
+  .slick { float: right; height: 112px; width: auto; margin: 0 0 8px 12px; }
+  .mv { position: relative; margin-top: 84px; }
+  .june { display: block; position: absolute; right: 18px; bottom: calc(100% - 4px); height: 84px; width: auto; }
   @media (min-width: 760px) {
     .scam-side { position: relative; padding-right: 160px; }
-    .slick { display: block; position: absolute; right: 8px; top: 8px; height: 190px; width: auto; }
+    .slick { float: none; margin: 0; display: block; position: absolute; right: 8px; top: 8px; height: 190px; width: auto; }
     .mv { margin-top: 100px; max-width: var(--measure); }
-    .june { display: block; position: absolute; right: 40px; bottom: calc(100% - 4px); height: 120px; width: auto; }
+    .june { right: 40px; height: 120px; }
   }
   .scam-side { border-left: 8px solid var(--red); padding-left: 24px; margin-top: 8px; }
   .scam-side h2:first-child { margin-top: 0; }

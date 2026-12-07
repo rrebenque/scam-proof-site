@@ -162,3 +162,28 @@ main:focus { outline: none; }
 .crumbs a { font-weight: 700; }
 .crumbs [aria-current] { color: var(--muted); }
 @media print { .crumbs, .foot-cols { display: none; } }
+
+/* Header: row 1 = brand, search, text size; row 2 = main menu bar */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.search-link { display: none; }
+.hsearch { display: flex; gap: 6px; align-items: center; }
+.hsearch input { width: 210px; min-height: 48px; font: inherit; font-size: 1rem; padding: 6px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); }
+.hsearch button { min-height: 48px; padding: 6px 16px; font: inherit; font-size: 1rem; font-weight: 700; border: 0; border-radius: 12px; background: var(--navy); color: #fff; cursor: pointer; }
+.hsearch button:hover { background: var(--red-ink); }
+@media (min-width: 561px) {
+  .site-header .wrap { padding-bottom: 0; }
+  .site-header .brand { flex: 1 1 auto; }
+  .site-header nav { order: 10; width: 100%; border-top: 1px solid var(--line); margin-top: 6px; gap: 0 26px; }
+}
+@media (max-width: 900px) and (min-width: 561px) { .size-label { display: none; } .hsearch input { width: 160px; } }
+@media (max-width: 560px) {
+  .js .search-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; min-width: 48px; padding: 0 6px; margin-left: auto; font-weight: 700; text-decoration: none; color: var(--ink); }
+  .js .site-header.open .search-link { display: none; }
+  .js .site-header.open .menu { order: 10; }
+  .hsearch input { flex: 1; width: auto; }
+}
+@media print { .hsearch, .search-link { display: none !important; } }
+@media (max-width: 420px) { .sl-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .site-header .brand { font-size: 1.15rem; } }
+@media (max-width: 420px) { .site-header .wrap { column-gap: 4px; } .js .menu-btn { padding: 0 14px; } .site-header .brand { gap: 8px; font-size: 1.1rem; } }
+@media (max-width: 420px) { .js .search-link { min-width: 44px; padding: 0 4px; } .js .menu-btn { padding: 0 12px; } .site-header .brand { font-size: 1.05rem; } .site-header .brand svg { width: 24px; height: 28px; } }
+@media (max-width: 900px) and (min-width: 561px) { .site-header nav { gap: 0 18px; } }

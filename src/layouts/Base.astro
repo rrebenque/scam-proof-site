@@ -107,8 +107,14 @@ import { toolGroups, countryLinks } from '../data/tools';
           </svg>
           Scam-Proof Money
         </a>
+        <a class="search-link" href="/search/"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sl-text">Search</span></a>
         <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu">Menu</button>
         <div class="menu" id="site-menu">
+        <form class="hsearch" role="search" action="/search/" method="get">
+          <label for="hq" class="sr-only">Search the guides</label>
+          <input id="hq" name="q" type="search" placeholder="Search guides" autocomplete="off" />
+          <button type="submit">Search</button>
+        </form>
         <nav aria-label="Main">
           <a href="/check/" aria-current={here('/check')}>Is it a scam?</a>
           <a href="/scams/" aria-current={here('/scams')}>Scam guides</a>

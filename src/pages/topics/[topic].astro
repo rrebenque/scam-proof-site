@@ -1,4 +1,5 @@
 ---
+import TopicIcon from '../../components/TopicIcon.astro';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { clusters, clusterBySlug } from '../../data/clusters';
@@ -48,7 +49,7 @@ const schema = [
     <nav class="crumbs" aria-label="Breadcrumb">
       <ol><li><a href="/">Home</a></li><li><a href="/scams/">Scam guides</a></li><li aria-current="page">{c.name}</li></ol>
     </nav>
-    <h1>{c.name}</h1>
+    <h1 class="t-h"><TopicIcon id={c.id} size={44} />{c.name}</h1>
     <p class="lead">{c.intro}</p>
 
     <ul class="cards-list">
@@ -72,7 +73,7 @@ const schema = [
     <p class="now">Already clicked, paid or shared something? <a href="/already-clicked/">What to do right now</a></p>
 
     <h2>Other types of scam</h2>
-    <ul class="plain">{others.map((o) => <li><a href={`/topics/${o.slug}/`}>{o.name}</a></li>)}</ul>
+    <ul class="plain others">{others.map((o) => <li><a href={`/topics/${o.slug}/`}><TopicIcon id={o.id} size={20} />{o.name}</a></li>)}</ul>
     <p><a href="/scams/"><strong>All scam guides</strong></a> · <a href="/tools/">Help and tools</a></p>
   </div>
 </Base>
@@ -87,4 +88,7 @@ const schema = [
   .cards-list .m strong { color: var(--green); }
   .cards-list .mk { margin: 0; font-weight: 700; color: var(--muted); font-size: 0.95rem; }
   .now { font-weight: 700; margin: 32px 0; }
+  .t-h { display: flex; align-items: center; gap: 14px; }
+  .t-h :global(.topic-icon) { flex: none; color: var(--red-ink); }
+  .others a { display: inline-flex; align-items: center; gap: 8px; }
 </style>

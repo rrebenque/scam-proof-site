@@ -4,21 +4,11 @@ import Base from '../layouts/Base.astro';
 import ShareBar from '../components/ShareBar.astro';
 import PrintButton from '../components/PrintButton.astro';
 import { examples } from '../data/examples';
+import { parseMarks } from '../lib/examples';
 
 const all = await getCollection('scams');
 
-type Seg = { text: string; n?: number };
-const parse = (s: string): Seg[] => {
-  const out: Seg[] = [];
-  let last = 0;
-  for (const m of s.matchAll(/\[\[(\d+):(.+?)\]\]/g)) {
-    if (m.index! > last) out.push({ text: s.slice(last, m.index) });
-    out.push({ text: m[2], n: Number(m[1]) });
-    last = m.index! + m[0].length;
-  }
-  if (last < s.length) out.push({ text: s.slice(last) });
-  return out;
-};
+const parse = parseMarks;
 
 const items = examples.map((ex, i) => {
   const g = all.find((s) => s.id === ex.guide);
