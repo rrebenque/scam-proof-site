@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import { messageSigns } from '../data/messageSigns';
+
+// Everything runs in the visitor's browser: the message is never stored or sent anywhere.
+const signsJson = JSON.stringify(messageSigns);
+---
+<Base title="Check a message for scam warning signs" description="Paste a text, email or chat message and see the scam warning signs in it, highlighted and explained. Runs on your device; nothing you paste is sent anywhere.">
+  <div class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/tools/">Help and tools</a></li><li aria-current="page">Check a message</li></ol>
+    </nav>
+    <h1>Check a message for warning signs</h1>
+    <p class="lead">Paste a text, email or chat message you're not sure about. We'll highlight the scam warning signs in it and explain each one.</p>
+
+    <p class="private"><strong>Private:</strong> the check runs on your own device. Nothing you paste is saved or sent anywhere. Even so, you can remove names and account numbers first.</p>
+
+    <form id="mc-form" class="mc-form" novalidate>
+      <label for="mc-text">Paste the message here</label>
+      <textarea id="mc-text" rows="7" placeholder="For example: Your parcel is on hold. Pay the $1.99 redelivery fee today at…" autocomplete="off" spellcheck="false"></textarea>
+      <div class="mc-buttons">
+        <button type="submit" class="mc-go">Check for warning signs</button>
+        <button type="button" class="mc-clear" id="mc-clear">Clear</button>
+        <button type="button" class="mc-try" id="mc-try">Try an example</button>
+      </div>
+    </form>
+
+    <div id="mc-result" class="mc-result" aria-live="polite" tabindex="-1" hidden></div>
+
+    <noscript><p class="mc-nojs">This tool needs JavaScript. You can still read the <a href="/red-flags/">warning signs</a> and <a href="/examples/">scam text examples</a>.</p></noscript>
+
+    <h2>How this check works, and what it can't do</h2>
+    <ul>
+      <li>It looks for words and patterns that show up again and again in scam messages: pressure to act now, links, small fees, "new number", requests for codes, gift cards or crypto, and more.</li>
+      <li>It <strong>can't tell you a message is safe</strong>. Scammers change their wording, and a message with no highlighted signs can still be a scam. Real messages can also contain some of these words.</li>
+      <li>Whatever it finds, the safest move is the same: don't use the link or number in the message. Contact the company or person yourself, using an app, website or number you already trust.</li>
+    </ul>
+    <p>Want to see real-looking examples? Read <a href="/examples/">scam text examples with the warning signs marked</a>, or answer <a href="/check/">3 quick questions</a> about a call or message.</p>
+
+    <p class="meta">General information only. We can't confirm whether a specific message is real. The warning signs come from our guides, which list their official sources.</p>
+  </div>
+</Base>
+
+<script is:inline define:vars={{ signsJson }}>
+  (function () {
+    var signs = JSON.parse(signsJson).map(function (s) {
+      return Object.assign({}, s, { res: s.patterns.map(function (p) { return new RegExp(p, 'gi'); }) });
+    });
+    var form = document.getElementById('mc-form');
+    var box = document.getElementById('mc-text');
+    var out = document.getElementById('mc-result');
+    var example = 'Royal Post: Your package is on hold due to an unpaid $1.99 redelivery fee. Pay today to avoid return to sender: parcel-redeliver[.]info';
+
+    function esc(t) {
+      return t.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+    }
+
+    function check(text) {
+      var hits = [];
+      signs.forEach(function (s, si) {
+        s.res.forEach(function (re) {
+          re.lastIndex = 0;
+          var m;
+          while ((m = re.exec(text)) !== null) {
+            if (m[0].length === 0) { re.lastIndex++; continue; }
+            hits.push({ start: m.index, end: m.index + m[0].length, si: si });
+          }
+        });
+      });
+      hits.sort(function (a, b) { return a.start - b.start || (b.end - b.start) - (a.end - a.start); });
+      var kept = [];
+      var lastEnd = -1;
+      hits.forEach(function (h) { if (h.start >= lastEnd) { kept.push(h); lastEnd = h.end; } });
+      var order = [];
+      kept.forEach(function (h) { if (order.indexOf(h.si) === -1) order.push(h.si); });
+      // Also count signs whose matches were swallowed by an overlapping highlight.
+      hits.forEach(function (h) { if (order.indexOf(h.si) === -1) order.push(h.si); });
+      return { kept: kept, order: order };
+    }
+
+    function render(text) {
+      var r = check(text);
+      var html = '';
+      var pos = 0;
+      r.kept.forEach(function (h) {
+        html += esc(text.slice(pos, h.start));
+        var n = r.order.indexOf(h.si) + 1;
+        html += '<mark>' + esc(text.slice(h.start, h.end)) + '<sup aria-label="warning sign ' + n + '">' + n + '</sup></mark>';
+        pos = h.end;
+      });
+      html += esc(text.slice(pos));
+
+      var n = r.order.length;
+      var head = n === 0
+        ? '<h2>No common warning signs found</h2><p class="mc-none">That does <strong>not</strong> mean the message is safe. Scammers change their wording all the time. If it asks you to do anything, check it yourself through an app, website or number you already trust.</p>'
+        : '<h2>' + n + ' warning sign' + (n === 1 ? '' : 's') + ' found</h2><p class="mc-some">' + (n >= 3 ? 'Several warning signs together is a strong sign of a scam. ' : '') + 'Don\'t use any link or number in the message.</p>';
+
+      var list = r.order.map(function (si, i) {
+        var s = signs[si];
+        return '<li><strong><span class="mc-n">' + (i + 1) + '</span> ' + esc(s.label) + '</strong><span>' + esc(s.why) + '</span><a href="' + s.guide.href + '">Read: ' + esc(s.guide.text) + '</a></li>';
+      }).join('');
+
+      out.innerHTML = head
+        + (n ? '<div class="mc-msg"><p class="mc-tag">Your message, with warning signs highlighted</p><p class="mc-body">' + html.replace(/\n/g, '<br>') + '</p></div><ol class="mc-list">' + list + '</ol>' : '')
+        + '<div class="mc-next"><strong>What to do now</strong><ul>'
+        + '<li>Don\'t tap the link, call the number, or reply.</li>'
+        + '<li>Check with the company or person yourself, using an app, website or number you already trust.</li>'
+        + '<li>Scam text? Forward it to 7726 (US, UK and Canada), or report it to Scamwatch in Australia, then delete it.</li>'
+        + '<li>Already clicked, paid or shared something? <a href="/already-clicked/">Do this now</a>.</li>'
+        + '</ul></div>';
+      out.hidden = false;
+      out.focus();
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var t = box.value.trim();
+      if (!t) { box.focus(); return; }
+      render(t.slice(0, 5000));
+    });
+    document.getElementById('mc-clear').addEventListener('click', function () {
+      box.value = ''; out.hidden = true; out.innerHTML = ''; box.focus();
+    });
+    document.getElementById('mc-try').addEventListener('click', function () {
+      box.value = example; render(example);
+    });
+  })();
+</script>
+
+<style is:global>
+  .private { background: #eaf5ef; border-left: 4px solid var(--green); padding: 10px 14px; border-radius: 6px; max-width: var(--measure); }
+  .mc-form { max-width: var(--measure); margin: 20px 0 8px; }
+  .mc-form label { display: block; font-weight: 700; margin-bottom: 8px; }
+  .mc-form textarea { width: 100%; font: inherit; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); resize: vertical; min-height: 160px; }
+  .mc-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .mc-buttons button { min-height: 52px; padding: 10px 22px; font: inherit; font-weight: 700; border-radius: 12px; cursor: pointer; }
+  .mc-go { background: var(--navy); color: #fff; border: 0; }
+  .mc-go:hover { background: var(--red-ink); }
+  .mc-clear, .mc-try { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+  .mc-result { max-width: var(--measure); margin: 24px 0 32px; padding: 20px 22px; border: 2px solid var(--line); border-radius: 14px; background: #fff; }
+  .mc-result:focus { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .mc-result h2 { margin-top: 0; }
+  .mc-msg { background: var(--mist); border-radius: 14px; padding: 12px 14px; margin: 12px 0; }
+  .mc-tag { margin: 0 0 6px; font-size: 0.85rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .mc-body { margin: 0; background: #fff; border-radius: 12px; padding: 10px 14px; overflow-wrap: anywhere; }
+  .mc-body mark { background: #fde4e5; color: inherit; border-bottom: 2px solid #B81D27; padding: 0 2px; }
+  .mc-body sup, .mc-n { display: inline-block; min-width: 1.5em; padding: 0 5px; border-radius: 999px; background: #B81D27; color: #fff; font-size: 0.75em; font-weight: 700; line-height: 1.5; text-align: center; }
+  .mc-body sup { margin-left: 3px; vertical-align: super; }
+  .mc-list { list-style: none; padding: 0; margin: 12px 0; }
+  .mc-list li { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .mc-list a { font-weight: 700; }
+  .mc-next { margin-top: 16px; padding: 14px 16px; background: #eaf5ef; border-left: 4px solid var(--green); border-radius: 6px; }
+  .mc-next ul { margin: 6px 0 0; }
+  .mc-none, .mc-some { font-size: 1.1rem; }
+</style>

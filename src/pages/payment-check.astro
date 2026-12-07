@@ -1,0 +1,203 @@
+---
+import Base from '../layouts/Base.astro';
+import Sources from '../components/Sources.astro';
+
+// "Is this way of paying normal?": who is asking + how they want to be paid → a plain verdict.
+// Every verdict is built only from facts already on the site's guides and their sources.
+// It never calls a payment "safe"; the best it says is that a way of paying gives you more protection.
+const who = [
+  ['gov', 'A government agency, tax office or the police'],
+  ['bank', 'My bank or its "fraud team"'],
+  ['company', 'A company (a store, tech support, a delivery or toll service)'],
+  ['family', 'A family member or friend, by message or phone'],
+  ['online', 'Someone I met online or on a dating app'],
+  ['seller', 'Someone selling me something'],
+  ['buyer', 'Someone buying something from me'],
+  ['job', 'An employer or a job offer'],
+  ['invest', 'An investment adviser, trader or trading app'],
+];
+const how = [
+  ['gift', 'Gift cards (reading out or sending the numbers)'],
+  ['crypto', 'Cryptocurrency or a Bitcoin machine'],
+  ['wire', 'A wire transfer (Western Union, MoneyGram, a bank wire)'],
+  ['app', 'A payment app (Zelle, Venmo, Cash App, PayPal friends and family)'],
+  ['transfer', 'A bank transfer to an account they give me'],
+  ['cash', 'Cash or gold, collected by a courier or mailed'],
+  ['code', 'Giving them a code that was texted to me'],
+  ['link', 'Paying a small fee through a link in a message'],
+  ['cardphone', 'Reading my card number out to them'],
+  ['official', 'Paying in the official app or website that I opened myself'],
+];
+---
+<Base title="Is this way of paying normal? Check before you pay" description="Someone wants you to pay by gift card, crypto, wire, Zelle or bank transfer? Pick who's asking and how, and see whether that's how a scam works.">
+  <div class="page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/tools/">Help and tools</a></li><li aria-current="page">Is this way of paying normal?</li></ol>
+    </nav>
+    <h1>They want me to pay this way. Is that normal?</h1>
+    <p class="lead">Pick who is asking and how they want you to pay. You'll see straight away whether that's how scams work.</p>
+
+    <form id="pc-form" class="pc-form">
+      <fieldset>
+        <legend>1. Who is asking you to pay?</legend>
+        <div class="pc-opts">
+          {who.map(([v, t]) => <label class="pc-opt"><input type="radio" name="who" value={v} required /> <span>{t}</span></label>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2. How do they want you to pay?</legend>
+        <div class="pc-opts">
+          {how.map(([v, t]) => <label class="pc-opt"><input type="radio" name="how" value={v} required /> <span>{t}</span></label>)}
+        </div>
+      </fieldset>
+      <button type="submit" class="pc-go">Show me</button>
+    </form>
+
+    <div id="pc-result" class="pc-result" aria-live="polite" tabindex="-1" hidden></div>
+
+    <noscript><p>This check needs JavaScript. The short version: if anyone insists you pay by gift card, crypto, wire transfer, a payment app, a bank transfer or cash, stop. See <a href="/scams/pay-methods/">5 payment methods only scammers ask for</a>.</p></noscript>
+
+    <h2>The one rule to remember</h2>
+    <div class="move">
+      <strong>How they ask you to pay gives it away</strong>
+      The FTC says anyone who insists you pay by bank transfer, wire transfer, cryptocurrency, a payment app or a gift card is a scammer, whatever the story.
+    </div>
+    <p>See <a href="/how-to-pay-safely/">which payments protect you</a> for every way to pay, from most to least protection.</p>
+
+    <Sources reviewed="2026-12-08" items={[
+      ['FTC: The way to spot scams: how someone asks you to pay (2026)', 'https://consumer.ftc.gov/consumer-alerts/2026/07/way-spot-scams-how-someone-asks-you-pay'],
+      ['FTC: Real government agents aren\'t asking you to buy and deliver gold bars (2025)', 'https://consumer.ftc.gov/consumer-alerts/2025/07/real-government-agents-arent-asking-you-buy-and-deliver-gold-bars'],
+      ['FTC: Got a call about fraud activity on your bank account? It could be a scammer (2024)', 'https://consumer.ftc.gov/consumer-alerts/2024/06/got-call-about-fraud-activity-your-bank-account-it-could-be-scammer'],
+      ['FBI IC3: Cryptocurrency kiosk complaints (2026)', 'https://www.ic3.gov/PSA/2026/PSA260515-2'],
+      ['FTC: Fake check scams', 'https://consumer.ftc.gov/fakechecks'],
+      ['FTC: What to know about romance scams', 'https://consumer.ftc.gov/articles/romance-scams'],
+      ['FTC: How to spot and avoid task scams (2025)', 'https://consumer.ftc.gov/consumer-alerts/2025/08/how-spot-and-avoid-task-scams'],
+      ['CFTC: Relationship investment scams', 'https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/RelationshipInvestmentScam.html'],
+      ['Zelle: Security', 'https://www.zelle.com/security'],
+    ]} />
+  </div>
+</Base>
+
+<script is:inline>
+  (function () {
+    var G = {
+      pay: ['/scams/pay-methods/', '5 payment methods only scammers ask for'],
+      safe: ['/scams/safe-account/', 'Your bank will never ask you to move your money'],
+      cra: ['/scams/cra-call/', 'The fake tax office call'],
+      family: ['/scams/hi-mum/', 'The "Hi Mum" new number scam'],
+      voice: ['/scams/voice-clone/', 'Fake family emergency calls'],
+      romance: ['/scams/romance-red-flags/', '7 signs your online match is a scammer'],
+      zelle: ['/scams/zelle/', 'Paid a stranger on Zelle?'],
+      overpay: ['/scams/overpay/', 'The overpayment scam'],
+      likes: ['/scams/likes/', 'The "paid to like videos" task scam'],
+      pig: ['/scams/pig-butchering/', 'The wrong-number investment scam'],
+      amazon: ['/scams/amazon-call/', 'The fake Amazon charge call'],
+      popup: ['/scams/popup/', 'The fake virus pop-up'],
+      toll: ['/scams/toll-text/', 'The unpaid toll text'],
+      parcel: ['/scams/parcel-redelivery-fee/', 'The redelivery fee text'],
+      howpay: ['/how-to-pay-safely/', 'Which payments protect you'],
+    };
+
+    // Levels: stop = this is how scams work; risk = high risk, only with strong checks; ok = the more protected way, with a check.
+    function verdict(who, how) {
+      var never = { gift: 1, crypto: 1, wire: 1, cash: 1, code: 1 };
+      var authority = { gov: 1, bank: 1, company: 1 };
+
+      if (how === 'code') return ['stop', 'Never give anyone a code that was texted to you.',
+        'A code sent to your phone is the key to your account. The FTC says no real caller, not even a bank\'s fraud team, will ask for one.', ['safe', 'family']];
+      if (how === 'cash') return ['stop', 'Stop. Handing over cash or gold to a courier is a scam pattern.',
+        'The FTC says no one from the government will ever ask you to buy and deliver gold bars, move your money, or give cash to anyone. No bank or police force sends someone to collect your money.', ['pay', 'safe']];
+      if (how === 'link') return ['stop', 'Stop. Don\'t pay a fee through a link in a message.',
+        'Small fees in texts about tolls, parcels and tax refunds are used to steal your card details. Check what you really owe in the official app or website you open yourself.', ['toll', 'parcel']];
+
+      if (authority[who] && never[how]) {
+        var g = who === 'gov' ? 'cra' : who === 'bank' ? 'safe' : 'amazon';
+        return ['stop', 'Stop. This is how a scam works.',
+          'Real government agencies, banks and companies don\'t insist on gift cards, cryptocurrency or wire transfers. The FTC says anyone who insists you pay this way is a scammer. The FBI says government and law enforcement won\'t demand payment through a crypto machine.', [g, 'pay']];
+      }
+      if (who === 'bank' && (how === 'transfer' || how === 'app')) return ['stop', 'Stop. Your bank will never ask you to move your money.',
+        'The FTC says that if a caller asks you to move your money to protect it, it\'s always a scam. The "safe account" belongs to the scammer. Hang up and call the number on the back of your card.', ['safe']];
+      if (who === 'bank' && how === 'cardphone') return ['stop', 'Hang up. Don\'t read your card details to someone who called you.',
+        'Scammers can make your bank\'s name and number show on your screen. Call the number on the back of your card yourself.', ['safe']];
+      if ((who === 'gov' || who === 'company') && (how === 'transfer' || how === 'app' || how === 'cardphone')) return ['stop', 'Don\'t pay the person who contacted you.',
+        'Real bills can be paid through official channels, but never to an account, app or "agent" someone gives you in a call or message. Hang up, then sign in to your real account or call a number from the official website.', [who === 'gov' ? 'cra' : 'amazon', 'pay']];
+
+      if (who === 'family') {
+        if (never[how] || how === 'transfer') return ['stop', 'Stop and call them on the number you already have.',
+          'Fake family emergencies ask for money fast, often to an account in someone else\'s name or by gift card, crypto or wire. Call your relative on their usual number before you send anything.', ['family', 'voice']];
+        if (how === 'app' || how === 'cardphone' || how === 'official') return ['risk', 'Check first: call them on the number you already have.',
+          'Paying family by app is normal, but scammers pretend to be family on new numbers and with cloned voices. Only pay after you\'ve spoken to them on their usual number, and to an account in their own name.', ['family', 'voice']];
+      }
+      if (who === 'online') {
+        if (how === 'official') return ['risk', 'Be very careful.',
+          'Even through an official app, don\'t send money to someone you haven\'t met in person. The FTC\'s rule: never send money or gifts to a sweetheart you haven\'t met in person.', ['romance']];
+        return ['stop', 'Stop. Never send money to someone you haven\'t met in person.',
+          'That\'s the FTC\'s number one rule for romance scams, whatever the emergency.', ['romance', 'pig']];
+      }
+      if (who === 'job') return ['stop', 'Stop. A real job never makes you pay to get paid.',
+        'The FTC calls paying to get a job, or to unlock your earnings, a sure sign of a scam.', ['likes']];
+      if (who === 'invest') {
+        if (how === 'official') return ['risk', 'Check who they are first.',
+          'Don\'t invest on the advice of someone who contacted you first. Look up the firm or adviser yourself (in the US, FINRA BrokerCheck), and never pay "fees" or "taxes" to withdraw your money.', ['pig']];
+        return ['stop', 'Stop. This is how investment scams work.',
+          'The CFTC lists being required to pay in crypto, or to pay a person or unrelated business, as red flags of relationship investment scams.', ['pig']];
+      }
+      if (who === 'seller') {
+        if (how === 'official') return ['ok', 'This is the more protected way to pay.',
+          'Paying with a credit card, or through a store\'s or marketplace\'s own checkout, gives you more protection: you can dispute a credit card charge. Still check the seller first.', ['howpay']];
+        if (how === 'cardphone') return ['risk', 'Be careful.',
+          'Only give card details on a site you opened yourself or to a business you trust. A credit card gives you the right to dispute a charge, but scammers can still steal the number.', ['howpay']];
+        return ['stop', 'Don\'t pay a stranger this way.',
+          'Zelle says to only send money to people you know and trust, and suggests a credit card if you aren\'t sure you\'ll get what you paid for. Gift cards, crypto and wires can\'t be reversed. If a seller won\'t take a card or the site\'s own checkout, walk away.', ['zelle', 'pay']];
+      }
+      if (who === 'buyer') return ['stop', 'Stop if a buyer wants you to send money.',
+        'Sellers shouldn\'t be paying buyers. If a buyer pays too much and asks for the difference back, or asks you to pay a fee to receive their payment, it\'s a scam. Check your own account to see if the money has really cleared.', ['overpay', 'zelle']];
+
+      if (how === 'official') return ['ok', 'Paying through the official app or website you opened yourself is the right way.',
+        'Just make sure you got there yourself, not through a link, and that the bill is real.', ['howpay']];
+      return ['risk', 'Be careful.', 'Check with the company or person yourself, using a number or website you already trust, before you pay.', ['pay', 'howpay']];
+    }
+
+    var form = document.getElementById('pc-form');
+    var out = document.getElementById('pc-result');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var w = form.querySelector('input[name="who"]:checked');
+      var h = form.querySelector('input[name="how"]:checked');
+      if (!w || !h) { (w ? form.querySelector('input[name="how"]') : form.querySelector('input[name="who"]')).focus(); return; }
+      var v = verdict(w.value, h.value);
+      var tag = v[0] === 'stop' ? 'This is how scams work' : v[0] === 'risk' ? 'High risk' : 'More protection';
+      out.className = 'pc-result lv-' + v[0];
+      out.innerHTML = '<p class="pc-tag">' + tag + '</p><h2>' + v[1] + '</h2><p>' + v[2] + '</p>'
+        + '<ul class="pc-links">' + v[3].map(function (k) { return '<li><a href="' + G[k][0] + '">' + G[k][1] + '</a></li>'; }).join('') + '</ul>'
+        + '<p class="pc-already">Already paid? <a href="/already-clicked/">Do this now</a>.</p>';
+      out.hidden = false;
+      out.focus();
+      out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
+</script>
+
+<style is:global>
+  .pc-form { max-width: var(--measure); margin: 20px 0; }
+  .pc-form fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+  .pc-form legend { font-weight: 700; font-size: 1.2rem; margin-bottom: 10px; }
+  .pc-opts { display: grid; gap: 8px; }
+  .pc-opt { display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 8px 14px; border: 2px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; }
+  .pc-opt input { width: 22px; height: 22px; flex: none; accent-color: var(--navy); }
+  .pc-opt:has(input:checked) { border-color: var(--navy); background: var(--mist); font-weight: 700; }
+  .pc-go { min-height: 56px; padding: 10px 28px; font: inherit; font-weight: 700; border: 0; border-radius: 12px; background: var(--navy); color: #fff; cursor: pointer; }
+  .pc-go:hover { background: var(--red-ink); }
+  .pc-result { max-width: var(--measure); margin: 8px 0 32px; padding: 20px 22px; border-radius: 14px; border-left: 10px solid var(--line); background: #fff; box-shadow: 0 0 0 2px var(--line) inset; scroll-margin-top: 16px; }
+  .pc-result:focus { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .pc-result h2 { margin: 4px 0 8px; }
+  .pc-result.lv-stop { border-left-color: #B81D27; }
+  .pc-result.lv-risk { border-left-color: #b86e00; }
+  .pc-result.lv-ok { border-left-color: #17824F; }
+  .pc-tag { margin: 0; display: inline-block; padding: 2px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #fff; background: #555; }
+  .lv-stop .pc-tag { background: #B81D27; }
+  .lv-risk .pc-tag { background: #8a5200; }
+  .lv-ok .pc-tag { background: #17824F; }
+  .pc-links { margin: 10px 0; }
+  .pc-links a, .pc-already a { font-weight: 700; }
+</style>

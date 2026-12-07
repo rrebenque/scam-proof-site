@@ -31,6 +31,8 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Scams in Australia](${u('/australia/')}): where to report and the scams aimed at people in Australia`,
     `- [Is it a scam? 3-question checker](${u('/check/')}): answer three questions about a message or call`,
     `- [Just clicked, paid or shared something?](${u('/already-clicked/')}): first steps for what happened (clicked a link, gave a code, paid by card, transfer, gift card or crypto, gave remote access, shared ID details)`,
+    `- [Check a message](${u('/message-check/')}): paste a message to highlight common scam warning signs (runs in the browser; never says a message is safe)`,
+    `- [Is this way of paying normal?](${u('/payment-check/')}): who is asking and how they want to be paid, with a plain verdict`,
     `- [Help and tools](${u('/tools/')}): every help page and tool, grouped`,
     `- [Types of scam](${u('/topics/')}): the guides grouped by type of scam`,
     ...clusters.map((c) => `- [${c.name}](${u(`/topics/${c.slug}/`)}): ${c.intro}`),

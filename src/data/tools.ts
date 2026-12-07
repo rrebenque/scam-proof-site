@@ -9,6 +9,8 @@ export const toolGroups: ToolGroup[] = [
     name: 'Check something now',
     links: [
       { href: '/check/', label: 'Is it a scam?', blurb: 'Answer 3 quick questions about a message, call or request.' },
+      { href: '/message-check/', label: 'Check a message', blurb: 'Paste a text or email and see its warning signs highlighted. Nothing is sent anywhere.' },
+      { href: '/payment-check/', label: 'Is this way of paying normal?', blurb: 'Pick who is asking and how they want paying, and see if that\'s how scams work.' },
       { href: '/check-a-website/', label: 'Check a website', blurb: 'Five quick checks for a shop you don\'t know.' },
       { href: '/search/', label: 'Search the guides', blurb: 'Type a word from the message, like "toll" or "gift card".' },
     ],
