@@ -8,7 +8,7 @@
 // shown on the page is the guide's own wording. Build fails on a bad index.
 export interface Example {
   guide: string;
-  channel: 'Text message' | 'Chat message' | 'Email' | 'Phone call' | 'Pop-up on a computer';
+  channel: 'Text message' | 'Chat message' | 'Email' | 'Phone call' | 'Pop-up on a computer' | 'Web page' | 'Phone screen';
   from: string;
   market?: string;
   messages: string[];
@@ -125,6 +125,138 @@ export const examples: Example[] = [
     messages: [
       'This is the tax agency. You owe $4,280 in back taxes.',
       '[[1:The police are on the way.]] [[2:You must pay right now]] [[3:at a Bitcoin machine.]] [[4:Stay on the line while you pay.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'voice-clone',
+    channel: 'Phone call',
+    from: 'Unknown number: (555) 014-7731',
+    messages: [
+      '[[1:Grandma? It\'s me. I\'ve been in a car accident and I need money for a lawyer right now.]]',
+      '[[2:Please don\'t tell Mom and Dad, they\'ll be so angry.]] [[3:The lawyer says you can pay with gift cards from the store.]]',
+    ],
+    flags: [1, 2, 3],
+  },
+  {
+    guide: 'safe-word',
+    channel: 'Phone call',
+    from: 'Unknown number: (555) 016-2290',
+    messages: [
+      '[[1:Dad, it\'s me. My phone died, I\'m calling from a friend\'s.]] [[2:I need $2,000 sent today or I\'m in real trouble.]]',
+      'You: "What\'s our safe word?" Caller: [[3:"I can\'t remember right now, just please send it!"]]',
+    ],
+    flags: [1, 2, 3],
+  },
+  {
+    guide: 'safe-account',
+    channel: 'Phone call',
+    from: 'Caller ID: Your Bank Fraud Team',
+    messages: [
+      'We\'ve stopped a suspicious payment and your account is at risk. [[4:We need to act in the next few minutes.]]',
+      '[[2:Please read me the code we just texted you to confirm it\'s you.]] [[1:Then we\'ll move your savings to a new safe account.]] [[3:Don\'t tell the branch staff; they may be involved.]]',
+    ],
+    flags: [1, 2, 3, 4, 5],
+  },
+  {
+    guide: 'zelle',
+    channel: 'Chat message',
+    from: 'Marketplace seller: "TixDeals"',
+    market: 'US',
+    messages: [
+      'Hi! Yes, 2 floor seats still available. [[2:$150 each, cheaper than the box office.]]',
+      '[[1:Zelle only, no cards. Send it now and I\'ll transfer the tickets straight away.]]',
+    ],
+    flags: [1, 2],
+  },
+  {
+    guide: 'pay-methods',
+    channel: 'Phone call',
+    from: 'Caller ID: Fines Office',
+    messages: [
+      'You have an unpaid fine and a warrant has been issued. [[5:To clear it you must pay today, and don\'t discuss this with anyone.]]',
+      '[[1:Buy $500 in gift cards and read me the numbers on the back,]] [[2:or take cash to the Bitcoin machine at the gas station.]]',
+    ],
+    flags: [1, 2, 3, 4, 5],
+  },
+  {
+    guide: 'qr-meter',
+    channel: 'Web page',
+    from: 'Page opened by scanning a sticker on a parking meter',
+    messages: [
+      '[[2:city-parkpay[.]info]] City Parking: Pay for your parking. Zone 214, 2 hours $4.50.',
+      '[[3:Enter card number, expiry, CVV, date of birth and online banking password to continue.]]',
+    ],
+    flags: [1, 2, 3],
+  },
+  {
+    guide: 'parcel-redelivery-fee',
+    channel: 'Text message',
+    from: '+1 (555) 019-3346',
+    messages: [
+      '[[3:Parcel Service: We were unable to deliver your package.]] [[1:A $1.99 redelivery fee is due.]]',
+      '[[2:Pay and update your address here: parcel-redeliver[.]info]] [[4:Unpaid parcels are returned after 24 hours.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'mygov-email',
+    channel: 'Email',
+    from: 'myGov Notifications <no-reply@mygov-account-update[.]com>',
+    market: 'Australia',
+    messages: [
+      'You have a new message in your myGov inbox. [[2:Your account is on hold until you confirm your details.]]',
+      '[[1:Sign in now to view your message (button: "Sign in to myGov")]] [[3:mygov-secure-login[.]com]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'romance-red-flags',
+    channel: 'Chat message',
+    from: 'Daniel, matched 9 days ago',
+    messages: [
+      '[[1:I\'ve never felt this way about anyone. I think I\'m falling in love with you.]] [[2:Let\'s talk on WhatsApp instead, I\'m rarely on this app.]]',
+      '[[4:My camera is broken again, sorry.]] [[5:My daughter is in hospital overseas and my bank cards are frozen.]] [[6:Could you help with $3,000?]] [[7:Gift cards or crypto is fastest.]]',
+    ],
+    flags: [1, 2, 4, 5, 6, 7],
+  },
+  {
+    guide: 'juice-jacking',
+    channel: 'Phone screen',
+    from: 'Pop-up after plugging into a public charging port',
+    messages: [
+      '[[1:Allow accessory to access phone data?]] Buttons: Allow / Don\'t Allow',
+    ],
+    flags: [1, 3],
+  },
+  {
+    guide: 'can-you-hear-me',
+    channel: 'Phone call',
+    from: 'Unknown number: (555) 012-8874',
+    market: 'US, Canada',
+    messages: [
+      '[[1:Hello? Can you hear me?]]',
+      '[[2:Great! You\'ve been selected for a free cruise.]] [[4:I just need your card number to cover the port fees.]]',
+    ],
+    flags: [1, 2, 4],
+  },
+  {
+    guide: 'sim-swap',
+    channel: 'Text message',
+    from: 'Your phone company',
+    messages: [
+      '[[2:Your SIM has been activated on a new device. If you did not request this, contact us.]]',
+      '[[3:Your bank sign-in code is 482913. Didn\'t request it? Ignore this message.]]',
+    ],
+    flags: [1, 2, 3],
+  },
+  {
+    guide: 'phone-security-settings',
+    channel: 'Email',
+    from: 'Your email provider',
+    messages: [
+      '[[2:Your password was changed.]] If this wasn\'t you, secure your account now.',
+      '[[1:New sign-in code requested: 731 205.]]',
     ],
     flags: [1, 2, 3, 4],
   },

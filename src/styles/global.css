@@ -187,3 +187,6 @@ main:focus { outline: none; }
 @media (max-width: 420px) { .site-header .wrap { column-gap: 4px; } .js .menu-btn { padding: 0 14px; } .site-header .brand { gap: 8px; font-size: 1.1rem; } }
 @media (max-width: 420px) { .js .search-link { min-width: 44px; padding: 0 4px; } .js .menu-btn { padding: 0 12px; } .site-header .brand { font-size: 1.05rem; } .site-header .brand svg { width: 24px; height: 28px; } }
 @media (max-width: 900px) and (min-width: 561px) { .site-header nav { gap: 0 18px; } }
+
+/* Long email addresses and links in text wrap instead of pushing the page wider on phones */
+.page p a, .page li a { overflow-wrap: anywhere; }
