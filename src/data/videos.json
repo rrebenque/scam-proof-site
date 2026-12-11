@@ -219,6 +219,27 @@
       "id": "rRkckZccEts",
       "scheduled": "2026-12-14",
       "live": false
+    },
+    {
+      "guide": "fake-bank-number-search",
+      "kind": "short",
+      "id": "gIThBEsQT5I",
+      "scheduled": "2026-12-14",
+      "live": false
+    },
+    {
+      "guide": "how-scammers-get-your-voice",
+      "kind": "short",
+      "id": "4DiOOIFB4Pc",
+      "scheduled": "2026-12-15",
+      "live": false
+    },
+    {
+      "guide": "fake-bank-fraud-alert-text",
+      "kind": "short",
+      "id": "TPuccHw8hHc",
+      "scheduled": "2026-12-16",
+      "live": false
     }
   ]
 }
