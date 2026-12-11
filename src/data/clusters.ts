@@ -17,7 +17,7 @@ export const clusters: Cluster[] = [
     slug: 'family-and-friends',
     intro: "Scammers pretend to be someone you love: a child with a new number, a relative in trouble, or a friend whose account was hacked. These guides show the tricks and how to check who you're really talking to.",
     name: 'Fake family and friends',
-    guides: ['hi-mum', 'voice-clone', 'safe-word', 'is-this-you'],
+    guides: ['hi-mum', 'voice-clone', 'how-scammers-get-your-voice', 'safe-word', 'is-this-you'],
     pages: [{ href: '/family-kit/', label: 'Family Protection Kit (free printables)' }],
   },
   {
@@ -44,7 +44,7 @@ export const clusters: Cluster[] = [
     slug: 'fake-bank-store-and-tech-support',
     intro: 'Calls, pop-ups and invoices that look like they come from your bank, a big store or tech support. These guides show how the fake ones work and how to reach the real company yourself.',
     name: 'Fake bank, store and tech support calls',
-    guides: ['safe-account', 'amazon-call', 'popup', 'paypal-invoice', 'can-you-hear-me'],
+    guides: ['safe-account', 'amazon-call', 'popup', 'paypal-invoice', 'can-you-hear-me', 'fake-bank-number-search', 'fake-bank-fraud-alert-text'],
     pages: [{ href: '/what-scammers-say/', label: 'What scammers say, and what to say back' }],
   },
   {
@@ -86,6 +86,9 @@ export type ChannelId = (typeof channels)[number]['id'];
 export const guideChannels: Record<string, ChannelId[]> = {
   'amazon-call': ['call'],
   'can-you-hear-me': ['call'],
+  'fake-bank-fraud-alert-text': ['text', 'call'],
+  'fake-bank-number-search': ['online', 'call'],
+  'how-scammers-get-your-voice': ['call', 'online'],
   'cra-call': ['call'],
   'hi-mum': ['text'],
   'hmrc-refund': ['text', 'email'],

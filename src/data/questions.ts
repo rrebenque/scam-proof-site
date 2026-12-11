@@ -151,6 +151,21 @@ export const groups: { name: string; items: Question[] }[] = [
         a: 'Silence unknown callers, turn on automatic updates, add two-step login to your email and bank, and use a six-digit screen lock.',
         guide: 'phone-security-settings',
       },
+      {
+        q: 'Is it safe to google my bank\'s phone number?',
+        a: 'Not always. Scammers pay for search ads with fake bank help lines, and the person who answers will ask for your codes or login. Call the number on the back of your card or on your statement instead.',
+        guide: 'fake-bank-number-search',
+      },
+      {
+        q: 'How do scammers get a recording of my voice?',
+        a: 'From your voicemail greeting, public videos, or a short call. A few seconds can be enough to copy it. Use your phone\'s standard greeting and make videos with your voice friends-only.',
+        guide: 'how-scammers-get-your-voice',
+      },
+      {
+        q: 'I got a fraud alert text asking me to reply YES or NO. Is it real?',
+        a: 'It\'s the most reported text scam. If you reply, a fake fraud department calls and talks you into moving your money. Don\'t reply: call the number on the back of your card or check your bank\'s app.',
+        guide: 'fake-bank-fraud-alert-text',
+      },
     ],
   },
 ];
