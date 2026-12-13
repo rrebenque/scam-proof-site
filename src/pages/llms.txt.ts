@@ -45,7 +45,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Check a website](${u('/check-a-website/')})`,
     `- [Holiday scams](${u('/holiday-scams/')})`,
     `- [Scam words explained](${u('/glossary/')})`,
-    `- [Family Protection Kit](${u('/family-kit/')}): free printable one-page sheets`,
+    `- [Family Protection Kit](${u('/family-kit/')}): free printable 15-page booklet (warning signs, what to say back, family safe word, family plan, important numbers, phone checklist, wallet cards, fridge poster), each page also as its own PDF, plus a large-print edition`,
     '',
     '## About',
     '',

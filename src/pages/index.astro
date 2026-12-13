@@ -2,6 +2,7 @@
 import TopicIcon from '../components/TopicIcon.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import KitPromo from '../components/KitPromo.astro';
 
 import { publishedFor } from '../lib/videos';
 import { clusters } from '../data/clusters';
@@ -16,6 +17,8 @@ const latest = (await getCollection('scams'))
   .slice(0, 4);
 ---
 <Base title="Scam-Proof Money: Plain-Language Scam Guides and What To Do">
+  <KitPromo variant="hero" />
+
   <div class="band">
     <div class="wrap hero">
       <div class="hero-copy">
@@ -116,7 +119,7 @@ const latest = (await getCollection('scams'))
     </div>
   </div>
 
-  <div class="wrap section">
+  <div class="wrap section last">
     <h2>More ways to stay safe</h2>
     <ul class="more">
       <li><a href="/message-check/"><strong>Check a message</strong><span>Paste a text or email and see its warning signs highlighted.</span></a></li>
@@ -136,15 +139,6 @@ const latest = (await getCollection('scams'))
     <p><a href="/tools/"><strong>See all help and tools</strong></a></p>
   </div>
 
-  <div class="wrap section last">
-    <div class="family">
-      <div>
-        <h2>Protect your family</h2>
-        <p>Free printable sheets: a family safe word, steps to keep by the phone, and the numbers to call.</p>
-      </div>
-      <a class="family-btn" href="/family-kit/">Get the free Family Protection Kit</a>
-    </div>
-  </div>
 </Base>
 
 <style>
@@ -235,11 +229,6 @@ const latest = (await getCollection('scams'))
   .t-green h3 { color: var(--green); }
   .t p { margin: 0; color: var(--muted); }
 
-  .family { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; border: 2px solid var(--navy); border-radius: 16px; padding: 28px 32px; }
-  .family h2 { margin: 0 0 6px; font-size: 1.9rem; }
-  .family p { margin: 0; }
-  .family-btn { display: inline-block; text-decoration: none; background: var(--navy); color: #fff; font-weight: 700; padding: 16px 30px; border-radius: 12px; }
-  .family-btn:hover { background: var(--red-ink); color: #fff; }
 
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 36px; padding-bottom: 44px; }

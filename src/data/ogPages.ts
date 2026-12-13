@@ -19,7 +19,7 @@ export const ogPages: Record<string, Card> = {
   '/phone-checklist/': { kicker: 'Phone safety', title: 'Scam-proof a phone in 10 minutes', pill: 'Free checklist', who: 'june' },
   '/check-a-website/': { kicker: 'Online shopping', title: 'Check a website before you buy', pill: 'Free · scamproofmoney.com', who: 'june' },
   '/holiday-scams/': { kicker: 'Holiday season', title: 'Holiday scams: fake delivery texts, fake shops and gift card tricks', pill: 'Free · scamproofmoney.com', who: 'slick' },
-  '/family-kit/': { kicker: 'Free printables', title: 'The Family Protection Kit: one-page scam sheets to print', pill: 'Free to download', who: 'june' },
+  '/family-kit/': { kicker: 'Free printables', title: 'The Family Protection Kit: a free printable scam booklet', pill: 'Free to download', who: 'june' },
   '/glossary/': { kicker: 'Scam words explained', title: 'Phishing, spoofing, smishing: plain-English meanings', pill: 'Free · scamproofmoney.com', who: 'june' },
   '/quiz/': { kicker: 'Spot the scam', title: 'Could you spot the scam? Take the 5-question quiz', pill: 'Free quiz', who: 'slick' },
   '/watch/': { kicker: 'Videos', title: 'Grandma June vs Slick: every Scam-Proof Money video', pill: 'Watch free', who: 'june' },

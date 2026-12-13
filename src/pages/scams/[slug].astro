@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PrintButton from '../../components/PrintButton.astro';
 import ShareBar from '../../components/ShareBar.astro';
+import KitPromo from '../../components/KitPromo.astro';
 import ListenButton from '../../components/ListenButton.astro';
 import { videosFor, publishedFor, videoInfo } from '../../lib/videos';
 import { clustersFor } from '../../data/clusters';
@@ -191,6 +192,8 @@ const breadcrumb = {
         {d.rightMove}
       </section>
     </div>
+
+    <KitPromo />
 
     <div class="prose">
       <Content />

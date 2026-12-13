@@ -3,66 +3,154 @@ import { fmtDate } from '../lib/dates';
 import Base from '../layouts/Base.astro';
 import ShareBar from '../components/ShareBar.astro';
 
-const items = [
-  { slug: 'if-it-already-happened', title: 'If it already happened', desc: 'Five first steps after a scam, plus who to call and where to report in the US, UK, Canada and Australia.' },
-  { slug: 'phone-checklist', title: 'Scam-proof a phone in 10 minutes', desc: 'A tick-box checklist for calls, texts, accounts and family. Do it together with a parent or grandparent.' },
-  { slug: 'phone-card', title: 'Phone card', desc: 'Two small cards to cut out. Keep one by the phone and one in your wallet: stop, hang up, call back.' },
-  { slug: 'family-safe-word', title: 'Our family safe word', desc: 'How to choose one and share it, with space to note when you set it.' },
-  { slug: 'if-someone-calls-asking-for-money', title: 'Someone is calling asking for money?', desc: 'Five steps to keep by the phone. The right move is always the same.' },
-  { slug: 'important-numbers', title: 'Our important numbers', desc: 'Fill in your bank, card company and trusted people once. Includes where to report a scam in the US, UK, Canada and Australia.' },
-  { slug: 'scam-warning-signs', title: 'Scam warning signs', desc: 'The six signs that keep repeating, each with its right move. Good for the fridge.' },
-  { slug: 'what-scammers-say', title: 'What scammers say, and what to say back', desc: 'Ten lines scammers use again and again, each with a reply you can keep by the phone.' },
-  { slug: 'talking-with-a-parent-or-grandparent', title: 'Talking with a parent or grandparent about scams', desc: 'Five ways to start the conversation without shame.' },
+// PDFs and page images are built by tools/kit (gen.py + pdf.mjs). Keep these slugs in step.
+const pages = [
+  { slug: 'scam-warning-signs', title: 'Scam warning signs', desc: 'The six signs that keep repeating, each with its right move.' },
+  { slug: 'what-scammers-say', title: 'What scammers say, and what to say back', desc: 'Ten lines scammers use again and again, each with a reply.' },
+  { slug: 'if-someone-calls-asking-for-money', title: 'Someone is calling asking for money?', desc: 'Five steps to keep by the phone.' },
+  { slug: 'family-safe-word', title: 'Our family safe word', desc: 'How to choose one and share it, face to face.' },
+  { slug: 'family-plan', title: 'Our family plan', desc: 'A fill-in worksheet to do together: safe word, bank numbers, phone settings, who to call first.', isNew: true },
+  { slug: 'important-numbers', title: 'Our important numbers', desc: 'Your bank, card company and trusted people, plus where to report in each country.' },
+  { slug: 'phone-checklist', title: 'Scam-proof a phone in 10 minutes', desc: 'A tick-box checklist for calls, texts, accounts and family.' },
+  { slug: 'talking-with-a-parent-or-grandparent', title: 'Talking with a parent or grandparent', desc: 'Five ways to start the conversation without shame.' },
+  { slug: 'if-it-already-happened', title: 'If it already happened', desc: 'Five first steps, and who to call in the US, UK, Canada and Australia.' },
+  { slug: 'phone-card', title: 'Phone card', desc: 'Two cut-out cards: one by the phone, one in your wallet.' },
+  { slug: 'wallet-cards', title: 'Wallet cards', desc: 'Four fold-over, two-sided cards with cut marks, sized for a wallet.', isNew: true },
+  { slug: 'fridge-poster', title: 'Fridge poster', desc: 'The one rule and the six warning signs, big and bold.', isNew: true },
 ];
+const dl = (slug: string, size: 'letter' | 'a4') => `/downloads/${slug}-${size}.pdf`;
 ---
-<Base title="Family Protection Kit" description="Free printable sheets to protect your family from scams: safe word, phone-side steps, important numbers and warning signs.">
-  <div class="page">
-    <h1>Family Protection Kit</h1>
-    <p class="lead">Nine free sheets to print and keep. Each is one page, in large type.</p>
-
-    <div class="all">
-      <h2>Get the whole kit</h2>
-      <p>All nine sheets in one download.</p>
-      <p class="dl">
-        <a class="btn" href="/downloads/family-protection-kit-letter.zip" download>Download everything (US Letter)</a>
-        <a class="btn alt" href="/downloads/family-protection-kit-a4.zip" download>Download everything (A4)</a>
-      </p>
+<Base title="Free Family Protection Kit: Printable Scam Booklet, Wallet Cards and Poster" description="A free 15-page printable booklet to protect your family from scams: warning signs, safe word, family plan, wallet cards, fridge poster and a large-print edition.">
+  <section class="top">
+    <div class="wrap top-in">
+      <div>
+        <p class="crumb"><a href="/">Home</a> › <a href="/tools/">Help and tools</a></p>
+        <p class="eyebrow"><span>Free</span> No sign-up. No email.</p>
+        <h1>The Family Protection Kit</h1>
+        <p class="lead">A 15-page printable booklet to help your whole family spot a scam, and know the one right move. Everything in it comes from our guides, which list their sources.</p>
+        <div class="btns">
+          <a class="btn big" href={dl('family-protection-kit-booklet', 'letter')} download>Download the booklet (US Letter)</a>
+          <a class="btn alt big" href={dl('family-protection-kit-booklet', 'a4')} download>A4 paper</a>
+        </div>
+        <p class="note">US and Canada use Letter. The UK and Australia use A4. PDF, about 0.4 MB.</p>
+      </div>
+      <img class="mock" src="/img/kit/kit-mockup.webp" width="973" height="718" alt="The Family Protection Kit booklet cover, with the warning signs page and the fridge poster behind it" />
     </div>
+  </section>
 
-    <ul class="kit wide">
-      {items.map((i) => (
+  <div class="wrap page">
+    <ul class="facts">
+      <li><strong>15</strong> pages</li>
+      <li><strong>4</strong> wallet cards</li>
+      <li><strong>1</strong> fridge poster</li>
+      <li><strong>Large print</strong> edition</li>
+    </ul>
+
+    <section class="lp">
+      <img src="/img/kit/large-print.webp" width="420" height="543" alt="Cover of the large-print edition" loading="lazy" />
+      <div>
+        <h2>Large-print edition for parents and grandparents</h2>
+        <p>The most important pages in bigger type: the one rule, how scammers ask to be paid, the warning signs, what to say back, the safe word, what to do if it already happened, and who to call.</p>
+        <p class="btns">
+          <a class="btn" href={dl('family-protection-kit-large-print', 'letter')} download>Download large print (Letter)</a>
+          <a class="btn alt" href={dl('family-protection-kit-large-print', 'a4')} download>A4</a>
+        </p>
+      </div>
+    </section>
+
+    <h2 class="inside-h">What's inside</h2>
+    <p>Every page is also a download of its own, so you can print just the one you need.</p>
+    <ul class="pages">
+      {pages.map((p) => (
         <li>
-          <h2>{i.title}</h2>
-          <p>{i.desc}</p>
-          <p class="dl">
-            <a class="btn" href={`/downloads/${i.slug}-letter.pdf`} download>Download for US Letter paper</a>
-            <a class="btn alt" href={`/downloads/${i.slug}-a4.pdf`} download>Download for A4 paper</a>
-          </p>
+          <a class="thumb" href={dl(p.slug, 'letter')} download tabindex="-1" aria-hidden="true"><img src={`/img/kit/${p.slug}.webp`} width="420" height="543" alt="" loading="lazy" /></a>
+          <h3>{p.title}{p.isNew && <span class="new">New</span>}</h3>
+          <p>{p.desc}</p>
+          <p class="mini"><a href={dl(p.slug, 'letter')} download>Letter</a> · <a href={dl(p.slug, 'a4')} download>A4</a></p>
         </li>
       ))}
     </ul>
 
-    <ShareBar title="the Family Protection Kit" heading="Send the kit to someone" blurb="A free set of printable sheets for a parent, grandparent or friend." />
+    <div class="all">
+      <div>
+        <h2>Want every file?</h2>
+        <p>The booklet, the large-print edition and every single page in one zip file.</p>
+      </div>
+      <p class="btns">
+        <a class="btn" href="/downloads/family-protection-kit-letter.zip" download>Everything (Letter, zip)</a>
+        <a class="btn alt" href="/downloads/family-protection-kit-a4.zip" download>Everything (A4, zip)</a>
+      </p>
+    </div>
+
+    <h2>How to use it</h2>
+    <ol class="use">
+      <li><strong>Stick the fridge poster</strong> where everyone sees it every day.</li>
+      <li><strong>Put a phone card</strong> beside the home phone, and a wallet card in every wallet.</li>
+      <li><strong>Do the family plan together</strong>, in person. Choose your safe word at the same time.</li>
+      <li><strong>Keep the important numbers</strong> with your important papers.</li>
+    </ol>
+    <p class="tip">Printing tip: choose "Actual size" (not "Fit to page") so the wallet cards come out wallet-sized. Thicker paper or card makes them last longer.</p>
+
+    <ShareBar title="the Family Protection Kit" heading="Send the kit to someone" blurb="A free printable booklet for a parent, grandparent or friend. No sign-up needed." />
 
     <h2>Free to share</h2>
-    <p>Print as many as you like, and pass them to family, friends and neighbours. Please don't edit them or sell them.</p>
-    <p>Not sure which paper size? The US and Canada use Letter. The UK and Australia use A4.</p>
-    <p class="meta">Last reviewed: {fmtDate('2026-11-22')}. General information only.</p>
+    <p>Print as many as you like, and pass them to family, friends, neighbours, clubs and community groups. Please don't edit them or sell them.</p>
+    <p class="meta">Last reviewed: {fmtDate('2026-12-13')}. General information only, not legal or financial advice.</p>
   </div>
 </Base>
 
 <style>
-  .all { margin-top: 28px; max-width: 760px; }
-  .all h2 { margin: 0 0 6px; }
-  .all p { margin: 0 0 14px; }
-  .kit { list-style: none; margin: 32px 0 0; padding: 0; max-width: 760px; }
-  .kit li { border-top: 3px solid var(--navy); padding: 22px 0 18px; }
-  .kit li:last-child { border-bottom: 1px solid var(--line); }
-  .kit h2 { margin: 0 0 6px; font-size: 1.5rem; }
-  .kit p { margin: 0 0 14px; }
-  .dl { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 10px 24px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
+  .top { background: linear-gradient(180deg, #faf6ee 0%, #f4ecdc 100%); border-bottom: 1px solid #e6dcc6; }
+  .top-in { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; padding-top: 28px; padding-bottom: 40px; }
+  .crumb { margin: 0 0 18px; font-size: .95rem; }
+  .eyebrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 10px; font-weight: 700; color: var(--muted); }
+  .eyebrow span { background: #12283f; color: #e7c77a; border-radius: 999px; padding: 4px 14px; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; }
+  h1 { margin: 0 0 14px; font-size: clamp(2.2rem, 5vw, 3.3rem); line-height: 1.05; }
+  .lead { font-size: 1.25rem; max-width: 36ch; }
+  .mock { width: 100%; height: auto; display: block; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 22px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
+  .btn.big { min-height: 56px; font-size: 1.1rem; box-shadow: 0 6px 16px rgba(18, 40, 63, .22); }
   .btn:hover { background: var(--red-ink); color: #fff; }
-  .btn.alt { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
+  .btn.alt { background: #fff; color: var(--navy); border: 2px solid var(--navy); box-shadow: none; }
   .btn.alt:hover { background: var(--navy); color: #fff; }
+  .note { font-size: .95rem; color: var(--muted); margin: 12px 0 0; }
+  .facts { list-style: none; padding: 0; margin: 8px 0 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: none; }
+  .facts li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-align: center; font-weight: 700; color: var(--muted); }
+  .facts strong { display: block; font-family: var(--display); font-size: 1.7rem; color: var(--navy); line-height: 1.1; }
+  .lp, .all, .tip { max-width: none; }
+  .lp { display: grid; grid-template-columns: 170px 1fr; gap: 28px; align-items: center; background: #12283f; color: #fff; border-radius: 16px; padding: 24px 28px; }
+  .lp img { width: 100%; height: auto; border-radius: 4px; box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
+  .lp h2 { color: #fff; margin: 0 0 8px; }
+  .lp p { color: #e3eaf1; }
+  .lp .btn { background: #e7c77a; color: #12283f; }
+  .lp .btn:hover { background: #fff; color: #12283f; }
+  .lp .btn.alt { background: transparent; color: #fff; border-color: #fff; }
+  .inside-h { margin-top: 44px; }
+  .pages { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 26px 22px; max-width: none; }
+  .pages .thumb { display: block; }
+  .pages img { width: 100%; height: auto; display: block; border-radius: 4px; border: 1px solid var(--line); box-shadow: 0 8px 18px rgba(18, 40, 63, .14); transition: transform .15s; }
+  .pages .thumb:hover img { transform: translateY(-3px); }
+  .pages h3 { font-size: 1.15rem; margin: 14px 0 4px; line-height: 1.25; }
+  .pages p { margin: 0 0 6px; font-size: 1rem; }
+  .new { display: inline-block; margin-left: 8px; background: #12663d; color: #fff; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; vertical-align: middle; font-family: var(--body, inherit); }
+  .mini { font-weight: 700; }
+  .all { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; justify-content: space-between; margin: 44px 0 8px; padding: 22px 26px; border: 2px solid var(--navy); border-radius: 16px; }
+  .all h2 { margin: 0 0 4px; }
+  .all p { margin: 0; }
+  .use li { margin-bottom: 8px; }
+  .tip { background: #faf6ee; border-left: 5px solid #b8862b; padding: 12px 16px; border-radius: 8px; }
+  @media (max-width: 860px) {
+    .top-in { grid-template-columns: 1fr; gap: 10px; }
+    .mock { order: -1; max-width: 460px; margin: 0 auto; }
+    .top-in > div { order: 1; }
+    .facts { grid-template-columns: repeat(2, 1fr); }
+    .lp { grid-template-columns: 110px 1fr; gap: 18px; padding: 20px; }
+    .btn { flex: 1 1 auto; }
+  }
+  @media (max-width: 420px) {
+    .pages { grid-template-columns: 1fr 1fr; gap: 20px 14px; }
+    .lp { grid-template-columns: 1fr; }
+    .lp img { max-width: 150px; }
+  }
 </style>
