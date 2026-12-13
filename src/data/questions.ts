@@ -86,6 +86,21 @@ export const groups: { name: string; items: Question[] }[] = [
         a: 'Make it random (no pet names or birthdays), share it face to face rather than by text, and treat no safe word as no money, every time.',
         guide: 'safe-word',
       },
+      {
+        q: 'Someone told me to put cash into a Bitcoin ATM to protect my money. Is that real?',
+        a: 'No. The FTC says real businesses and government agencies never tell you to use a Bitcoin ATM to protect your money or fix a problem. Hang up and contact your bank on a number you know is real, like the one on your card.',
+        guide: 'bitcoin-atm',
+      },
+      {
+        q: 'My grandchild called crying and asked for money. What should I do?',
+        a: 'Don\'t send money right away. Ask a question only the real person would know, hang up, and call your grandchild on a number you know is correct. Check with another relative too, even if the caller said to keep it secret.',
+        guide: 'grandchild-call',
+      },
+      {
+        q: 'A call says my Social Security number has been suspended. Is it real?',
+        a: 'No. The Social Security Administration will never suspend your number, threaten you with arrest, or ask you to pay by gift card, wire transfer, internet currency or mailed cash. Hang up and report the call at oig.ssa.gov.',
+        guide: 'social-security-call',
+      },
     ],
   },
   {
