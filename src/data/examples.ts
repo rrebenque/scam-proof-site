@@ -260,4 +260,38 @@ export const examples: Example[] = [
     ],
     flags: [1, 2, 3, 4],
   },
+  {
+    guide: 'fake-bank-number-search',
+    channel: 'Web page',
+    from: 'Search results for "First Hometown Bank phone number"',
+    market: 'US, UK, Canada, Australia',
+    messages: [
+      '[[1:Sponsored · First Hometown Bank Customer Service. Call 24/7: 1-888-555-0162]]',
+      '[[2:firsthometown-bank-help[.]com]] Official support for card problems, locked accounts and fraud.',
+    ],
+    flags: [1, 2, 3, 4, 5],
+  },
+  {
+    guide: 'how-scammers-get-your-voice',
+    channel: 'Phone call',
+    from: 'Caller ID: Tommy',
+    market: 'US, UK, Canada, Australia',
+    messages: [
+      '[[1:Grandma, it\'s me. I crashed the car and I\'m in trouble. I need $2,500 today.]]',
+      '[[2:Please don\'t tell Mom and Dad.]] [[3:A man will come to your house to pick up the cash.]]',
+      '[[4:Thank you, Grandmother. I owe you one.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'fake-bank-fraud-alert-text',
+    channel: 'Text message',
+    from: '+1 (555) 019-3307',
+    market: 'US, UK, Canada, Australia',
+    messages: [
+      '[[1:First Hometown Bank: Did you attempt a purchase of $1,200.00 at ElectroMart? Reply YES or NO.]]',
+      '[[2:Thank you. A fraud specialist will call you shortly to protect your account.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
 ];
