@@ -8,7 +8,7 @@
       "scheduled": "2026-11-24",
       "live": true,
       "published": "2026-11-23T16:30:31-08:00",
-      "title": "That “Wrong Number” Text Could Cost You Your Life Savings #shorts"
+      "title": "That \u201cWrong Number\u201d Text Could Cost You Your Life Savings #shorts"
     },
     {
       "guide": "likes",
@@ -243,6 +243,27 @@
       "kind": "short",
       "id": "TPuccHw8hHc",
       "scheduled": "2026-12-16",
+      "live": false
+    },
+    {
+      "guide": "bitcoin-atm",
+      "kind": "short",
+      "id": "PFWZk4fPEbU",
+      "scheduled": "2026-12-17",
+      "live": false
+    },
+    {
+      "guide": "grandchild-call",
+      "kind": "short",
+      "id": "4RAfPwLsBg0",
+      "scheduled": "2026-12-18",
+      "live": false
+    },
+    {
+      "guide": "social-security-call",
+      "kind": "short",
+      "id": "bfGThYQKtkc",
+      "scheduled": "2026-12-19",
       "live": false
     }
   ]
