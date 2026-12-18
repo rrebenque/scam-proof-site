@@ -211,6 +211,11 @@ export const groups: { name: string; items: Question[] }[] = [
         a: 'It\'s the most reported text scam. If you reply, a fake fraud department calls and talks you into moving your money. Don\'t reply: call the number on the back of your card or check your bank\'s app.',
         guide: 'fake-bank-fraud-alert-text',
       },
+      {
+        q: 'A stranger sent me money and says it was a mistake. Should I send it back?',
+        a: 'No. Leave the money alone and contact the payment app\'s support. If the original payment came from a stolen card, it can be reversed later, and what you sent back is usually lost.',
+        guide: 'accidental-payment-scam',
+      },
     ],
   },
 ];

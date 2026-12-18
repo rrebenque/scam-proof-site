@@ -44,7 +44,7 @@ export const clusters: Cluster[] = [
     slug: 'fake-bank-store-and-tech-support',
     intro: 'Calls, pop-ups and invoices that look like they come from your bank, a big store or tech support. These guides show how the fake ones work and how to reach the real company yourself.',
     name: 'Fake bank, store and tech support calls',
-    guides: ['safe-account', 'bitcoin-atm', 'amazon-call', 'popup', 'paypal-invoice', 'can-you-hear-me', 'fake-bank-number-search', 'fake-bank-fraud-alert-text', 'utility-shutoff-call', 'bail-money-courier', 'verification-code-request'],
+    guides: ['safe-account', 'bitcoin-atm', 'amazon-call', 'popup', 'paypal-invoice', 'can-you-hear-me', 'fake-bank-number-search', 'fake-bank-fraud-alert-text', 'utility-shutoff-call', 'bail-money-courier', 'verification-code-request', 'accidental-payment-scam'],
     pages: [{ href: '/what-scammers-say/', label: 'What scammers say, and what to say back' }],
   },
   {
@@ -91,6 +91,7 @@ export const guideChannels: Record<string, ChannelId[]> = {
   'jury-duty-call': ['call', 'text'],
   'bail-money-courier': ['call', 'in-person'],
   'verification-code-request': ['text', 'online'],
+  'accidental-payment-scam': ['online', 'text'],
   'medicare-card-call': ['call'],
   'utility-shutoff-call': ['call'],
   'celebrity-investment-ads': ['online'],

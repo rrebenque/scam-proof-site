@@ -319,6 +319,13 @@
       "id": "yVY4ocqsPGs",
       "scheduled": "2026-12-25",
       "live": false
+    },
+    {
+      "guide": "accidental-payment-scam",
+      "kind": "short",
+      "id": "-y9jKYQbkpI",
+      "scheduled": "2026-12-26",
+      "live": false
     }
   ]
 }
