@@ -13,3 +13,9 @@ After a rebuild:
 - keep the page list in src/pages/family-kit.astro in step with ORDER in gen.py.
 
 Wording rule: kit text only repeats what the guides say (already sourced). Don't add new facts here.
+
+## Quiz and talk kit (added 18 Dec 2026)
+- `extras.py` (run automatically at the end of `gen.py`) builds the Spot the scam quiz (3 pages), the talk-kit facilitator guide (2 pages) in Letter and A4, and the 17 talk slides as one 16:9 PDF (`/tmp/kit/slides/` → `public/downloads/talk-kit-slides.pdf`).
+- Quiz messages are copied from `src/data/examples.ts`; right answers are each guide's `rightMove`. If either changes, update `QUIZ` in `extras.py`.
+- Zips now also include the slides: `zip -qj family-protection-kit-$s.zip *-$s.pdf talk-kit-slides.pdf`
+- Site thumbnails: `public/img/kit/spot-the-scam-quiz.webp` (page 1) and `talk-kit-slides.webp` (slide 1, 640 px wide).

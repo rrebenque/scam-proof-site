@@ -19,6 +19,7 @@ const pages = [
   { slug: 'phone-card', title: 'Phone card', desc: 'Two cut-out cards: one by the phone, one in your wallet.' },
   { slug: 'wallet-cards', title: 'Wallet cards', desc: 'Four fold-over, two-sided cards with cut marks, sized for a wallet.', isNew: true },
   { slug: 'fridge-poster', title: 'Fridge poster', desc: 'The one rule and the six warning signs, big and bold.', isNew: true },
+  { slug: 'spot-the-scam-quiz', title: 'Spot the scam quiz', desc: 'Eight scam messages. Pick the right move for each. Answers on page 3.', isNew: true },
 ];
 const dl = (slug: string, size: 'letter' | 'a4') => `/downloads/${slug}-${size}.pdf`;
 ---
@@ -60,6 +61,21 @@ const dl = (slug: string, size: 'letter' | 'a4') => `/downloads/${slug}-${size}.
       </div>
     </section>
 
+    <section class="talk" id="talk-kit">
+      <img src="/img/kit/talk-kit-slides.webp" width="640" height="360" alt="The first slide of the Spot the scam talk" loading="lazy" />
+      <div>
+        <p class="tag">New · For groups</p>
+        <h2>Run a 30-minute scam talk</h2>
+        <p>For libraries, senior centres, churches, clubs or a family get-together. 17 ready-made slides, a two-page guide with the running order and tips for the room, and the Spot the scam quiz as a hand-out. No expertise needed.</p>
+        <p class="btns">
+          <a class="btn" href="/downloads/talk-kit-slides.pdf" download>Slides (PDF, 16:9)</a>
+          <a class="btn alt" href={dl('talk-kit-facilitator-guide', 'letter')} download>Guide (Letter)</a>
+          <a class="btn alt" href={dl('talk-kit-facilitator-guide', 'a4')} download>Guide (A4)</a>
+        </p>
+        <p class="small">Free for any non-commercial talk. Please don't edit or sell them.</p>
+      </div>
+    </section>
+
     <h2 class="inside-h">What's inside</h2>
     <p>Every page is also a download of its own, so you can print just the one you need.</p>
     <ul class="pages">
@@ -76,7 +92,7 @@ const dl = (slug: string, size: 'letter' | 'a4') => `/downloads/${slug}-${size}.
     <div class="all">
       <div>
         <h2>Want every file?</h2>
-        <p>The booklet, the large-print edition and every single page in one zip file.</p>
+        <p>The booklet, the large-print edition, every single page, the quiz and the talk kit in one zip file.</p>
       </div>
       <p class="btns">
         <a class="btn" href="/downloads/family-protection-kit-letter.zip" download>Everything (Letter, zip)</a>
@@ -129,6 +145,11 @@ const dl = (slug: string, size: 'letter' | 'a4') => `/downloads/${slug}-${size}.
   .lp .btn:hover { background: #fff; color: #12283f; }
   .lp .btn.alt { background: transparent; color: #fff; border-color: #fff; }
   .inside-h { margin-top: 44px; }
+  .talk { display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: center; margin-top: 28px; padding: 24px 28px; border: 2px solid #b8862b; background: #faf6ee; border-radius: 16px; max-width: none; }
+  .talk img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 8px 18px rgba(18, 40, 63, .18); }
+  .talk h2 { margin: 0 0 8px; }
+  .talk .tag { margin: 0 0 6px; font-weight: 700; color: #12663d; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; }
+  .talk .small { font-size: .95rem; color: var(--muted); margin: 10px 0 0; }
   .pages { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 26px 22px; max-width: none; }
   .pages .thumb { display: block; }
   .pages img { width: 100%; height: auto; display: block; border-radius: 4px; border: 1px solid var(--line); box-shadow: 0 8px 18px rgba(18, 40, 63, .14); transition: transform .15s; }
@@ -148,6 +169,8 @@ const dl = (slug: string, size: 'letter' | 'a4') => `/downloads/${slug}-${size}.
     .top-in > div { order: 1; }
     .facts { grid-template-columns: repeat(2, 1fr); }
     .lp { grid-template-columns: 110px 1fr; gap: 18px; padding: 20px; }
+    .talk { grid-template-columns: 1fr; padding: 20px; }
+    .talk img { max-width: 420px; }
     .btn { flex: 1 1 auto; }
   }
   @media (max-width: 420px) {

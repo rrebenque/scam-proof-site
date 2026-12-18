@@ -10,7 +10,7 @@ fs.mkdirSync(IMG, { recursive: true });
 const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const p = await b.newPage();
 let bad = [];
-for (const size of ['letter', 'a4']) {
+for (const size of ['letter', 'a4', 'slides']) {
   for (const f of fs.readdirSync(`/tmp/kit/${size}`).filter((x) => x.endsWith('.html'))) {
     const n = f.replace('.html', '');
     await p.goto(`file:///tmp/kit/${size}/${f}`);
@@ -23,7 +23,12 @@ for (const size of ['letter', 'a4']) {
     }).filter(Boolean));
     if (over.length) bad.push(`${size}/${n}: page ${over.join(',')}`);
     if (n.startsWith('_')) continue;
-    await p.pdf({ path: `${OUT}/${n}-${size}.pdf`, preferCSSPageSize: true, printBackground: true });
+    await p.pdf({ path: size === 'slides' ? `${OUT}/${n}.pdf` : `${OUT}/${n}-${size}.pdf`, preferCSSPageSize: true, printBackground: true });
+    if (size === 'slides') {
+      await p.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1 });
+      const els = await p.$$('.sheet');
+      for (let i = 0; i < els.length; i++) await els[i].screenshot({ path: `${IMG}/${n}-${i + 1}.png` });
+    }
     if (size === 'letter') {
       // one PNG per page for the site (816 x 1056 CSS px per Letter page)
       await p.setViewport({ width: 816, height: 1056, deviceScaleFactor: 1 });

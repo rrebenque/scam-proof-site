@@ -371,3 +371,4 @@ def build(size, w, h):
 build('letter', '8.5in', '11in')
 build('a4', '210mm', '297mm')
 print('ok', ORDER)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extras.py')).read())
