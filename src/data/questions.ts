@@ -116,6 +116,21 @@ export const groups: { name: string; items: Question[] }[] = [
         a: 'No. Real utilities don\'t demand immediate payment to avoid a same-day shut-off. Hang up and call your utility on the number on your bill.',
         guide: 'utility-shutoff-call',
       },
+      {
+        q: 'A caller says my grandchild needs bail money and a driver will pick it up. Is it real?',
+        a: 'No. The FBI warns scammers send couriers, sometimes ride-share drivers, to collect bail cash from your home. Hang up, call your family member on a number you know is right, and never hand cash to someone at your door.',
+        guide: 'bail-money-courier',
+      },
+      {
+        q: 'A call says my Medicare card is expiring and asks for my number. Is it real?',
+        a: 'No. The FTC says Medicare won\'t call you to verify your card, and your new card is free. Hang up and call 1-800-MEDICARE yourself.',
+        guide: 'medicare-card-call',
+      },
+      {
+        q: 'A buyer wants me to read back a code that was texted to me. Should I?',
+        a: 'No. The FTC says never share a verification code with someone you didn\'t contact first. It lets them set up an account using your phone number. Block the buyer.',
+        guide: 'verification-code-request',
+      },
     ],
   },
   {
