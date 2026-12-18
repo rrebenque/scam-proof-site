@@ -47,6 +47,11 @@ export const groups: { name: string; items: Question[] }[] = [
         guide: 'pig-butchering',
       },
       {
+        q: 'I keep seeing ads with a famous person promoting an investment. Are they real?',
+        a: 'Treat them as scams. Regulators say scammers use fake or AI-made videos of famous people and promise guaranteed returns. Don\'t tap the ad, report it, and check any company with your financial regulator.',
+        guide: 'celebrity-investment-ads',
+      },
+      {
         q: 'Is a job that pays you to like videos real?',
         a: 'No. These task scams pay a few small amounts first, then ask you to deposit your own money to "unlock" earnings that aren\'t real. A real job never makes you pay to get paid.',
         guide: 'likes',
@@ -100,6 +105,16 @@ export const groups: { name: string; items: Question[] }[] = [
         q: 'A call says my Social Security number has been suspended. Is it real?',
         a: 'No. The Social Security Administration will never suspend your number, threaten you with arrest, or ask you to pay by gift card, wire transfer, internet currency or mailed cash. Hang up and report the call at oig.ssa.gov.',
         guide: 'social-security-call',
+      },
+      {
+        q: 'A call says I missed jury duty and must pay a fine. Is it real?',
+        a: 'No, treat it as a scam. The FTC says real law enforcement doesn\'t text or email an arrest warrant, and only scammers demand gift cards, payment apps or crypto. Hang up and call the court yourself.',
+        guide: 'jury-duty-call',
+      },
+      {
+        q: 'A call says my power will be cut off in 30 minutes unless I pay. Is it real?',
+        a: 'No. Real utilities don\'t demand immediate payment to avoid a same-day shut-off. Hang up and call your utility on the number on your bill.',
+        guide: 'utility-shutoff-call',
       },
     ],
   },

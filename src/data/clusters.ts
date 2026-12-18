@@ -44,7 +44,7 @@ export const clusters: Cluster[] = [
     slug: 'fake-bank-store-and-tech-support',
     intro: 'Calls, pop-ups and invoices that look like they come from your bank, a big store or tech support. These guides show how the fake ones work and how to reach the real company yourself.',
     name: 'Fake bank, store and tech support calls',
-    guides: ['safe-account', 'bitcoin-atm', 'amazon-call', 'popup', 'paypal-invoice', 'can-you-hear-me', 'fake-bank-number-search', 'fake-bank-fraud-alert-text'],
+    guides: ['safe-account', 'bitcoin-atm', 'amazon-call', 'popup', 'paypal-invoice', 'can-you-hear-me', 'fake-bank-number-search', 'fake-bank-fraud-alert-text', 'utility-shutoff-call'],
     pages: [{ href: '/what-scammers-say/', label: 'What scammers say, and what to say back' }],
   },
   {
@@ -52,7 +52,7 @@ export const clusters: Cluster[] = [
     slug: 'fake-tax-office-and-government',
     intro: 'Messages that claim to be from a tax office or government service, offering a refund or threatening a penalty. These guides show what the real agencies never do.',
     name: 'Fake tax office and government messages',
-    guides: ['hmrc-refund', 'cra-call', 'mygov-email', 'social-security-call'],
+    guides: ['hmrc-refund', 'cra-call', 'mygov-email', 'social-security-call', 'jury-duty-call'],
     pages: [{ href: '/what-scammers-say/', label: 'What scammers say, and what to say back' }],
   },
   {
@@ -60,7 +60,7 @@ export const clusters: Cluster[] = [
     slug: 'romance-investment-and-job-scams',
     intro: 'Scams that build trust slowly: an online match, a friendly wrong-number text, or an easy job offer. These guides show the signs before money changes hands.',
     name: 'Romance, investment and job scams',
-    guides: ['pig-butchering', 'romance-red-flags', 'likes'],
+    guides: ['pig-butchering', 'romance-red-flags', 'likes', 'celebrity-investment-ads'],
     pages: [{ href: '/help-someone-scammed/', label: 'Help someone who was scammed' }],
   },
   {
@@ -88,6 +88,9 @@ export const guideChannels: Record<string, ChannelId[]> = {
   'bitcoin-atm': ['call', 'in-person'],
   'grandchild-call': ['call'],
   'social-security-call': ['call'],
+  'jury-duty-call': ['call', 'text'],
+  'utility-shutoff-call': ['call'],
+  'celebrity-investment-ads': ['online'],
   'can-you-hear-me': ['call'],
   'fake-bank-fraud-alert-text': ['text', 'call'],
   'fake-bank-number-search': ['online', 'call'],
