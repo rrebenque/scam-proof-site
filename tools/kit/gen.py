@@ -260,10 +260,36 @@ def poster(no):
 <div class="never">No family safe word, <b>no money.</b> Real banks and agencies never ask for gift cards, crypto or cash, and never ask you to move your money.</div>'''
 P['fridge-poster'] = ('Fridge poster', 'The one rule and the six signs', poster)
 
-ORDER = ['scam-warning-signs', 'what-scammers-say', 'if-someone-calls-asking-for-money', 'family-safe-word', 'family-plan', 'important-numbers', 'phone-checklist', 'talking-with-a-parent-or-grandparent', 'if-it-already-happened', 'phone-card', 'wallet-cards', 'fridge-poster']
+
+LINES2 = [('Take your cash out and put it in a Bitcoin ATM to keep it safe.', 'No. Real businesses and agencies never tell you to use a Bitcoin ATM. I\u2019ll call my bank on the number on my card.'),
+ ('Grandpa, it\u2019s me. I\u2019m in trouble. Please don\u2019t tell anyone.', 'Tell me something only my real grandchild would know. I\u2019ll call you back on the number I have.'),
+ ('Your Social Security number has been suspended.', 'Hang up. I\u2019ll check my own Social Security account myself.'),
+ ('You missed jury duty. Pay a fine or be arrested.', 'Courts don\u2019t call to demand a fine. I\u2019ll call the court on a number I find myself.'),
+ ('Your power will be cut off in 30 minutes unless you pay.', 'I\u2019ll call my utility on the number on my bill.'),
+ ('Your grandson is in jail. A driver will pick up the bail cash. Keep it secret.', 'No driver gets cash from me. I\u2019m calling my family on the number I have.'),
+ ('I\u2019ll text you a code. Read it back so I know you\u2019re real.', 'No. A code is only for me. Blocked.'),
+ ('Your Medicare card is expiring. Read me your number.', 'Medicare won\u2019t call for that. I\u2019ll call 1-800-MEDICARE (1-800-633-4227).'),
+ ('I sent you money by mistake. Please send it back.', 'I won\u2019t send anything back. I\u2019ll contact the payment app\u2019s support.'),
+ ('Famous face, guaranteed returns. Invest today.', 'A famous face promising easy money is fake. I won\u2019t tap. I\u2019ll report the ad.')]
+P['more-scammer-lines'] = ('More lines scammers use', 'Ten newer scams, ten replies', lambda no: '<style>.t2 .head{margin:0 0 10pt;padding-bottom:8pt}.t2 .head img{height:64pt}.t2 h1{font-size:24pt}.t2 .sub{font-size:11.5pt}.t2 .pair{font-size:10.5pt}.t2 .pair .t,.t2 .pair .y{padding:5pt 9pt}.t2 .rule{margin:10pt 0 0;padding:10pt 16pt}.t2 .rule .big{font-size:16pt}</style><div class="t2">' + head(no, 'More lines scammers use', 'Ten newer scams, and what to say back. Keep this by the phone too.', SLICK) + pairs(LINES2) + rule('The pattern never changes', 'Hang up. Call back on a number you already have.') + '</div>')
+
+NEVER = [('A court', 'never calls or texts to demand a fine for missed jury duty, and never texts or emails an arrest warrant.'),
+ ('Social Security', 'never suspends your number, threatens you with arrest, or asks for gift cards, wire transfers, internet currency or mailed cash.'),
+ ('Medicare', 'never calls to verify your card or ask for your number. Your new card is free.'),
+ ('A utility company', 'never demands immediate payment to avoid a same-day shut-off, and never asks for gift cards or cryptocurrency.'),
+ ('Your bank', 'never asks you to move your money to keep it safe, and never needs the code it just texted you.'),
+ ('Any real business or agency', 'never tells you to use a Bitcoin ATM to protect your money or fix a problem.'),
+ ('A real court or police officer', 'never sends a driver to your home to collect bail money.'),
+ ('A real buyer', 'never needs you to read back a verification code.')]
+def never(no):
+    rows = ''.join(f'<div class="sign" style="align-items:center"><div style="flex:none;width:21%;font-family:S,serif;font-weight:700;font-size:13pt;color:#B81D27;line-height:1.15">{a}</div><div style="flex:1"><b style="font-family:A,sans-serif;font-size:12.5pt;display:inline;color:#12283F">never</b> {b.replace("never ", "", 1)}</div></div>' for a, b in NEVER)
+    return '<style>.t3 .head{margin:0 0 10pt;padding-bottom:8pt}.t3 .head img{height:64pt}.t3 h1{font-size:24pt}.t3 .sub{font-size:11.5pt}.t3 .sign{padding:8pt 12pt}.t3 .rule{margin:10pt 0 0;padding:10pt 16pt}</style><div class="t3">' + head(no, 'Who never asks for what', 'If anyone says they are one of these and asks for the thing on the right, it\u2019s a scam.', JUNE) + f'<div class="steps" style="gap:8pt">{rows}</div>' + rule('Still not sure?', 'Hang up. Call the real number on your card or bill.') + '</div>'
+P['who-never-asks'] = ('Who never asks for what', 'What real agencies and businesses never do', never)
+
+ORDER = ['scam-warning-signs', 'what-scammers-say', 'more-scammer-lines', 'who-never-asks', 'if-someone-calls-asking-for-money', 'family-safe-word', 'family-plan', 'important-numbers', 'phone-checklist', 'talking-with-a-parent-or-grandparent', 'if-it-already-happened', 'phone-card', 'wallet-cards', 'fridge-poster']
 
 def cover(title='The Family Protection Kit', lead='Printable sheets, cards and a fridge poster to help your family spot a scam, and know the one right move.', tags=None, ed=EDITION):
-    tags = tags or ['Warning signs', 'What to say back', 'Family safe word', 'Family plan', 'Important numbers', 'Phone checklist', 'Wallet cards', 'Fridge poster']
+    tags = tags or ['Warning signs', 'What to say back', 'Who never asks', 'Family safe word', 'Family plan', 'Important numbers', 'Phone checklist', 'Wallet cards', 'Fridge poster']
     return f'''<div class="frame"></div><div class="glow"></div>
 <div class="brand">{SHIELD}Scam-Proof Money</div>
 <div style="margin-top:1.1in" class="ed">{ed}</div>
@@ -304,6 +330,7 @@ def doc(sheets, w, h):
 LP = []
 LP.append(('lp', head('', 'The one rule', 'If anyone calls, texts or emails asking for money or details:', SLICK) + rule('Every time', 'Hang up. Call back on a number you already have.') + '<div class="steps">' + step(1, 'Hang up', 'Even if it sounds like family or your bank.', 'red') + step(2, 'Call back', 'On the number on your card, or one saved in your phone.') + step(3, 'No safe word, no money', 'Ask for the family safe word.', 'green') + '</div>'))
 LP.append(('lp', head('', 'Never pay this way', 'Real banks and agencies never ask for these.', SLICK) + '<div class="steps">' + step('✕', 'Gift cards', '', 'red') + step('✕', 'Cryptocurrency or a Bitcoin machine', '', 'red') + step('✕', 'Cash handed to a courier', '', 'red') + step('✕', 'Moving your money to a “safe account”', '', 'red') + step('✕', 'Reading out a code that was texted to you', '', 'red') + '</div>' + rule('Already sent money?', 'Call your bank now, on the number on your card.')))
+LP.append(('lp', head('', 'Who never asks for what', 'If anyone says they are one of these and asks for it, it is a scam.', None) + '<div class="steps" style="gap:12pt">' + ''.join(f'<div class="sign" style="flex-direction:column;gap:2pt"><b style="color:#B81D27">{a}</b>never {b.replace("never ", "", 1)}</div>' for a, b in [NEVER[0], NEVER[1], NEVER[2], NEVER[3], NEVER[4]]) + '</div>'))
 LP.append(('lp', head('', 'Warning signs (1 of 2)', 'The signs repeat. Learn them, and the right move.', None) + '<div class="steps" style="gap:16pt">' + ''.join(f'<div class="sign">{ic(i)}<div><b>{a}</b><span class="mv">Right move</span>{b}</div></div>' for i, a, b in SIGNS[:3]) + '</div>'))
 LP.append(('lp', head('', 'Warning signs (2 of 2)', 'The signs repeat. Learn them, and the right move.', None) + '<div class="steps" style="gap:16pt">' + ''.join(f'<div class="sign">{ic(i)}<div><b>{a}</b><span class="mv">Right move</span>{b}</div></div>' for i, a, b in SIGNS[3:]) + '</div>'))
 LP.append(('lp', head('', 'What to say back (1 of 2)', 'Keep this by the phone.', None) + pairs(LINES[:5], 1)))
@@ -335,7 +362,7 @@ def build(size, w, h):
     pages.append(sheet(back(), 'cover'))
     open(f'{d}/family-protection-kit-booklet.html', 'w').write(doc(pages, w, h))
     # large print
-    lp = [sheet(cover('The Family Protection Kit', 'Large-print edition. The most important pages, in bigger type.', ['The one rule', 'Never pay this way', 'Warning signs', 'What to say back', 'Safe word', 'Who to call', 'Important numbers'], EDITION + ' · Large print'), 'cover')]
+    lp = [sheet(cover('The Family Protection Kit', 'Large-print edition. The most important pages, in bigger type.', ['The one rule', 'Never pay this way', 'Warning signs', 'What to say back', 'Who never asks', 'Safe word', 'Who to call', 'Important numbers'], EDITION + ' · Large print'), 'cover')]
     lp += [sheet(b, 'lp', 'Large print', f'Page {i+2}', str(i + 2)) for i, (_, b) in enumerate(LP)]
     open(f'{d}/family-protection-kit-large-print.html', 'w').write(doc(lp, w, h))
     # covers for site images
