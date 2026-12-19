@@ -8,7 +8,7 @@
       "scheduled": "2026-11-24",
       "live": true,
       "published": "2026-11-23T16:30:31-08:00",
-      "title": "That \u201cWrong Number\u201d Text Could Cost You Your Life Savings #shorts"
+      "title": "That “Wrong Number” Text Could Cost You Your Life Savings #shorts"
     },
     {
       "guide": "likes",
@@ -276,7 +276,9 @@
       "kind": "short",
       "id": "bfGThYQKtkc",
       "scheduled": "2026-12-19",
-      "live": false
+      "live": true,
+      "title": "Your Social Security Number Is NOT Suspended #shorts",
+      "published": "2026-12-19T05:17:31.509Z"
     },
     {
       "guide": "jury-duty-call",
