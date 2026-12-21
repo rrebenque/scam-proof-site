@@ -23,10 +23,22 @@ sources:
     url: "https://consumer.ftc.gov/consumer-alerts/2018/12/what-social-security-scam-sounds"
   - label: "FTC Consumer Alert: Getting calls from the SSA?"
     url: "https://consumer.ftc.gov/consumer-alerts/2019/03/getting-calls-ssa"
-reviewed: "2026-12-13"
+  - label: "SSA: Protect yourself from scams"
+    url: "https://www.ssa.gov/scam/"
+reviewed: "2026-12-22"
 ---
 
-The Social Security Administration (SSA) Office of the Inspector General (OIG) says scammers call people and claim there's a problem with their Social Security number or account. The most common story is that your number has been suspended. If a call tells you that, it's a scam.
+The Social Security Administration (SSA) Office of the Inspector General (OIG) warns that scammers call, text and email people claiming there's a problem with their Social Security number, account or payments. A favourite story is that your number has been "suspended". If anyone tells you that, it's a scam.
+
+## How does the Social Security scam work?
+
+The SSA and its OIG describe the tricks:
+
+1. **The contact.** A call, text, email, letter or social media message says there's a problem with your Social Security number or benefits. The caller ID may show an official number, or your local police.
+2. **The proof.** The scammer uses the real names of SSA or OIG staff, which are often public online. They may quote a "badge number", or email or text you photos of badges, credentials or official-looking documents. The SSA says real federal employees will never send photos of their badges to demand payment.
+3. **The threat.** Your number was used in a crime, they say. You'll be arrested, sued, or have your bank account seized unless you act now.
+4. **The transfer.** You may be told you're being transferred to a law enforcement agent. The SSA says legitimate companies and agencies can't transfer your call directly to the SSA or its OIG.
+5. **The payment.** You're told to pay, or to move your money to a "protected" account, using gift cards, gold or silver, prepaid debit cards, wire transfers, cryptocurrency or mailed cash. Some scammers even arrange to meet you to collect cash or gold. See [the payment methods only scammers ask for](/scams/pay-methods/).
 
 ## What will Social Security never do?
 
@@ -38,20 +50,40 @@ According to the OIG, the SSA will never:
 - Promise a benefit increase or other help in exchange for payment.
 - Send official letters or reports containing your personal information by email.
 
-If you really owe the SSA money, it sends a letter with your payment options and your appeal rights.
+The SSA also says it will never ask for sensitive or personal information through social media, email or text. And if you really owe the SSA money, it mails you a letter with your payment options and your right to appeal.
 
-## How does the Social Security scam call work?
+## What are the four signs of a scam?
 
-The OIG says the callers use the real names of SSA and OIG officials, which are often public online. They may quote a made-up "badge number", send an email attachment about an "investigation", or text a link to "learn more". The aim is to frighten you into pressing a button, giving out your Social Security number, or paying. See also the [fake tax office call](/scams/cra-call/), which uses the same arrest threats in Canada.
+The SSA sums them up:
+
+1. They **pretend to be from an agency** you know.
+2. They say there's a **problem or a prize**.
+3. They **pressure you** to act right now.
+4. They tell you to **pay in a specific way**.
+
+Other warning signs the SSA lists: a demand to keep it secret, a request for information or payment for your cost-of-living adjustment (COLA), and a fee for a government form or a replacement Social Security card that is free.
 
 ## What should I do if I get one of these calls?
 
-- **Hang up.** The OIG's advice for an unsolicited government call that threatens you is to just hang up.
-- **Don't press 1 or call back** a number the caller gave you.
-- **Don't give out** your Social Security number, card number or bank details.
-- **Check for yourself.** If you're worried, sign in to your own Social Security account directly, or contact the SSA through its official website.
-- **Report it** at [oig.ssa.gov](https://oig.ssa.gov), and at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov).
+1. **Pause.** If the call makes you feel rushed or upset, stop and talk to someone you trust.
+2. **Hang up**, or ignore the message. The Inspector General's advice: if anyone calls you out of the blue from a government agency and threatens you, just hang up.
+3. **Don't click links or open attachments**, and don't call back a number the caller gave you.
+4. **Don't share personal information**, even if the caller already knows some of it.
+5. **Check for yourself.** Sign in to your own my Social Security account at ssa.gov/myaccount, or contact the SSA through its official website.
+
+## How can I protect my Social Security account?
+
+The SSA suggests creating a my Social Security account at ssa.gov/myaccount, even if you don't need it yet. It stops identity thieves from opening an account in your name, and you'll get an alert straight away if anyone tries to change your address or direct deposit.
+
+Watch out for fake SSA accounts on social media too. The SSA lists its real accounts at ssa.gov/socialmedia, and says real links end in ".gov".
 
 ## What if I already gave my Social Security number or paid?
 
-Tell your bank or card company right away, and report the call at oig.ssa.gov. If you gave your Social Security number, see [IdentityTheft.gov](https://www.identitytheft.gov) for a recovery plan. For steps in the US and other countries, see [I've been scammed](/been-scammed/).
+- **Stop all contact** and block the scammer's number or email.
+- **Report it** to the OIG at [oig.ssa.gov](https://oig.ssa.gov), and to the FTC at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov). If you lost money, the SSA says also call your local police.
+- **Protect your credit.** The SSA says to contact the three credit bureaus (Equifax, Experian and TransUnion) to add a fraud alert.
+- **Get a recovery plan** at [IdentityTheft.gov](https://www.identitytheft.gov).
+- **Change your password** if the scammer had your login.
+- **Tell your bank** if you paid or gave bank details.
+
+See [I've been scammed](/been-scammed/) for other countries, and [the fake Medicare card call](/scams/medicare-card-call/) for a similar scam.

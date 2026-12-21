@@ -349,4 +349,60 @@ export const examples: Example[] = [
     ],
     flags: [1, 2, 3, 4],
   },
+  {
+    guide: 'accidental-payment-scam',
+    channel: 'Chat message',
+    from: 'Payment app: Jordan M.',
+    messages: [
+      '[[1:Jordan M. sent you $480.00]]',
+      'OMG I\u2019m so sorry, that was meant for my landlord!! [[2:Can you send it back right now? Cash App is easier for me.]]',
+      '[[3:Please, that\u2019s my rent and I\u2019ll be evicted. Why are you ignoring me??]] [[4:Or just buy a gift card and send me the code.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'celebrity-investment-ads',
+    channel: 'Web page',
+    from: 'A sponsored post in your social media feed',
+    market: 'US, UK, Australia',
+    messages: [
+      'Sponsored \u00b7 [[1:\u201cThis is the platform I use to grow my savings,\u201d says famous TV host in leaked interview]]',
+      '[[2:Deposit $250 and get guaranteed returns of $1,000 a week. No risk.]] [[3:Only 12 spots left today!]]',
+      '[[4:Your account: $250 \u2192 $1,940 in 3 days]] Register now: quick-profit-ai[.]com',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'bitcoin-atm',
+    channel: 'Phone call',
+    from: 'Caller ID: Fraud Department',
+    market: 'US, UK, Canada, Australia',
+    messages: [
+      '[[1:We\u2019ve detected unauthorized charges on your account, and your identity is linked to a money laundering case.]]',
+      '[[2:Go to your bank and withdraw $9,000 in cash.]] [[3:I\u2019ll text you a QR code for a secure safety locker at the gas station on Main Street.]] [[4:Stay on the line, and don\u2019t tell the bank staff why.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'grandchild-call',
+    channel: 'Phone call',
+    from: 'Unknown number: (555) 011-7742',
+    market: 'US, UK, Canada, Australia',
+    messages: [
+      '[[1:Grandpa? It\u2019s me. I got arrested after a car accident and I\u2019m really scared.]] [[2:Please don\u2019t tell Mom, she\u2019ll freak out.]]',
+      '[[4:This is Officer Daniels.]] [[3:Bail is $4,000, and it has to be sent by wire transfer today.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'social-security-call',
+    channel: 'Phone call',
+    from: 'Caller ID: Social Security Administration',
+    market: 'US',
+    messages: [
+      '[[1:Your Social Security number has been suspended because it was used in a crime in Texas.]]',
+      '[[4:I\u2019m Agent Morris, badge number 4471. I\u2019m emailing you the case report.]] [[2:To avoid arrest today, you must pay a $2,500 fine]] [[3:with gift cards from any store.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
 ];
