@@ -23,23 +23,51 @@ sources:
     url: "https://www.fcc.gov/node/216043"
   - label: "CMS: New Medicare card, same old scammers"
     url: "https://www.cms.gov/files/document/scam-alert-print-drop-05-08-2018-final-508pdf"
-reviewed: "2026-12-18"
+  - label: "Medicare.gov: Reporting Medicare fraud and abuse (when Medicare may call you)"
+    url: "https://www.medicare.gov/basics/reporting-medicare-fraud-and-abuse"
+reviewed: "2026-12-22"
 ---
 
-In a Medicare card scam, a caller says your card is expiring or that you need a new one. The FTC says Medicare won't call you to verify your card.
+In a Medicare card scam, a caller says your card is expiring, that you need a "new plastic card", or that they need your Medicare number to "verify your identity". The FTC says Medicare won't call you to verify your card. Medicare cards are paper, not plastic, and they're free.
 
-## How does the Medicare card scam work?
+## Why do scammers want my Medicare number?
 
-Scammers ask for your Medicare number to "verify your identity" or offer "new plastic cards". The FTC says your Medicare number is valuable, so don't share it over the phone with anyone for any reason. CMS says your new card is free, and if anyone says you need to pay for it, that's a scam.
+The FTC says your Medicare number is valuable. With it, a scammer can bill Medicare for things you never got, or use your details to get medical care in your name. That's medical identity theft.
+
+## What do Medicare scam calls sound like?
+
+- **"Your card is expiring."** Callers offer "new plastic cards". CMS, which runs Medicare, says your card is free, and if anyone says you need to pay for it, it's a scam.
+- **"We need to verify your number."** The FTC says scammers ask for your Medicare number to "verify your identity".
+- **"You qualify for a free brace."** The FTC says some offer a free "Medicare-approved" back or knee brace if you give them your number. Your doctor will talk about any equipment you need at an appointment, not have someone call you out of the blue.
+- **"Your benefits will be cancelled."** The FCC says to hang up if anyone threatens to cancel your health benefits unless you share your details.
+
+## When does Medicare actually call?
+
+Medicare.gov says Medicare will never call you to sell you anything, or visit you at home. Medicare, or someone working for it, only calls and asks for personal information in a few cases:
+
+- A Medicare health or drug plan you already belong to may call you. So can the agent who helped you join.
+- A customer service representative from 1-800-MEDICARE may call you back, if you called and left a message or were told someone would call you.
+- If you reported suspected fraud, someone may call to follow up on your report.
+
+If a call doesn't fit one of these, treat it as a scam.
 
 ## What should I do if a call asks for my Medicare number?
 
 1. **Hang up.** Caller ID can be faked.
-2. **Don't share your Medicare or Social Security number.**
-3. **Call 1-800-MEDICARE (1-800-633-4227)**, or the number on the back of your card, to check.
+2. **Don't share your Medicare or Social Security number** over the phone, for any reason. Medicare.gov says to give them only to your doctor or people who should have them, like insurers acting for you or your local State Health Insurance Assistance Program (SHIP).
+3. **Don't join a plan over the phone** unless you made the call and asked for help.
+4. **Call to check.** Call 1-800-MEDICARE (1-800-633-4227), or the number on the back of your card.
 
-The FCC says to hang up and call 1-800-MEDICARE if anyone threatens to cancel your benefits unless you share information.
+## How can I check nobody is using my number?
 
-## What if I already shared my number?
+- **Look at your claims.** Medicare.gov suggests setting up a secure Medicare.gov account, where you can see your Original Medicare claims as soon as they're processed.
+- **Compare your statements** with your own records and receipts. The FTC says to look for double charges, things you never got, or things your doctor didn't order, like back or knee braces.
+- **Ask about anything odd.** If something doesn't match, call your doctor or health plan. If you suspect health care fraud, the FTC says to contact your state's Senior Medicare Patrol (find yours at smpresource.org).
 
-Contact 1-800-MEDICARE, and report it at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov). Our guide to [Social Security number calls](/scams/social-security-call/) covers a similar scam.
+## What if I already gave my Medicare number?
+
+- **Report it to Medicare.** Call 1-800-MEDICARE (1-800-633-4227), or report it online to the HHS Office of Inspector General at oig.hhs.gov. If you have a Medicare Advantage or drug plan, Medicare.gov also lists the I-MEDIC line, 1-877-7SAFERX (1-877-772-3379).
+- **Watch your records.** The FTC says if someone used your information to get medical care, get copies of your records from each provider and report any mistakes. Report medical identity theft at [IdentityTheft.gov](https://www.identitytheft.gov) to get a recovery plan.
+- **Report the scam** to the FTC at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov).
+
+If they also asked for your Social Security number, see [the fake Social Security call](/scams/social-security-call/).

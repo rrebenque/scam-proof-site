@@ -23,27 +23,52 @@ sources:
     url: "https://consumer.ftc.gov/consumer-alerts/2022/08/only-scammers-demand-utility-payments-cryptocurrency/"
   - label: "AARP: Utility scams"
     url: "https://www.aarp.org/money/scams-fraud/utility/"
-reviewed: "2026-12-18"
+  - label: "Utilities United Against Scams (UUAS)"
+    url: "https://www.utilitiesunited.org/"
+  - label: "UUAS fact sheet: How to spot a scam (caller ID can show your utility’s name)"
+    url: "https://www.leegov.com/utilities/Documents/Utilities%20United%20Against%20Scams_Fact%20Sheet.pdf"
+reviewed: "2026-12-22"
 ---
 
-In a utility shut-off scam, someone calls, texts or emails pretending to be your electric, gas or water company. They say your service will be cut off in minutes or hours unless you pay. The US Federal Trade Commission (FTC) says to ignore them.
+In a utility shut-off scam, someone calls, texts, emails or even knocks on your door pretending to be your electric, gas or water company. They say your service will be cut off unless you pay right away. The US Federal Trade Commission (FTC) says real utility companies don't demand immediate payment like this. The scammers want to frighten you into paying before you can check what they're saying.
 
 ## How does the utility shut-off scam work?
 
-The caller creates panic: your power will be off today, so pay now. They then tell you how to pay, often with a gift card, cryptocurrency, a payment app or a wire transfer. The FTC warns that only scammers demand utility payments this way.
+1. **The threat.** A call, text or email says you're behind on your bill and your power, gas or water will be shut off today.
+2. **The rush.** You're told there's no time to check. Pay now, or lose service.
+3. **The payment.** You're told to pay by wire transfer (like Western Union or MoneyGram), cryptocurrency, a payment app, or a gift card, by reading out the numbers on the back. The FTC says scammers insist on these because your money is hard to get back once it's sent.
+4. **The crypto version.** In one version the FTC describes, a text with your utility's logo carries a QR code. You're told to scan it at a Bitcoin ATM to pay, or be disconnected. See [the Bitcoin ATM scam](/scams/bitcoin-atm/).
+
+## Why does it look like my real utility?
+
+- **The name looks right.** Utilities United Against Scams, a group of more than 150 US and Canadian electric, water and gas utilities, warns that your caller ID may even show your utility's name.
+- **Fake search ads.** The FTC warns that paid ads at the top of search results may pretend to be real utilities, sometimes charging extra fees. If you search online, scroll past the ads to the regular results. Better still, use the number on your bill.
+- **Someone at the door.** Scammers also turn up in person. The FTC says don't let anyone pressure you into letting them into your home.
 
 ## What do real utility companies do?
 
-Real utilities don't demand immediate payment to avoid a same-day disconnection. They notify you in writing before a shut-off, and may offer a repayment plan. Check your bill, or your online account, for the real status.
+- **They warn you in writing first.** The FTC says that before shutting off service, real utilities notify you in writing and offer a repayment plan.
+- **They don't demand same-day payment.** Real utilities don't demand immediate payment to avoid a same-day disconnection.
+- **They don't take gift cards or crypto.** Real utilities won't ask you to pay by wire, cryptocurrency, payment app or gift card. The FTC says no legitimate business will, and only scammers say you can pay only in one of those ways.
 
-## What should I do if a call says my power will be cut off?
+Our guide to [the payment methods only scammers ask for](/scams/pay-methods/) explains why.
 
-1. **Don't pay, and don't give any personal information.**
-2. **Hang up.** Don't use a number the caller gives you.
-3. **Call your utility** on the number on your bill or on its official website, and ask about your account.
+## How do I check if I really owe money?
 
-Our guide to [the payment methods only scammers ask for](/scams/pay-methods/) explains why gift cards and crypto are red flags.
+1. **Hang up**, or don't reply to the text and don't tap its link.
+2. **Contact your utility yourself**, on the number printed on your bill or through its official website or app. Ask about your balance and any pending payments.
+3. **Check your account online**, if you already have a login with your utility.
+
+Utilities United Against Scams gives the same advice: if you're not sure who a caller or service worker is, call your utility directly to check your account.
+
+## What if I really am behind on my bills?
+
+Talk to your utility on its real number. The FTC suggests asking about payment arrangements, budget billing, or ways to reduce how much you use. Remember that a real utility warns you in writing and offers a repayment plan before cutting you off.
 
 ## What if I already paid?
 
-Act quickly. Contact the company you paid with (the gift card company or payment app) and your bank, and tell your real utility. Then report it at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov). See [I've been scammed](/been-scammed/) for other countries.
+- **Contact the company you used to pay** straight away: the gift card company, the wire service, the payment app or your bank. Tell them it was a scam. The FTC's "What To Do if You Were Scammed" guide has steps for each way of paying.
+- **Tell your real utility**, using a number you know is right.
+- **Report it.** The FTC says to report utility scams to your utility, to the FTC at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov), and to your state attorney general.
+
+See [I've been scammed](/been-scammed/) for Canada and other countries.

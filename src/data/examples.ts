@@ -294,4 +294,59 @@ export const examples: Example[] = [
     ],
     flags: [1, 2, 3, 4],
   },
+  {
+    guide: 'jury-duty-call',
+    channel: 'Phone call',
+    from: 'Caller ID: Sheriff\u2019s Office',
+    market: 'US',
+    messages: [
+      'This is Deputy Ray Collins. [[1:You failed to appear for jury duty, and there\u2019s a $1,500 fine.]]',
+      '[[4:If you hang up, officers will come to arrest you today.]] [[2:I\u2019m texting you the warrant now.]] [[3:You can clear it with gift cards, or at a crypto payment kiosk.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'utility-shutoff-call',
+    channel: 'Text message',
+    from: '+1 (555) 016-4471',
+    market: 'US, Canada',
+    messages: [
+      '[[1:City Power: Your account is past due. Service will be disconnected TODAY at 2:00 PM.]] [[4:This is your final notice.]]',
+      '[[3:Scan the attached QR code]] [[2:at any Bitcoin ATM]] to pay $386.20 and keep your power on.',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'bail-money-courier',
+    channel: 'Phone call',
+    from: 'Unknown number: (555) 018-2265',
+    market: 'US',
+    messages: [
+      'Grandma, it\u2019s me. I was in a car crash and they arrested me. Please don\u2019t be mad.',
+      'This is attorney Greene. [[1:Bail is $9,000, in cash, in an envelope.]] [[4:The bank closes at five, so please go now.]]',
+      '[[2:A courier will come to your house at six to collect it.]] [[3:There\u2019s a gag order on the case, so you can\u2019t tell anyone.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'medicare-card-call',
+    channel: 'Phone call',
+    from: 'Caller ID: Medicare Services',
+    market: 'US',
+    messages: [
+      '[[1:Your Medicare card is expiring, and we\u2019re sending your new plastic card.]] [[2:There\u2019s a $19.95 processing fee.]]',
+      '[[3:First I need to verify your Medicare number and Social Security number.]] [[4:If we can\u2019t verify it today, your benefits will be cancelled.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'verification-code-request',
+    channel: 'Chat message',
+    from: 'A buyer on a marketplace app',
+    messages: [
+      'Hi, is the bike still for sale? [[4:Text me at (555) 012-6604, I\u2019m not on here much.]]',
+      '[[2:Before I pay, I need to make sure you\u2019re a real seller.]] [[1:I sent a code to your phone. Can you read it to me?]] [[3:Quick please, I\u2019m leaving now to come get it.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
 ];
