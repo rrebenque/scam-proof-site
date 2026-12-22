@@ -7,7 +7,8 @@ import ShareBar from '../components/ShareBar.astro';
 const pages = [
   { slug: 'scam-warning-signs', title: 'Scam warning signs', desc: 'The six signs that keep repeating, each with its right move.' },
   { slug: 'what-scammers-say', title: 'What scammers say, and what to say back', desc: 'Ten lines scammers use again and again, each with a reply.' },
-  { slug: 'more-scammer-lines', title: 'More lines scammers use', desc: 'Thirteen newer scams: Bitcoin ATM, fake grandchild, Social Security, jury duty, utility shut-off, bail courier, codes, Medicare, sent-by-mistake payments, celebrity ads, fake bank numbers, cloned voices, fake fraud alerts.', isNew: true },
+  { slug: 'more-scammer-lines', title: 'Scam lines on the phone', desc: 'Fourteen more calls and what to say back: the IRS, Social Security, Medicare, jury duty, debt collectors, charities, student loans, a crying grandchild and more.', isNew: true },
+  { slug: 'scam-lines-online', title: 'Scam lines by text, email and online', desc: 'Twelve more messages and the right answer to each: fake invoices, full storage, blackmail emails, prizes, traffic tickets, event tickets, rentals and more.', isNew: true },
   { slug: 'who-never-asks', title: 'Who never asks for what', desc: 'What courts, Social Security, Medicare, utilities, banks and real businesses never do.', isNew: true },
   { slug: 'if-someone-calls-asking-for-money', title: 'Someone is calling asking for money?', desc: 'Five steps to keep by the phone.' },
   { slug: 'family-safe-word', title: 'Our family safe word', desc: 'How to choose one and share it, face to face.' },
@@ -23,14 +24,14 @@ const pages = [
 ];
 const dl = (slug: string, size: 'letter' | 'a4') => `/downloads/${slug}-${size}.pdf`;
 ---
-<Base title="Free Family Protection Kit: Printable Scam Booklet, Wallet Cards and Poster" description="A free 17-page printable booklet to protect your family from scams: warning signs, safe word, family plan, wallet cards, fridge poster and a large-print edition.">
+<Base title="Free Family Protection Kit: Printable Scam Booklet, Wallet Cards and Poster" description="A free 18-page printable booklet to protect your family from scams: warning signs, safe word, family plan, wallet cards, fridge poster and a large-print edition.">
   <section class="top">
     <div class="wrap top-in">
       <div>
         <p class="crumb"><a href="/">Home</a> › <a href="/tools/">Help and tools</a></p>
         <p class="eyebrow"><span>Free</span> No sign-up. No email.</p>
         <h1>The Family Protection Kit</h1>
-        <p class="lead">A 17-page printable booklet to help your whole family spot a scam, and know the one right move. Everything in it comes from our guides, which list their sources. Updated 18 December 2026 with the newest scams.</p>
+        <p class="lead">A 18-page printable booklet to help your whole family spot a scam, and know the one right move. Everything in it comes from our guides, which list their sources. Updated 22 December 2026 with the newest scams.</p>
         <div class="btns">
           <a class="btn big" href={dl('family-protection-kit-booklet', 'letter')} download>Download the booklet (US Letter)</a>
           <a class="btn alt big" href={dl('family-protection-kit-booklet', 'a4')} download>A4 paper</a>
@@ -43,7 +44,7 @@ const dl = (slug: string, size: 'letter' | 'a4') => `/downloads/${slug}-${size}.
 
   <div class="wrap page">
     <ul class="facts">
-      <li><strong>17</strong> pages</li>
+      <li><strong>18</strong> pages</li>
       <li><strong>4</strong> wallet cards</li>
       <li><strong>1</strong> fridge poster</li>
       <li><strong>Large print</strong> edition</li>
@@ -113,7 +114,7 @@ const dl = (slug: string, size: 'letter' | 'a4') => `/downloads/${slug}-${size}.
 
     <h2>Free to share</h2>
     <p>Print as many as you like, and pass them to family, friends, neighbours, clubs and community groups. Please don't edit them or sell them.</p>
-    <p class="meta">Last reviewed: {fmtDate('2026-12-18')}. General information only, not legal or financial advice.</p>
+    <p class="meta">Last reviewed: {fmtDate('2026-12-22')}. General information only, not legal or financial advice.</p>
   </div>
 </Base>
 

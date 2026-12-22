@@ -1,6 +1,6 @@
 # Family Protection Kit PDFs (premium edition, Dec 2026)
 
-`gen.py` writes HTML to /tmp/kit/letter and /tmp/kit/a4: every single page, the 17-page
+`gen.py` writes HTML to /tmp/kit/letter and /tmp/kit/a4: every single page, the 18-page
 booklet (`family-protection-kit-booklet`), the large-print edition
 (`family-protection-kit-large-print`) and a cover for site images.
 `pdf.mjs` renders them to `public/downloads/<name>-letter.pdf` / `-a4.pdf`, FAILS if any

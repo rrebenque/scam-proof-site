@@ -274,7 +274,26 @@ LINES2 = [('Take your cash out and put it in a Bitcoin ATM to keep it safe.', 'N
  ('Thanks for calling your bank. Read me the code we just texted you.', 'I found this number in a search. I\u2019ll hang up and call the number on the back of my card.'),
  ('It\u2019s really me. You know my voice.', 'Voices can be copied. What\u2019s our family safe word?'),
  ('Did you make a $1,200 purchase? Reply YES or NO.', 'I won\u2019t reply. I\u2019ll check my bank\u2019s app or call the number on my card.')]
-P['more-scammer-lines'] = ('More lines scammers use', 'Thirteen newer scams, thirteen replies', lambda no: '<style>.t2 .head{margin:0 0 8pt;padding-bottom:6pt}.t2 .head img{height:56pt}.t2 h1{font-size:23pt}.t2 .sub{font-size:11pt}.t2 .grid2{gap:6pt 10pt!important}.t2 .pair{font-size:9.8pt;line-height:1.24}.t2 .pair i{font-size:7pt;display:inline;margin-right:5pt}.t2 .pair .t,.t2 .pair .y{padding:4pt 8pt}.t2 .rule{margin:8pt 0 0;padding:8pt 14pt}.t2 .rule .big{font-size:15pt}</style><div class="t2">' + head(no, 'More lines scammers use', 'Thirteen newer scams, and what to say back. Keep this by the phone too.', SLICK) + pairs(LINES2) + rule('The pattern never changes', 'Hang up. Call back on a number you already have.') + '</div>')
+# Eps 39-52 (wording from each guide's answer / rightMove)
+LINES3 = [('This is the IRS. Pay with gift cards today or be arrested.', 'The IRS doesn’t ask for gift cards. I’ll check my tax account on the official website.'),
+ ('Donate right now. Gift cards are fastest.', 'Real charities don’t need gift cards. I’ll look you up and give my own way.'),
+ ('You qualify for a lower card rate. Press 1.', 'I’ll call the number on the back of my card and ask for it myself, for free.'),
+ ('You owe a debt. Pay now or go to jail.', 'Send me the details in writing. Real collectors can’t threaten me with arrest.'),
+ ('We can forgive your student loans for a small fee.', 'Real help is free. I’ll go to StudentAid.gov or my loan servicer.')]
+LINES4 = [('You’ve been charged $399. Call this number to cancel.', 'I won’t call. I’ll check my bank or card statement myself.'),
+ ('Your storage is full. Your photos will be deleted today.', 'I won’t tap. I’ll check my storage in my phone’s own settings.'),
+ ('I have your password and a video of you. Send Bitcoin.', 'It’s a bluff. I won’t pay or reply. I’ll change that password and report it.'),
+ ('You’ve won! Just pay the fee to claim your prize.', 'Real prizes are free. I won’t pay to collect one.'),
+ ('Unpaid traffic ticket. Pay now or lose your license.', 'I won’t tap. I’ll contact the DMV on a number I already know is real.'),
+ ('Your account will be disabled. Appeal here.', 'I won’t tap. I’ll open the real app and check my account there.'),
+ ('I have two tickets to the sold-out show. Pay me by app.', 'I only buy from the official seller or an established reseller, by credit card.'),
+ ('Wire the deposit today to hold the rental.', 'I don’t wire money. I’ll book on the real site and pay by credit card.')]
+BY_PHONE = [LINES2[k] for k in (0, 1, 2, 3, 4, 5, 7, 10, 11)] + LINES3
+ONLINE = [LINES2[k] for k in (6, 8, 9, 12)] + LINES4
+assert len(BY_PHONE) + len(ONLINE) == len(LINES2) + len(LINES3) + len(LINES4)
+T2 = '<style>.t2 .head{margin:0 0 8pt;padding-bottom:6pt}.t2 .head img{height:56pt}.t2 h1{font-size:23pt}.t2 .sub{font-size:11pt}.t2 .grid2{gap:6pt 10pt!important}.t2 .pair{font-size:9.8pt;line-height:1.24}.t2 .pair i{font-size:7pt;display:inline;margin-right:5pt}.t2 .pair .t,.t2 .pair .y{padding:4pt 8pt}.t2 .rule{margin:8pt 0 0;padding:8pt 14pt}.t2 .rule .big{font-size:15pt}.t2 .panel{margin-top:8pt;font-size:10.5pt}</style><div class="t2">'
+P['more-scammer-lines'] = ('Scam lines on the phone', 'Fourteen more calls, and what to say', lambda no: T2 + head(no, 'Scam lines on the phone', 'Fourteen more calls, and what to say back. Keep this by the phone too.', SLICK) + pairs(BY_PHONE) + rule('The pattern never changes', 'Hang up. Call back on a number you already have.') + '</div>')
+P['scam-lines-online'] = ('Scam lines by text, email and online', 'Twelve more messages, and what to do', lambda no: T2 + head(no, 'Scam lines by text, email and online', 'Twelve more messages, and the right answer to each.', SLICK) + pairs(ONLINE) + '<div class="panel"><b style="color:#12283F">Buying a gift card in a store?</b> Check it first. Look for a scratched-off PIN cover, removed stickers or torn packaging. If it looks tampered with, tell a cashier and pick another card.</div>' + rule('Every time', 'Don’t tap, don’t reply. Check it yourself in the real app or website.') + '</div>')
 
 NEVER = [('A court', 'never calls or texts to demand a fine for missed jury duty, and never texts or emails an arrest warrant.'),
  ('Social Security', 'never suspends your number, threatens you with arrest, or asks for gift cards, wire transfers, internet currency or mailed cash.'),
@@ -289,7 +308,7 @@ def never(no):
     return '<style>.t3 .head{margin:0 0 10pt;padding-bottom:8pt}.t3 .head img{height:64pt}.t3 h1{font-size:24pt}.t3 .sub{font-size:11.5pt}.t3 .sign{padding:8pt 12pt}.t3 .rule{margin:10pt 0 0;padding:10pt 16pt}</style><div class="t3">' + head(no, 'Who never asks for what', 'If anyone says they are one of these and asks for the thing on the right, it\u2019s a scam.', JUNE) + f'<div class="steps" style="gap:8pt">{rows}</div>' + rule('Still not sure?', 'Hang up. Call the real number on your card or bill.') + '</div>'
 P['who-never-asks'] = ('Who never asks for what', 'What real agencies and businesses never do', never)
 
-ORDER = ['scam-warning-signs', 'what-scammers-say', 'more-scammer-lines', 'who-never-asks', 'if-someone-calls-asking-for-money', 'family-safe-word', 'family-plan', 'important-numbers', 'phone-checklist', 'talking-with-a-parent-or-grandparent', 'if-it-already-happened', 'phone-card', 'wallet-cards', 'fridge-poster']
+ORDER = ['scam-warning-signs', 'what-scammers-say', 'more-scammer-lines', 'scam-lines-online', 'who-never-asks', 'if-someone-calls-asking-for-money', 'family-safe-word', 'family-plan', 'important-numbers', 'phone-checklist', 'talking-with-a-parent-or-grandparent', 'if-it-already-happened', 'phone-card', 'wallet-cards', 'fridge-poster']
 
 def cover(title='The Family Protection Kit', lead='Printable sheets, cards and a fridge poster to help your family spot a scam, and know the one right move.', tags=None, ed=EDITION):
     tags = tags or ['Warning signs', 'What to say back', 'Who never asks', 'Family safe word', 'Family plan', 'Important numbers', 'Phone checklist', 'Wallet cards', 'Fridge poster']

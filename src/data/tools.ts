@@ -32,7 +32,7 @@ export const toolGroups: ToolGroup[] = [
     id: 'protect',
     name: 'Protect yourself and your family',
     links: [
-      { href: '/family-kit/', label: 'Family Protection Kit', blurb: 'Free 17-page printable booklet: warning signs, safe word, family plan, wallet cards, fridge poster. Large print, a quiz and a talk kit for groups too.' },
+      { href: '/family-kit/', label: 'Family Protection Kit', blurb: 'Free 18-page printable booklet: warning signs, safe word, family plan, wallet cards, fridge poster. Large print, a quiz and a talk kit for groups too.' },
       { href: '/phone-checklist/', label: 'Scam-proof a phone', blurb: 'A 10-minute checklist for calls, texts and accounts.' },
       { href: '/how-to-pay-safely/', label: 'Safe ways to pay', blurb: 'Which payments protect you, and which only scammers ask for.' },
       { href: '/holiday-scams/', label: 'Holiday scams', blurb: 'Fake delivery texts, fake shops and gift card tricks.' },
