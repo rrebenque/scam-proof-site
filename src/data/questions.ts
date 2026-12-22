@@ -246,6 +246,21 @@ export const groups: { name: string; items: Question[] }[] = [
         a: 'Probably not. The FTC says these texts are probably scams. Don\'t click the link. Contact your DMV using a number or website you already know is real.',
         guide: 'traffic-ticket-text',
       },
+      {
+        q: 'A message says my account will be disabled for a copyright violation. Is it real?',
+        a: 'Treat it as a phishing trick. The link leads to a fake page that asks for your password. Don\'t tap it. Open the real app yourself to check your account.',
+        guide: 'facebook-copyright-scam',
+      },
+      {
+        q: 'A charity called and asked me to donate with gift cards. Is it real?',
+        a: 'No. The FTC says anyone who asks you to donate by gift card, wire transfer, cash or crypto is a scammer. Hang up, research the charity yourself, and pay by credit card or check.',
+        guide: 'fake-charity-call',
+      },
+      {
+        q: 'A robocall says I qualify for a lower credit card rate if I press 1. Is it real?',
+        a: 'It is a scam. The FTC says these callers charge fees and rarely lower rates. Hang up, and call the number on the back of your card if you want to ask for a lower rate for free.',
+        guide: 'credit-card-rate-robocall',
+      },
     ],
   },
 ];

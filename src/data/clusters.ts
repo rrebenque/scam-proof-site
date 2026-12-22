@@ -44,7 +44,7 @@ export const clusters: Cluster[] = [
     slug: 'fake-bank-store-and-tech-support',
     intro: 'Calls, pop-ups and invoices that look like they come from your bank, a big store or tech support. These guides show how the fake ones work and how to reach the real company yourself.',
     name: 'Fake bank, store and tech support calls',
-    guides: ['safe-account', 'bitcoin-atm', 'amazon-call', 'popup', 'paypal-invoice', 'can-you-hear-me', 'fake-bank-number-search', 'fake-bank-fraud-alert-text', 'utility-shutoff-call', 'bail-money-courier', 'verification-code-request', 'accidental-payment-scam', 'fake-invoice-callback', 'prize-fee-scam', 'password-blackmail-email'],
+    guides: ['safe-account', 'bitcoin-atm', 'amazon-call', 'popup', 'paypal-invoice', 'can-you-hear-me', 'fake-bank-number-search', 'fake-bank-fraud-alert-text', 'utility-shutoff-call', 'bail-money-courier', 'verification-code-request', 'accidental-payment-scam', 'fake-invoice-callback', 'prize-fee-scam', 'password-blackmail-email', 'fake-charity-call', 'credit-card-rate-robocall'],
     pages: [{ href: '/what-scammers-say/', label: 'What scammers say, and what to say back' }],
   },
   {
@@ -52,7 +52,7 @@ export const clusters: Cluster[] = [
     slug: 'fake-tax-office-and-government',
     intro: 'Messages that claim to be from a tax office or government service, offering a refund or threatening a penalty. These guides show what the real agencies never do.',
     name: 'Fake tax office and government messages',
-    guides: ['hmrc-refund', 'cra-call', 'mygov-email', 'social-security-call', 'jury-duty-call', 'medicare-card-call', 'irs-call', 'traffic-ticket-text'],
+    guides: ['hmrc-refund', 'cra-call', 'mygov-email', 'social-security-call', 'jury-duty-call', 'medicare-card-call', 'irs-call', 'traffic-ticket-text', 'facebook-copyright-scam'],
     pages: [{ href: '/what-scammers-say/', label: 'What scammers say, and what to say back' }],
   },
   {
@@ -96,6 +96,9 @@ export const guideChannels: Record<string, ChannelId[]> = {
   'prize-fee-scam': ['call', 'text', 'email'],
   'password-blackmail-email': ['email'],
   'traffic-ticket-text': ['text'],
+  'facebook-copyright-scam': ['text', 'online'],
+  'fake-charity-call': ['call', 'text'],
+  'credit-card-rate-robocall': ['call'],
   'fake-invoice-callback': ['email', 'call'],
   'cloud-storage-full-text': ['text', 'email'],
   'medicare-card-call': ['call'],
