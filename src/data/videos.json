@@ -397,6 +397,27 @@
       "id": "Rn1hvkbom5I",
       "scheduled": "2027-01-04",
       "live": false
+    },
+    {
+      "guide": "debt-collector-impostor-call",
+      "kind": "short",
+      "id": "5Lvs-Y8QZso",
+      "scheduled": "2027-01-05",
+      "live": false
+    },
+    {
+      "guide": "gift-card-tampering",
+      "kind": "short",
+      "id": "bK7ufMVSV5o",
+      "scheduled": "2027-01-06",
+      "live": false
+    },
+    {
+      "guide": "fake-event-tickets",
+      "kind": "short",
+      "id": "kx3vv04w8DM",
+      "scheduled": "2027-01-07",
+      "live": false
     }
   ]
 }
