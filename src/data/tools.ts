@@ -1,4 +1,5 @@
-// Every help page and tool on the site, grouped. Used by /tools/ and the footer.
+// Every help page and tool on the site, grouped. Used by /tools/.
+// The footer has its own short list (footCols below): keep it short, /tools/ is the full index.
 // Add new help pages here (and to the "Help and tools" list in src/pages/llms.txt.ts).
 export interface ToolLink { href: string; label: string; blurb: string }
 export interface ToolGroup { id: string; name: string; links: ToolLink[] }
@@ -54,4 +55,33 @@ export const countryLinks = [
   { href: '/uk/', label: 'United Kingdom' },
   { href: '/canada/', label: 'Canada' },
   { href: '/australia/', label: 'Australia' },
+];
+
+export const footCols = [
+  {
+    name: 'Get help',
+    links: [
+      { href: '/check/', label: 'Is it a scam?' },
+      { href: '/scams/', label: 'All scam guides' },
+      { href: '/been-scammed/', label: "I've been scammed: what now?" },
+      { href: '/tools/', label: 'All help and tools' },
+    ],
+  },
+  {
+    name: 'Guides to keep',
+    links: [
+      { href: '/family-kit/', label: 'Free Family Protection Kit' },
+      { href: '/guides/', label: 'Store: paid guides' },
+    ],
+  },
+  { name: 'By country', links: countryLinks },
+  {
+    name: 'About this site',
+    links: [
+      { href: '/about/', label: 'About' },
+      { href: '/contact/', label: 'Contact' },
+      { href: '/privacy/', label: 'Privacy' },
+      { href: '/disclaimer/', label: 'Disclaimer' },
+    ],
+  },
 ];

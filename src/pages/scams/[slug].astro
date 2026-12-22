@@ -35,7 +35,7 @@ const isShort = d.videoId ? d.videoShort : true;
 // "More guides like this": the guide's own related list first, then the rest of its group(s).
 const groups = clustersFor(entry.id);
 const moreIds = [...new Set([...d.related, ...groups.flatMap((g) => g.guides)])].filter((id) => id !== entry.id);
-const more = moreIds.map((id) => all.find((s) => s.id === id)).filter((s) => s !== undefined);
+const more = moreIds.map((id) => all.find((s) => s.id === id)).filter((s) => s !== undefined).slice(0, 5); // the topic page has the full list
 const topic = groups[0]; // a guide's first group is its home in breadcrumbs
 // "On this page": the fixed sections, then the guide's own question headings.
 const toc = [
@@ -47,7 +47,6 @@ const toc = [
   { href: '#more-h', text: 'More guides like this' },
   ...(d.sources.length ? [{ href: '#sources', text: 'Sources' }] : []),
 ];
-const groupPages = [...new Map(groups.flatMap((g) => g.pages).map((p) => [p.href, p])).values()];
 const countryLinks = [
   { market: 'US', href: '/us/', label: 'United States' },
   { market: 'UK', href: '/uk/', label: 'United Kingdom' },
@@ -206,15 +205,11 @@ const breadcrumb = {
 
     <section class="more" aria-labelledby="more-h">
       <h2 id="more-h">More guides like this</h2>
-      {groups.length > 0 && <p class="group">{groups.map((g) => <a href={`/topics/${g.slug}/`}><TopicIcon id={g.id} />{g.name}</a>)}</p>}
       <ul class="plain">
         {more.map((s) => <li><a href={`/scams/${s.id}/`}>{s.data.title}</a></li>)}
-        {groupPages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
       </ul>
-      <p class="hubs">
-        <a href="/scams/">All scam guides</a> · <a href="/tools/">Help and tools</a> · <a href="/been-scammed/">I've been scammed: what now?</a>
-        {countryLinks.length > 0 && <><br />Where to report in {countryLinks.map((c, i) => <>{i > 0 && ', '}<a href={c.href}>{c.label}</a></>)}</>}
-      </p>
+      {groups.length > 0 && <p class="group">See all: {groups.map((g) => <a href={`/topics/${g.slug}/`}><TopicIcon id={g.id} />{g.name}</a>)}</p>}
+      {countryLinks.length > 0 && <p class="hubs">Where to report in {countryLinks.map((c, i) => <>{i > 0 && ', '}<a href={c.href}>{c.label}</a></>)}</p>}
     </section>
 
     {d.sources.length > 0 && (
@@ -285,7 +280,7 @@ const breadcrumb = {
   .more .group { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   .more .group a { display: inline-flex; align-items: center; gap: 8px; }
   #how-it-works, #warning-signs, #right-move, #looks-like, #sources, #more-h { scroll-margin-top: 16px; }
-  .more .group { color: var(--muted); font-weight: 700; margin: -6px 0 10px; }
+  .more .group { color: var(--muted); font-weight: 700; margin: 14px 0 6px; }
   .more .hubs { margin-top: 14px; }
   .byline { color: var(--muted); font-size: 1rem; margin: -14px 0 10px; }
 

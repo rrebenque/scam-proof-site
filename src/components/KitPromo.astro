@@ -1,34 +1,20 @@
 ---
-// The free Family Protection Kit, promoted. variant="hero" = top of the home page,
+// The free Family Protection Kit, promoted. variant="banner" = strip on the home page,
 // variant="box" = compact card on guides and help pages.
 // The PDFs are built by tools/kit (gen.py + pdf.mjs); page images live in /img/kit/.
-interface Props { variant?: 'hero' | 'box' }
+interface Props { variant?: 'banner' | 'box' }
 const { variant = 'box' } = Astro.props;
-const letter = '/downloads/family-protection-kit-booklet-letter.pdf';
-const a4 = '/downloads/family-protection-kit-booklet-a4.pdf';
 ---
-{variant === 'hero' ? (
+{variant === 'banner' ? (
   <section class="kit-hero" aria-labelledby="kit-hero-h">
     <div class="wrap kh">
-      <div class="kh-copy">
-        <p class="kh-eyebrow"><span>Free</span> No sign-up. No email. Just download and print.</p>
+      <img class="kh-pic" src="/img/kit/kit-mockup.webp" width="973" height="718" alt="" loading="lazy" />
+      <div>
+        <p class="kh-eyebrow"><span>Free</span> No sign-up. No email.</p>
         <h2 id="kit-hero-h">The Family Protection Kit</h2>
-        <p class="kh-lead">A 18-page printable booklet to help your whole family spot a scam, and know the one right move before any money goes.</p>
-        <ul class="kh-list">
-          <li>Warning signs, and what to say back to 36 scam lines</li>
-          <li>Family safe word, family plan and important numbers</li>
-          <li>Fold-over wallet cards and a fridge poster</li>
-          <li>A large-print edition for parents and grandparents</li>
-        </ul>
-        <div class="kh-btns">
-          <a class="kbtn" href={letter} download>Download the free kit</a>
-          <a class="kbtn alt" href="/family-kit/">See what's inside</a>
-        </div>
-        <p class="kh-note">US Letter paper (US, Canada). <a href={a4} download>A4 version</a> for the UK and Australia.</p>
+        <p class="kh-lead">An 18-page booklet to print: warning signs, what to say back to 36 scam lines, a family safe word plan, wallet cards and a fridge poster. Large print too.</p>
+        <p class="kh-btns"><a class="kbtn" href="/family-kit/">Get the free kit</a></p>
       </div>
-      <a class="kh-pic" href="/family-kit/" tabindex="-1" aria-hidden="true">
-        <img src="/img/kit/kit-mockup.webp" width="973" height="718" alt="" fetchpriority="high" />
-      </a>
     </div>
   </section>
 ) : (
@@ -43,24 +29,18 @@ const a4 = '/downloads/family-protection-kit-booklet-a4.pdf';
 
 <style>
   .kit-hero { background: linear-gradient(180deg, #faf6ee 0%, #f4ecdc 100%); border-bottom: 1px solid #e6dcc6; }
-  .kh { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding-top: 48px; padding-bottom: 48px; }
+  .kh { display: grid; grid-template-columns: 360px 1fr; gap: 40px; align-items: center; padding-top: 32px; padding-bottom: 32px; }
   .kh-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; font-weight: 700; color: var(--muted); }
   .kh-eyebrow span { background: #12283f; color: #e7c77a; border-radius: 999px; padding: 4px 14px; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; }
-  .kit-hero h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; margin: 0 0 14px; color: var(--navy); }
-  .kh-lead { font-size: 1.3rem; max-width: 34ch; margin: 0 0 16px; }
-  .kh-list { list-style: none; padding: 0; margin: 0 0 22px; }
-  .kh-list li { position: relative; padding: 4px 0 4px 34px; }
-  .kh-list li::before { content: ""; position: absolute; left: 0; top: 7px; width: 22px; height: 22px; border-radius: 50%; background: #12663d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+  .kit-hero h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.1; margin: 0 0 10px; color: var(--navy); }
+  .kh-lead { max-width: 58ch; margin: 0 0 18px; }
   .kh-btns, .kb-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
   .kbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 26px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 700; font-size: 1.1rem; text-decoration: none; box-shadow: 0 6px 16px rgba(18, 40, 63, .22); }
   .kbtn:hover { background: var(--red-ink); color: #fff; }
-  .kbtn.alt { background: #fff; color: var(--navy); border: 2px solid var(--navy); box-shadow: none; }
-  .kbtn.alt:hover { background: var(--navy); color: #fff; }
-  .kh-note { margin: 14px 0 0; font-size: .95rem; color: var(--muted); }
-  .kh-pic img { display: block; width: 100%; height: auto; }
+  .kh-pic { display: block; width: 100%; height: auto; }
   @media (max-width: 860px) {
-    .kh { grid-template-columns: 1fr; gap: 8px; padding-top: 28px; padding-bottom: 32px; }
-    .kh-pic { order: -1; max-width: 440px; margin: 0 auto; }
+    .kh { grid-template-columns: 1fr; gap: 12px; padding-top: 24px; padding-bottom: 28px; }
+    .kh-pic { max-width: 240px; }
     .kbtn { flex: 1 1 auto; }
   }
 

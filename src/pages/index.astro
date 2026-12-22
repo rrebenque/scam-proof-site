@@ -3,7 +3,6 @@ import TopicIcon from '../components/TopicIcon.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import KitPromo from '../components/KitPromo.astro';
-import ProductCards from '../components/ProductCards.astro';
 import { featured } from '../data/store';
 
 import { publishedFor } from '../lib/videos';
@@ -19,8 +18,6 @@ const latest = (await getCollection('scams'))
   .slice(0, 4);
 ---
 <Base title="Scam-Proof Money: Plain-Language Scam Guides and What To Do">
-  <KitPromo variant="hero" />
-
   <div class="band">
     <div class="wrap hero">
       <div class="hero-copy">
@@ -28,7 +25,8 @@ const latest = (await getCollection('scams'))
         <p class="lead">Plain-language guides, with the warning signs and the one right move.</p>
 
         <div class="ask">
-          <p class="ask-q">What happened?</p>
+          <p class="ask-check"><a href="/message-check/">Paste a message to check it</a></p>
+          <p class="ask-q">Or tell us what happened:</p>
           <ul class="situations">
             <li><a href="/scams/toll-text/">A text about a toll</a></li>
             <li><a href="/scams/safe-account/">A call from my "bank"</a></li>
@@ -76,14 +74,9 @@ const latest = (await getCollection('scams'))
     </div>
   </div>
 
-  <div class="wrap section first" id="paid-guides">
-    <h2>Already been scammed? Get the step-by-step guide</h2>
-    <p class="sub">Paid guides you download and follow yourself: who to call, what to say, and what to send. Start with the <a href="/already-clicked/">free first steps</a>. No one can promise you'll get money back.</p>
-    <ProductCards items={featured} />
-    <p class="all-guides"><a href="/guides/"><strong>See every guide, including the UK, Canada and Australia editions</strong></a></p>
-  </div>
+  <KitPromo variant="banner" />
 
-  <div class="wrap section">
+  <div class="wrap section first">
     <h2>Newest guides</h2>
     <p class="sub">Added as each new video comes out. Every guide lists its sources and the date we last reviewed it.</p>
     <ul class="guide-list">
@@ -109,43 +102,26 @@ const latest = (await getCollection('scams'))
   </div>
 
   <div class="wrap section">
-    <div class="how">
-      <h2>How every guide works</h2>
-      <div class="trio">
-        <div class="t t-red">
-          <h3>See the scam</h3>
-          <p>We show how it plays out, step by step, and the warning signs along the way.</p>
-        </div>
-        <div class="t t-ink">
-          <h3>Rewind</h3>
-          <p>Then we go back to the moment it could have been stopped.</p>
-        </div>
-        <div class="t t-green">
-          <h3>Learn the one right move</h3>
-          <p>A single action you can remember when it's happening to you.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap section last">
-    <h2>More ways to stay safe</h2>
+    <h2>Check it, or protect your family</h2>
     <ul class="more">
-      <li><a href="/message-check/"><strong>Check a message</strong><span>Paste a text or email and see its warning signs highlighted.</span></a></li>
       <li><a href="/payment-check/"><strong>Is this way of paying normal?</strong><span>Pick who's asking and how, and see if that's how scams work.</span></a></li>
-      <li><a href="/how-to-pay-safely/"><strong>Is this way to pay safe?</strong><span>Which payments protect you, and which only scammers ask for.</span></a></li>
-      <li><a href="/holiday-scams/"><strong>Holiday scams</strong><span>Fake delivery texts, fake shops and gift card tricks.</span></a></li>
       <li><a href="/check-a-website/"><strong>Check a website before you buy</strong><span>Five quick checks for a shop you don't know.</span></a></li>
       <li><a href="/help-someone-scammed/"><strong>Help someone who was scammed</strong><span>What to say, and what to do together today.</span></a></li>
       <li><a href="/phone-checklist/"><strong>Scam-proof a phone</strong><span>A 10-minute checklist for calls, texts and accounts.</span></a></li>
-      <li><a href="/examples/"><strong>Scam text examples</strong><span>Real-looking scam messages with every warning sign marked.</span></a></li>
-      <li><a href="/questions/"><strong>Quick answers</strong><span>The scam questions people ask most, answered in a few lines.</span></a></li>
-      <li><a href="/quiz/"><strong>Spot the scam quiz</strong><span>Five quick questions. See the right move straight away.</span></a></li>
-      <li><a href="/what-scammers-say/"><strong>What scammers say</strong><span>The lines they use, and what to say back.</span></a></li>
-      <li><a href="/watch/"><strong>Watch our videos</strong><span>Every episode, with its written guide.</span></a></li>
-      <li><a href="/glossary/"><strong>Scam words explained</strong><span>Phishing, spoofing and more, in plain English.</span></a></li>
     </ul>
-    <p><a href="/tools/"><strong>See all help and tools</strong></a></p>
+    <p class="after-list"><a href="/tools/"><strong>See all help and tools</strong></a></p>
+  </div>
+
+  <div class="wrap section last">
+    <section class="paid" id="paid-guides" aria-labelledby="paid-h">
+      <img src={featured[0].img} width="640" height="480" alt="" loading="lazy" />
+      <div>
+        <p class="paid-eye">Paid guides</p>
+        <h2 id="paid-h">Already been scammed? Follow it step by step</h2>
+        <p>Guides you download: who to call, what to say and what to send. Start with the <a href="/already-clicked/">free first steps</a>. No one can promise you'll get money back.</p>
+        <p class="paid-btn"><a href="/guides/">See the paid guides</a></p>
+      </div>
+    </section>
   </div>
 
 </Base>
@@ -218,32 +194,38 @@ const latest = (await getCollection('scams'))
 
   .section { padding-top: 24px; padding-bottom: 24px; }
   .section.first { padding-top: 64px; }
-  .all-guides { margin-top: 20px; }
+  .after-list { margin-top: 20px; }
+  .ask-check { margin: 0 0 18px; }
+  .ask-check a { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 10px 22px; border-radius: 12px; background: var(--green); color: #fff; font-weight: 700; font-size: 1.2rem; text-decoration: none; text-align: center; }
+  .ask-check a:hover, .ask-check a:focus-visible { background: var(--navy); color: #fff; }
+  .paid { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; padding: 24px 28px; border: 2px solid var(--line); border-radius: 14px; }
+  .paid img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .paid h2 { margin: 0 0 8px; }
+  .paid p { margin: 0 0 14px; }
+  .paid .paid-eye { margin: 0 0 4px; font-weight: 700; color: var(--muted); }
+  .paid .paid-btn { margin: 0; }
+  .paid-btn a { display: inline-flex; align-items: center; min-height: 52px; padding: 8px 22px; border: 2px solid var(--navy); border-radius: 12px; font-weight: 700; color: var(--navy); text-decoration: none; }
+  .paid-btn a:hover, .paid-btn a:focus-visible { background: var(--navy); color: #fff; }
   .section.last { padding-bottom: 80px; }
   .sub { color: var(--muted); margin: 8px 0 24px; }
   .guide-list { list-style: none; margin: 0 0 20px; padding: 0; max-width: none; border-top: 3px solid var(--navy); }
   .guide-list li { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line); }
-  .g-ep { flex: 0 0 120px; font-weight: 700; color: var(--muted); }
+  .g-ep { flex: 0 0 170px; white-space: nowrap; font-weight: 700; color: var(--muted); }
   .g-main { flex: 1 1 420px; min-width: 0; }
   .g-title { font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.25; text-decoration-thickness: 2px; color: var(--navy); }
   .g-move { margin: 6px 0 0; color: var(--green); max-width: var(--measure); }
   .g-move strong { color: var(--green); }
   .g-markets { flex: 0 0 auto; font-weight: 700; color: var(--navy); }
 
-  .how { background: #f1f5f9; border-radius: 16px; padding: 40px 44px; }
-  .how h2 { margin-top: 0; }
-  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 18px; }
-  .t h3 { margin-bottom: 4px; }
-  .t-red h3 { color: var(--red-ink); }
-  .t-ink h3 { color: var(--navy); }
-  .t-green h3 { color: var(--green); }
-  .t p { margin: 0; color: var(--muted); }
 
 
+  .topics a :global(svg) { flex: none; }
   @media (max-width: 860px) {
+    .g-ep { flex-basis: 100%; }
+    .section.first { padding-top: 40px; }
     .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 36px; padding-bottom: 44px; }
-    .trio { grid-template-columns: 1fr; gap: 22px; }
-    .how { padding: 28px 24px; }
+    .paid { grid-template-columns: 1fr; padding: 20px; }
+    .paid img { max-width: 260px; }
   }
 </style>
 
