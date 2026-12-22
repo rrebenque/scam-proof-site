@@ -418,6 +418,20 @@
       "id": "kx3vv04w8DM",
       "scheduled": "2027-01-07",
       "live": false
+    },
+    {
+      "guide": "vacation-rental-scam",
+      "kind": "short",
+      "id": "WxnqcdRNzz0",
+      "scheduled": "2027-01-08",
+      "live": false
+    },
+    {
+      "guide": "student-loan-forgiveness-call",
+      "kind": "short",
+      "id": "VGkvTYdwAK0",
+      "scheduled": "2027-01-09",
+      "live": false
     }
   ]
 }
