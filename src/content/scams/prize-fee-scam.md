@@ -28,32 +28,53 @@ sources:
 reviewed: "2026-12-22"
 ---
 
-In the prize fee scam, someone says you've won a lottery, a sweepstakes or a big cash prize. There's just one catch: you have to pay a fee first. The FTC's first sign of a prize scam is exactly this: real prizes are free.
+In the prize fee scam, someone says you've won a lottery, a sweepstakes, a car or a big cash prize. There's just one catch: you have to pay first. The US Federal Trade Commission (FTC) puts it plainly: real prizes are free. If you have to pay to get a prize, it's a scam.
+
+## What are the signs of a prize scam?
+
+The FTC lists three:
+
+1. **You have to pay to get your prize.** Fees for "taxes", shipping and handling, processing or customs mean it's a scam.
+2. **You have to pay to improve your odds.** Real sweepstakes are free, and winning is down to chance.
+3. **You're asked for your bank account, credit card or Social Security number** to claim the prize.
 
 ## How does the prize fee scam work?
 
-1. **The good news.** A call, text, email, letter or social media message says you won.
-2. **The fee.** You must pay for "taxes", "shipping and handling" or "processing" before you can collect.
-3. **The payment method.** The FTC says scammers insist on wire transfers, cash, payment apps, gift cards or cryptocurrency, because the money is hard to trace.
-4. **More fees.** After you pay, there's often another charge. Then they vanish. There is no prize.
+1. **The good news.** A call, text, email, letter or social media message says you won. The FTC says you often don't remember entering a contest at all.
+2. **The fee.** Before you can collect, you must pay for taxes, shipping or processing.
+3. **The rush.** It's a limited-time offer. Act today, or lose the prize.
+4. **The payment method.** The FTC says scammers insist on wire transfers (like Western Union or MoneyGram), payment apps (like Zelle, PayPal, Cash App or Apple Pay), cash, gift cards or cryptocurrency, because they're hard to trace and the money is hard to get back.
+5. **More fees.** After you pay, there's often another charge. There is no prize.
 
-## Why do people fall for it?
+## Who do prize scammers pretend to be?
 
-Winning feels good, and a small fee next to a huge prize seems like a fair trade. The scammers rely on that. AARP says the FTC reported $145 million lost to prize, sweepstakes and lottery scams in 2024.
+- **Famous sweepstakes companies.** The FTC says scammers often use names like Publishers Clearing House. Real sweepstakes companies won't ask you for money.
+- **The government.** Scammers may claim to be from the FTC or a made-up "National Sweepstakes Bureau". The FTC says the government won't call you demanding money for a prize.
+- **A foreign lottery.** The FTC says a call about a foreign lottery is almost always a scam, and it's illegal for US citizens to play foreign lotteries.
 
-## How can I spot it?
+Some send a fake check and ask you to send part of it back. The FTC says the bank may make the money available before discovering the check is fake, and then you owe it back. See [the overpayment scam](/scams/overpay/).
 
-- **You didn't enter.** If you didn't enter a contest, you didn't win it.
-- **You have to pay.** Real prizes are free.
-- **Gift cards or wire transfers.** The FTC says that is always a scam.
-- **Big names.** Scammers often pretend to be well-known sweepstakes companies. Search the contest name plus "scam" before doing anything.
+## What do real sweepstakes have to do?
+
+The FTC says real sweepstakes are free and based on chance, and asking you to pay or buy something to enter or improve your odds is illegal. Promoters who call you must tell you that entering is free, what the prizes are worth, the odds of winning and how to claim. Mailings must say no payment is needed, and can't call you a winner unless you actually won.
 
 ## What should I do?
 
-1. **Don't pay** and don't share bank or card details.
-2. **Stop contact** with the caller or sender.
-3. **Report it** to the FTC at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov) and to your state attorney general.
+1. **Don't pay anything**, and don't share bank, card or Social Security numbers.
+2. **Don't reply or click links** in a "you've won" text or email. The FTC warns they may install malware.
+3. **Check the company yourself**, using contact details you find on your own, not the ones the caller gave you. The FTC suggests searching the company's name with words like "scam" or "complaint".
+4. **Search the message.** If others got the same one, you're not the only "winner".
+
+## Where do I report it?
+
+- **The FTC** at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov).
+- **Your state attorney general** and local consumer protection office.
+- **The US Postal Inspection Service**, if the offer came by mail.
 
 ## What if I already paid?
 
-Contact the company you paid with right away, such as the gift card company or your bank, and tell them it was a scam. Don't send more money to "unlock" the first payment. See [I've been scammed](/been-scammed/) and [payment methods scammers ask for](/scams/pay-methods/).
+- **Act quickly.** The FTC says the sooner you report, the better your chances of getting money back. Contact the company you paid with (the gift card company, wire service, payment app or your bank) and say it was a scam.
+- **Don't pay again** to "release" the prize or the first payment.
+- **If your personal details were used**, go to [IdentityTheft.gov](https://www.identitytheft.gov) for recovery steps.
+
+See [I've been scammed](/been-scammed/) for other countries, and [payment methods scammers ask for](/scams/pay-methods/).

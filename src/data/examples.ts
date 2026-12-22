@@ -405,4 +405,57 @@ export const examples: Example[] = [
     ],
     flags: [1, 2, 3, 4],
   },
+  {
+    guide: 'irs-call',
+    channel: 'Phone call',
+    from: 'Caller ID: IRS Washington DC',
+    market: 'US',
+    messages: [
+      '[[1:This is an important message from the IRS about your back taxes. Press 1 to speak to an officer.]]',
+      '[[2:You owe $4,860. If you don\u2019t pay today, a warrant will be issued for your arrest.]] [[3:Buy Apple gift cards at the nearest store]] [[4:and stay on the line while you buy them.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'fake-invoice-callback',
+    channel: 'Email',
+    from: 'Tech Support Billing <billing@renewal-center[.]net>',
+    messages: [
+      '[[1:Your 2-year Tech Protection plan has been renewed. Thank you for your order!]]',
+      '[[2:Amount charged: $399.99. If you did not authorize this, call 1-888-555-0129]] [[4:within 24 hours to cancel and get a refund.]]',
+      '[[3:Our agent will connect to your computer to process the refund.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'cloud-storage-full-text',
+    channel: 'Text message',
+    from: '+1 (555) 014-9921',
+    messages: [
+      '[[1:iCloud: Your storage is full. Your photos and videos will be deleted]] [[4:on 24 Dec.]]',
+      'Upgrade now for $0.99 at 80% off: [[2:icloud-storage-help[.]com]] [[3:Sign in and add your card to keep your photos.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'password-blackmail-email',
+    channel: 'Email',
+    from: 'Unknown sender <no-reply@secure-mail[.]xyz>',
+    messages: [
+      'Subject: [[1:Your password is sunshine2019]]',
+      'I hacked your computer and recorded you through your webcam. [[2:I will send the video to everyone in your contacts]]',
+      'unless you send [[3:$1,500 in Bitcoin to the wallet below.]] [[4:You have 48 hours.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'prize-fee-scam',
+    channel: 'Text message',
+    from: '+1 (555) 017-3380',
+    messages: [
+      '[[1:CONGRATULATIONS! You have won $850,000 and a new car in our national sweepstakes!]]',
+      '[[2:To release your prize, a $499 tax and delivery fee is required.]] [[3:Pay with gift cards or wire transfer.]] [[4:Reply within 24 hours or your prize goes to the next winner.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
 ];
