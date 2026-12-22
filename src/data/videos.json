@@ -355,6 +355,27 @@
       "id": "DDF2sFBUGLg",
       "scheduled": "2026-12-29",
       "live": false
+    },
+    {
+      "guide": "password-blackmail-email",
+      "kind": "short",
+      "id": "3M-9wXyw5r4",
+      "scheduled": "2026-12-30",
+      "live": false
+    },
+    {
+      "guide": "prize-fee-scam",
+      "kind": "short",
+      "id": "16wmcvStH7U",
+      "scheduled": "2026-12-31",
+      "live": false
+    },
+    {
+      "guide": "traffic-ticket-text",
+      "kind": "short",
+      "id": "yGDbe67KVak",
+      "scheduled": "2027-01-01",
+      "live": false
     }
   ]
 }
