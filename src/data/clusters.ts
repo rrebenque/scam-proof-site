@@ -25,7 +25,7 @@ export const clusters: Cluster[] = [
     slug: 'texts-about-bills-and-deliveries',
     intro: 'Texts about unpaid tolls, parcels on hold and parking fees push you to tap a link and pay a small amount. These guides show the giveaways and where to check instead.',
     name: 'Scam texts about bills and deliveries',
-    guides: ['toll-text', 'parcel-redelivery-fee', 'qr-meter'],
+    guides: ['toll-text', 'parcel-redelivery-fee', 'qr-meter', 'cloud-storage-full-text'],
     pages: [
       { href: '/examples/', label: 'Scam text examples, with the warning signs marked' },
       { href: '/holiday-scams/', label: 'Holiday scams' },
@@ -44,7 +44,7 @@ export const clusters: Cluster[] = [
     slug: 'fake-bank-store-and-tech-support',
     intro: 'Calls, pop-ups and invoices that look like they come from your bank, a big store or tech support. These guides show how the fake ones work and how to reach the real company yourself.',
     name: 'Fake bank, store and tech support calls',
-    guides: ['safe-account', 'bitcoin-atm', 'amazon-call', 'popup', 'paypal-invoice', 'can-you-hear-me', 'fake-bank-number-search', 'fake-bank-fraud-alert-text', 'utility-shutoff-call', 'bail-money-courier', 'verification-code-request', 'accidental-payment-scam'],
+    guides: ['safe-account', 'bitcoin-atm', 'amazon-call', 'popup', 'paypal-invoice', 'can-you-hear-me', 'fake-bank-number-search', 'fake-bank-fraud-alert-text', 'utility-shutoff-call', 'bail-money-courier', 'verification-code-request', 'accidental-payment-scam', 'fake-invoice-callback'],
     pages: [{ href: '/what-scammers-say/', label: 'What scammers say, and what to say back' }],
   },
   {
@@ -52,7 +52,7 @@ export const clusters: Cluster[] = [
     slug: 'fake-tax-office-and-government',
     intro: 'Messages that claim to be from a tax office or government service, offering a refund or threatening a penalty. These guides show what the real agencies never do.',
     name: 'Fake tax office and government messages',
-    guides: ['hmrc-refund', 'cra-call', 'mygov-email', 'social-security-call', 'jury-duty-call', 'medicare-card-call'],
+    guides: ['hmrc-refund', 'cra-call', 'mygov-email', 'social-security-call', 'jury-duty-call', 'medicare-card-call', 'irs-call'],
     pages: [{ href: '/what-scammers-say/', label: 'What scammers say, and what to say back' }],
   },
   {
@@ -92,6 +92,9 @@ export const guideChannels: Record<string, ChannelId[]> = {
   'bail-money-courier': ['call', 'in-person'],
   'verification-code-request': ['text', 'online'],
   'accidental-payment-scam': ['online', 'text'],
+  'irs-call': ['call'],
+  'fake-invoice-callback': ['email', 'call'],
+  'cloud-storage-full-text': ['text', 'email'],
   'medicare-card-call': ['call'],
   'utility-shutoff-call': ['call'],
   'celebrity-investment-ads': ['online'],

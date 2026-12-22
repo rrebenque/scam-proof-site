@@ -216,6 +216,21 @@ export const groups: { name: string; items: Question[] }[] = [
         a: 'No. Leave the money alone and contact the payment app\'s support. If the original payment came from a stolen card, it can be reversed later, and what you sent back is usually lost.',
         guide: 'accidental-payment-scam',
       },
+      {
+        q: 'The IRS called and wants gift cards for back taxes. Is that real?',
+        a: 'No. The FTC says agencies like the IRS contact people by mail first and never demand gift cards or threaten arrest by phone. Hang up and check your tax account on the official IRS website.',
+        guide: 'irs-call',
+      },
+      {
+        q: 'I got an invoice for a $399 renewal I never ordered and it says to call. Should I?',
+        a: 'No. The phone number is the trap: the agent will try to get you to install software or give access to your computer. Check your bank or card account yourself and delete the email.',
+        guide: 'fake-invoice-callback',
+      },
+      {
+        q: 'A text says my cloud storage is full and my photos will be deleted today. Is it real?',
+        a: 'Treat it as a scam. The link leads to a fake sign-in page that steals your password and card details. Check your storage in your phone\'s settings instead, and delete the message.',
+        guide: 'cloud-storage-full-text',
+      },
     ],
   },
 ];
