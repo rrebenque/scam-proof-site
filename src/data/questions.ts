@@ -276,6 +276,16 @@ export const groups: { name: string; items: Question[] }[] = [
         a: 'No. Buy from the official seller or an established reseller, and pay with a credit card. Fake tickets are easy to make, and payments by app or wire are hard to get back.',
         guide: 'fake-event-tickets',
       },
+      {
+        q: 'A vacation rental owner wants me to wire the money. Is that safe?',
+        a: 'No. The FTC says wiring money is like sending cash, and a request to wire money or pay with gift cards is likely a scam. Book on the real site and pay with a credit card.',
+        guide: 'vacation-rental-scam',
+      },
+      {
+        q: 'A caller says my student loans can be forgiven if I pay a fee. Is it real?',
+        a: 'No. The FTC says it is illegal for companies to charge you in advance for student loan help. Hang up, and get free help at StudentAid.gov or from your loan servicer.',
+        guide: 'student-loan-forgiveness-call',
+      },
     ],
   },
 ];
