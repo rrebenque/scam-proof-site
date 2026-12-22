@@ -261,6 +261,21 @@ export const groups: { name: string; items: Question[] }[] = [
         a: 'It is a scam. The FTC says these callers charge fees and rarely lower rates. Hang up, and call the number on the back of your card if you want to ask for a lower rate for free.',
         guide: 'credit-card-rate-robocall',
       },
+      {
+        q: 'A caller says I owe an old debt and will be arrested if I do not pay today. Is it real?',
+        a: 'Be very suspicious. The FTC says a caller who threatens arrest should be hung up on and reported. Ask for validation information in writing before you pay anything.',
+        guide: 'debt-collector-impostor-call',
+      },
+      {
+        q: 'How can I tell if a gift card in a store has been tampered with?',
+        a: 'Check for a scratched-off PIN cover, missing or loose stickers, or packaging that looks opened and resealed. If it looks wrong, tell a cashier or manager and pick another card.',
+        guide: 'gift-card-tampering',
+      },
+      {
+        q: 'Is it safe to buy sold-out concert tickets from a stranger online?',
+        a: 'No. Buy from the official seller or an established reseller, and pay with a credit card. Fake tickets are easy to make, and payments by app or wire are hard to get back.',
+        guide: 'fake-event-tickets',
+      },
     ],
   },
 ];
