@@ -10,7 +10,8 @@ const scams = defineCollection({
     pageTitle: z.string(),
     answer: z.string(),
     rightMove: z.string(),
-    markets: z.array(z.string()),
+    // "CA"/"AU" are accepted and stored as the full names the pages filter on.
+    markets: z.array(z.enum(['US', 'UK', 'Canada', 'Australia', 'CA', 'AU'])).transform((m): string[] => m.map((x) => ({ CA: 'Canada', AU: 'Australia' })[x as string] ?? x)),
     videoId: z.string().optional(),
     videoShort: z.boolean().default(false),
     longVideoId: z.string().optional(),

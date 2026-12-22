@@ -1,0 +1,42 @@
+---
+// A paid recovery guide, offered after the free steps. Never place it above them.
+// Data and prices: src/data/packs.ts.
+import { packs, storeUrl, type PackId } from '../data/packs';
+interface Props { pack: PackId; markets?: string[]; free?: boolean }
+const { pack, markets, free = true } = Astro.props;
+const p = packs[pack];
+const eds = markets ? p.editions.filter((e) => markets.includes(e.market)) : p.editions;
+const one = eds.length === 1 ? eds[0] : undefined;
+const cover = eds[0]?.img;
+---
+{eds.length > 0 && (
+  <aside class="pack" aria-label={`Paid guide: ${p.title}`}>
+    <img src={cover} width="640" height="480" alt="" loading="lazy" />
+    <div class="pk-copy">
+      <p class="pk-eye">Paid guide{one && ` · ${one.label} edition`}</p>
+      <p class="pk-title">{p.title}</p>
+      <p>{p.text} Large print, plus a tablet edition you can type in.</p>
+      {free && <p><strong>Start with the free steps:</strong> <a href="/already-clicked/">what to do right now</a>. You don't need to buy anything to report a scam.</p>}
+      {!one && <p class="pk-pick">Choose your country (each edition is US{eds[0].price}):</p>}
+      <p class="pk-btns">
+        {eds.map((e) => <a class="pk-btn" href={e.url} rel="noopener">{one ? `Get the guide, US${e.price}` : e.name ?? e.label}</a>)}
+      </p>
+      <p class="pk-note">A PDF you download and follow yourself, sold through our <a href={storeUrl} rel="noopener">Payhip store</a>. It isn't a recovery service, and no one can promise you'll get money back. All sales are final.</p>
+    </div>
+  </aside>
+)}
+
+<style>
+  .pack { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: start; border: 2px solid var(--line); border-left: 6px solid var(--navy); border-radius: 14px; padding: 22px; margin: 40px 0; max-width: 760px; background: #fff; }
+  .pack img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .pack p { margin: 0 0 12px; }
+  .pack .pk-eye { margin: 0 0 2px; font-weight: 700; font-size: .95rem; color: var(--muted); }
+  .pack .pk-title { font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.15; color: var(--navy); margin: 0 0 8px; }
+  .pack .pk-pick { font-weight: 700; margin-bottom: 8px; }
+  .pack .pk-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pk-btn { display: inline-flex; text-align: center; align-items: center; justify-content: center; min-height: 52px; padding: 8px 20px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
+  .pk-btn:hover, .pk-btn:focus-visible { background: var(--green); color: #fff; }
+  .pack .pk-note { margin: 0; font-size: .95rem; color: var(--muted); }
+  @media (max-width: 640px) { .pack { grid-template-columns: 1fr; gap: 16px; padding: 16px; } .pk-btn { flex: 1 1 40%; } }
+  @media print { .pack { display: none; } }
+</style>

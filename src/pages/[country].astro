@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import RecoveryPack from '../components/RecoveryPack.astro';
 import ShareBar from '../components/ShareBar.astro';
 import PrintButton from '../components/PrintButton.astro';
 import { countries, situations, sources } from '../data/countries';
@@ -68,6 +69,8 @@ const title = `Scams in ${p.name}: where to report and how to get help`;
       </>
     )}
     <p>More help, step by step: <a href={`/been-scammed/#${p.id}`}>I've been scammed: what now?</a> · <a href="/help-someone-scammed/">Helping someone else</a> · <a href="/how-to-pay-safely/">Which payments you can get back</a></p>
+
+    <RecoveryPack pack="scammed" markets={[p.market]} free={false} />
 
     {local.length > 0 && (
       <>

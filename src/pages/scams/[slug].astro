@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import PrintButton from '../../components/PrintButton.astro';
 import ShareBar from '../../components/ShareBar.astro';
 import KitPromo from '../../components/KitPromo.astro';
+import RecoveryPack from '../../components/RecoveryPack.astro';
+import { packFor } from '../../data/packs';
 import ListenButton from '../../components/ListenButton.astro';
 import { videosFor, publishedFor, videoInfo } from '../../lib/videos';
 import { clustersFor } from '../../data/clusters';
@@ -27,6 +29,7 @@ if (example) {
   }
 }
 const vid = videosFor(entry);
+const pack = packFor(entry.id);
 // Frontmatter videos say whether they're vertical; scheduled ones from videos.json are always Shorts.
 const isShort = d.videoId ? d.videoShort : true;
 // "More guides like this": the guide's own related list first, then the rest of its group(s).
@@ -198,6 +201,8 @@ const breadcrumb = {
     <div class="prose">
       <Content />
     </div>
+
+    {pack && <RecoveryPack pack={pack} markets={d.markets} />}
 
     <section class="more" aria-labelledby="more-h">
       <h2 id="more-h">More guides like this</h2>

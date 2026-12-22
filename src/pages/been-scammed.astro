@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import RecoveryPack from '../components/RecoveryPack.astro';
 
 import { countries, situations, sources } from '../data/countries';
 const countryPage: Record<string, string> = { us: '/us/', uk: '/uk/', ca: '/canada/', au: '/australia/' };
@@ -64,6 +65,8 @@ const countryPage: Record<string, string> = { us: '/us/', uk: '/uk/', ca: '/cana
     <strong>Be careful</strong>
     After a scam, other scammers may offer to get your money back for a fee, or claim to be a fraud investigator. Be very wary of anyone who contacts you offering this. Hang up, and don't pay.
   </div>
+
+  <RecoveryPack pack="scammed" free={false} />
 
   <p class="sheet">Helping someone else? Read <a href="/help-someone-scammed/">how to help someone who was scammed</a>.</p>
 
