@@ -376,6 +376,27 @@
       "id": "yGDbe67KVak",
       "scheduled": "2027-01-01",
       "live": false
+    },
+    {
+      "guide": "facebook-copyright-scam",
+      "kind": "short",
+      "id": "ScOPvaQ_LTc",
+      "scheduled": "2027-01-02",
+      "live": false
+    },
+    {
+      "guide": "fake-charity-call",
+      "kind": "short",
+      "id": "_gzZzAkuuBI",
+      "scheduled": "2027-01-03",
+      "live": false
+    },
+    {
+      "guide": "credit-card-rate-robocall",
+      "kind": "short",
+      "id": "Rn1hvkbom5I",
+      "scheduled": "2027-01-04",
+      "live": false
     }
   ]
 }
