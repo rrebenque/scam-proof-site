@@ -49,7 +49,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Paid guides',
     '',
-    '- [Scam-Proof Money store on Payhip](https://payhip.com/ScamProofMoneyShop): optional step-by-step recovery guides (PDF) for the US, UK, Canada and Australia. Everything on this website is free.',
+    '- [Step-by-step recovery guides](https://scamproofmoney.com/guides/): optional step-by-step recovery guides (PDF) for the US, UK, Canada and Australia. Sold through Payhip. All other pages and downloads on this website are free.',
     '',
     '## About',
     '',

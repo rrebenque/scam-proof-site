@@ -1,7 +1,7 @@
 ---
 // A paid recovery guide, offered after the free steps. Never place it above them.
 // Data and prices: src/data/packs.ts.
-import { packs, storeUrl, type PackId } from '../data/packs';
+import { packs, type PackId } from '../data/packs';
 interface Props { pack: PackId; markets?: string[]; free?: boolean }
 const { pack, markets, free = true } = Astro.props;
 const p = packs[pack];
@@ -21,7 +21,7 @@ const cover = eds[0]?.img;
       <p class="pk-btns">
         {eds.map((e) => <a class="pk-btn" href={e.url} rel="noopener">{one ? `Get the guide, US${e.price}` : e.name ?? e.label}</a>)}
       </p>
-      <p class="pk-note">A PDF you download and follow yourself, sold through our <a href={storeUrl} rel="noopener">Payhip store</a>. It isn't a recovery service, and no one can promise you'll get money back. All sales are final.</p>
+      <p class="pk-note">A PDF you download and follow yourself, sold through our Payhip store. <a href="/guides/">See all our guides</a>. It isn't a recovery service, and no one can promise you'll get money back. All sales are final.</p>
     </div>
   </aside>
 )}

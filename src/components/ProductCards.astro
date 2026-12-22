@@ -1,0 +1,31 @@
+---
+// Product cards for the paid guides (home page and /guides/). Data: src/data/store.ts.
+import type { Product } from '../data/store';
+interface Props { items: Product[] }
+const { items } = Astro.props;
+---
+<ul class="pcards">
+  {items.map((p) => (
+    <li>
+      <img src={p.img} width="640" height="480" alt="" loading="lazy" />
+      <div class="pc-body">
+        <h3>{p.title}</h3>
+        {p.edition && <p class="pc-ed">{p.edition}</p>}
+        <p class="pc-text">{p.text}</p>
+        <a class="pc-btn" href={p.url} rel="noopener">Buy for US{p.price}<span class="sr-only">: {p.title}{p.edition && `, ${p.edition}`}</span></a>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .pcards { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; max-width: none; }
+  .pcards li { display: flex; flex-direction: column; margin: 0; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+  .pcards img { display: block; width: 100%; height: auto; }
+  .pc-body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
+  .pc-body h3 { margin: 0 0 4px; font-size: 1.3rem; line-height: 1.2; color: var(--navy); }
+  .pc-ed { margin: 0 0 8px; font-weight: 700; font-size: 1rem; color: var(--muted); }
+  .pc-text { margin: 0 0 16px; }
+  .pc-btn { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 18px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; text-align: center; }
+  .pc-btn:hover, .pc-btn:focus-visible { background: var(--green); color: #fff; }
+</style>

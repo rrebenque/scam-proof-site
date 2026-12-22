@@ -3,6 +3,8 @@ import TopicIcon from '../components/TopicIcon.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import KitPromo from '../components/KitPromo.astro';
+import ProductCards from '../components/ProductCards.astro';
+import { featured } from '../data/store';
 
 import { publishedFor } from '../lib/videos';
 import { clusters } from '../data/clusters';
@@ -74,7 +76,14 @@ const latest = (await getCollection('scams'))
     </div>
   </div>
 
-  <div class="wrap section first">
+  <div class="wrap section first" id="paid-guides">
+    <h2>Already been scammed? Get the step-by-step guide</h2>
+    <p class="sub">Paid guides you download and follow yourself: who to call, what to say, and what to send. Start with the <a href="/already-clicked/">free first steps</a>. No one can promise you'll get money back.</p>
+    <ProductCards items={featured} />
+    <p class="all-guides"><a href="/guides/"><strong>See every guide, including the UK, Canada and Australia editions</strong></a></p>
+  </div>
+
+  <div class="wrap section">
     <h2>Newest guides</h2>
     <p class="sub">Added as each new video comes out. Every guide lists its sources and the date we last reviewed it.</p>
     <ul class="guide-list">
@@ -209,6 +218,7 @@ const latest = (await getCollection('scams'))
 
   .section { padding-top: 24px; padding-bottom: 24px; }
   .section.first { padding-top: 64px; }
+  .all-guides { margin-top: 20px; }
   .section.last { padding-bottom: 80px; }
   .sub { color: var(--muted); margin: 8px 0 24px; }
   .guide-list { list-style: none; margin: 0 0 20px; padding: 0; max-width: none; border-top: 3px solid var(--navy); }

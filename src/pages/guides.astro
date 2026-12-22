@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCards from '../components/ProductCards.astro';
+import { productGroups } from '../data/store';
+import { storeUrl } from '../data/packs';
+---
+<Base title="Step-by-step recovery guides" description="Downloadable step-by-step guides for after a scam, a hack or identity theft: who to call, what to say and what to send. US, UK, Canada and Australia.">
+  <div class="page guides">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li aria-current="page">Store</li></ol>
+    </nav>
+    <h1>Step-by-step recovery guides</h1>
+    <p class="lead">Paid guides you download and follow at your own pace: who to call, what to say, and what to send, in order.</p>
+
+    <div class="move">
+      <strong>Did it just happen?</strong>
+      Call your bank or card company first, using the number on your card. Then follow our <a href="/already-clicked/">free first steps</a>. You don't need to buy anything to do that or to report a scam.
+    </div>
+
+    <nav class="jump" aria-label="Guides by situation">
+      {productGroups.map((g) => <a href={`#${g.id}`}>{g.name}</a>)}
+    </nav>
+
+    {productGroups.map((g) => (
+      <section class="wide" id={g.id} aria-labelledby={`h-${g.id}`}>
+        <h2 id={`h-${g.id}`}>{g.name}</h2>
+        <p>{g.intro}</p>
+        <ProductCards items={g.items} />
+      </section>
+    ))}
+
+    <h2>Before you buy</h2>
+    <ul class="plain">
+      <li><strong>What you get:</strong> PDF files. The download link appears after you pay and is also emailed to you. Nothing is mailed to your home.</li>
+      <li><strong>Print or tablet:</strong> every recovery guide comes in large print and in a tablet edition you can type in, using the free Adobe Acrobat Reader app. Pages are US Letter size, so choose "Fit to page" on A4 paper.</li>
+      <li><strong>No promises about your money:</strong> these are guides you follow yourself, not a recovery service. No one can promise you'll get money back.</li>
+      <li><strong>General information only:</strong> not legal, tax or financial advice. The guides are made with the help of AI tools and checked against official sources.</li>
+      <li><strong>All sales are final,</strong> because these are downloads. If a file won't open, email <a href="mailto:hello@scamproofmoney.com">hello@scamproofmoney.com</a> and we'll fix it.</li>
+      <li><strong>Paying:</strong> prices are in US dollars. Checkout is on <a href={storeUrl} rel="noopener">our Payhip store</a>, not on this site.</li>
+    </ul>
+    <p>Looking for something free? Print the <a href="/family-kit/">Family Protection Kit</a>, or read <a href="/scams/">all our scam guides</a>.</p>
+  </div>
+</Base>
+
+<style>
+  .guides section { max-width: none; scroll-margin-top: 16px; }
+  .guides section h2 { margin-top: 52px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
+  .jump a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; border: 2px solid var(--navy); border-radius: 24px; font-weight: 700; text-decoration: none; }
+  .jump a:hover, .jump a:focus-visible { background: var(--navy); color: #fff; }
+</style>
