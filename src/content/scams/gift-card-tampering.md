@@ -21,6 +21,8 @@ sources:
     url: "https://www.consumer.ftc.gov/consumer-alerts/2024/12/check-out-gift-cards-you-buy-them"
   - label: "BBB: Don't get scammed out of a gift card"
     url: "https://www.bbb.org/article/news-releases/14400-dont-get-scammed-out-of-a-gift-card"
+  - label: "FTC: What to do if you were scammed"
+    url: "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
 reviewed: "2026-12-22"
 ---
 
@@ -44,6 +46,32 @@ Gift cards look the same on the rack, and a careful reseal can be hard to notice
 - **Torn, wrinkled or resealed packaging.**
 - **An exposed PIN or barcode.**
 
+## How can they take the money without the card?
+
+A gift card is really just two numbers: the card number and the PIN. Anyone who has both can spend what's on it, and the plastic doesn't matter.
+
+Before you buy it, the card is worth nothing. So the thief copies the numbers, puts the card back and waits. The FTC says that as soon as you add money, they can drain it. You still have the card in your hand, or it's already wrapped and under the tree.
+
+## How do I check a card in the store?
+
+Take ten seconds before you go to the register:
+
+1. **Turn it over.** Is the strip over the PIN scratched, lifted or missing?
+2. **Look at the stickers.** Does one look peeled and put back, or is there a second one on top?
+3. **Check the packaging.** Look for tears, wrinkles, glue or a flap that has been opened.
+4. **Look at the cards around it.** The FTC says scammers may tamper with cards in batches. If one looks wrong, think about buying from a different store.
+
+Show a damaged card to a cashier or manager instead of just putting it back. The next person may not look.
+
+## What's the safest way to buy one?
+
+- **Pay with a credit card.** The FTC says it gives you the most protection. If something goes wrong, you can dispute the charge with your card company.
+- **Keep the receipt,** and a copy of the gift card itself. A photo of the front and back works.
+- **Give the receipt with the gift.** The card number and receipt are what the company needs if the card turns out to be empty.
+- **Suggest they use it soon.** The less time money sits on a card, the less time anyone has to take it.
+
+Remember that gift cards are for gifts. If someone on the phone asks you to pay a bill, a fine or a fee with one, it's a scam every time.
+
 ## What should I do?
 
 1. **Inspect the card** before you buy it.
@@ -53,4 +81,10 @@ Gift cards look the same on the rack, and a careful reseal can be hard to notice
 
 ## What if the card is already empty?
 
-Contact the gift card company right away and report it, and see [I've been scammed](/been-scammed/). For the related scam where callers demand gift cards, see [payment methods scammers ask for](/scams/pay-methods/).
+- **Contact the gift card company right away.** The number is on the back of the card or on its website. Say the card was tampered with and ask for a refund. The FTC's advice is that the sooner you report it, the better.
+- **Have your card number and receipt ready.**
+- **Tell the store** where you bought it. Other cards on the same rack may be damaged too.
+- **Paid by credit card?** Ask your card company about disputing the charge.
+- **Report it** at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov).
+
+See [I've been scammed](/been-scammed/) for other countries. For the scam where a caller demands gift cards, see [payment methods scammers ask for](/scams/pay-methods/).

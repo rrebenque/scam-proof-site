@@ -458,4 +458,85 @@ export const examples: Example[] = [
     ],
     flags: [1, 2, 3, 4],
   },
+  {
+    guide: 'traffic-ticket-text',
+    channel: 'Text message',
+    from: '+1 (555) 018-3340',
+    market: 'US',
+    messages: [
+      '[[1:State DMV Final Notice: our records show an unpaid traffic ticket.]] [[2:Pay today]] [[4:or your license will be suspended and a 35% fee added.]] [[3:dmv-ticket-pay[.]co]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'facebook-copyright-scam',
+    channel: 'Chat message',
+    from: 'Page Support Center',
+    messages: [
+      '[[4:This is the Page Support team.]] [[1:Your account broke our copyright rules and will be permanently disabled.]] [[2:You have 24 hours to appeal.]]',
+      '[[3:Confirm your account and password here: page-appeal-form[.]co]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'fake-charity-call',
+    channel: 'Phone call',
+    from: 'Caller ID: Children\u2019s Relief',
+    messages: [
+      '[[3:Hello, I\u2019m calling about the $200 you pledged last month for the children.]] [[1:We need it today, families are waiting.]]',
+      '[[2:You can pay with gift cards. Just read me the numbers.]] [[4:I don\u2019t have our address in front of me.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'credit-card-rate-robocall',
+    channel: 'Phone call',
+    from: 'Caller ID: Card Services',
+    messages: [
+      '[[1:This is Card Services. You qualify for a lower interest rate on your credit card.]] [[2:Press 1 to speak to an agent now.]]',
+      '[[4:I just need your card number and the code on the back.]] [[3:There\u2019s a one-time fee of $995, and you\u2019ll save thousands.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'debt-collector-impostor-call',
+    channel: 'Phone call',
+    from: 'Caller ID: Unknown',
+    messages: [
+      '[[1:You owe $1,960 on an old store card.]] [[2:If you don\u2019t pay, a warrant goes out for your arrest this afternoon.]]',
+      '[[3:No, I can\u2019t give you our address.]] [[4:You need to settle this right now, on this call.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'fake-event-tickets',
+    channel: 'Chat message',
+    from: 'Chris T.',
+    messages: [
+      '[[1:Hi! Saw you\u2019re looking for tickets to Saturday. I have 2, can\u2019t go anymore.]] [[4:Floor seats, $90 each, what I paid.]]',
+      '[[2:Payment app only please, the ticket site isn\u2019t working for me.]] [[3:Three other people are asking, so send it now and I\u2019ll hold them.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'vacation-rental-scam',
+    channel: 'Chat message',
+    from: 'Beach House Owner',
+    messages: [
+      '[[1:Yes, the 3-bedroom beach house is free that week. $480 for all 7 nights.]] [[4:Let\u2019s book directly and skip the site\u2019s fees.]]',
+      '[[2:Just wire the full amount to my account.]] [[3:Another family wants the same dates, so I need it by tonight.]] I\u2019ll send the door code after.',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'student-loan-forgiveness-call',
+    channel: 'Phone call',
+    from: 'Caller ID: Loan Relief Center',
+    market: 'US',
+    messages: [
+      '[[4:I\u2019m calling from the Department of Education.]] [[2:You\u2019ve been approved to have your student loans forgiven this week.]]',
+      '[[1:There\u2019s a $599 fee to start.]] [[3:And I\u2019ll need your FSA ID and password to file it for you.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
 ];

@@ -23,6 +23,8 @@ sources:
     url: "https://www.militaryconsumer.gov/scam-alerts/dont-pay-vacation-nowhere"
   - label: "AARP: Vacation scams"
     url: "https://www.aarp.org/money/scams-fraud/vacation/"
+  - label: "FTC: What to do if you were scammed"
+    url: "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
 reviewed: "2026-12-22"
 ---
 
@@ -46,6 +48,32 @@ A good price and nice photos feel like luck, and the pressure to hold the dates 
 - **Pressure** to pay quickly.
 - **No reviews or complaints you can check.**
 
+## How do scammers make a listing look so real?
+
+Often, because most of it *is* real. The FTC describes two kinds of fake listing:
+
+- **The copied listing.** Scammers take the photos and description from a real ad, put in their own phone number or email, and post it on another site. The house exists. The person you're writing to has nothing to do with it.
+- **The phantom listing.** The place isn't for rent, or doesn't exist at all. A low price and great extras pull you in. When you ask to see it, the "owner" is abroad or has some other reason you can't.
+
+Both kinds end the same way. You're rushed to decide, you pay, and the contact disappears.
+
+## How can I check a rental before I pay?
+
+1. **Search the address** along with the owner's or company's name. If the same address shows up with a different owner, the FTC says that points to a scam.
+2. **Check that the address exists.** Look at it on a map and compare the building with the photos.
+3. **Compare prices** for similar places nearby on the same dates. Much cheaper is a warning, not a bargain.
+4. **Is it in a resort?** Call the front desk, using a number you find yourself, and ask them to confirm the place and the booking.
+5. **Ask for the contract** before you send a deposit, and read it.
+6. **Check whether the home is listed for sale.** The FTC calls that a major red flag.
+
+A video tour helps, but it isn't a guarantee. Videos can be copied too.
+
+## Why is it a problem if they want to leave the booking site?
+
+Because everything that protects you is on the site: the payment record, the messages and someone to complain to. An owner who offers a discount to pay "directly" is asking you to give that up. Once money goes by wire transfer, gift card or cryptocurrency, the FTC says you probably can't get it back.
+
+Be careful with personal details as well. Fake owners may ask for a Social Security number or a photo of your driver's license, which can be used to steal your identity.
+
 ## What should I do?
 
 1. **Search the owner and the listing** with words like "review," "scam" or "complaint."
@@ -55,4 +83,10 @@ A good price and nice photos feel like luck, and the pressure to hold the dates 
 
 ## What if I already paid?
 
-If you paid by credit card, contact the card company as soon as you can. See [I've been scammed](/been-scammed/), and for why scammers prefer certain payments, see [payment methods scammers ask for](/scams/pay-methods/).
+- **Credit or debit card:** call the number on the back and ask for your money back.
+- **Wire transfer:** contact the wire company or your bank right away, say it was a scam, and ask them to reverse it.
+- **Gift card or payment app:** report it to that company and ask for a refund.
+- **Sent a copy of your ID or your Social Security number?** Go to [IdentityTheft.gov](https://www.identitytheft.gov).
+- **Report the listing** to the website, then report it to local police and at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov).
+
+If you're already at the door with nowhere to stay, find somewhere safe first, then make the calls. See [I've been scammed](/been-scammed/) for other countries, and [payment methods scammers ask for](/scams/pay-methods/).
