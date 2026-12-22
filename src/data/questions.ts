@@ -231,6 +231,21 @@ export const groups: { name: string; items: Question[] }[] = [
         a: 'Treat it as a scam. The link leads to a fake sign-in page that steals your password and card details. Check your storage in your phone\'s settings instead, and delete the message.',
         guide: 'cloud-storage-full-text',
       },
+      {
+        q: 'An email shows my old password and says it has a video of me. Should I pay?',
+        a: 'No. The FTC says to stop and not pay anything. A scammer can quote an old password without having your device or any video. Change the password, delete the email and report it.',
+        guide: 'password-blackmail-email',
+      },
+      {
+        q: 'I was told I won a prize but must pay a fee first. Is it real?',
+        a: 'No. The FTC says real prizes are free, and anyone who asks for a fee, tax or processing charge is a scammer. If you never entered a contest, you did not win.',
+        guide: 'prize-fee-scam',
+      },
+      {
+        q: 'A text says I have an overdue traffic ticket and my license will be suspended. Is it real?',
+        a: 'Probably not. The FTC says these texts are probably scams. Don\'t click the link. Contact your DMV using a number or website you already know is real.',
+        guide: 'traffic-ticket-text',
+      },
     ],
   },
 ];
