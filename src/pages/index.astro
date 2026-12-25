@@ -87,7 +87,7 @@ const latest = (await getCollection('scams'))
         <li>
           <a href={`/scams/${s.id}/`} class="n-pic" tabindex="-1" aria-hidden="true"><Thumb id={s.id} /></a>
           <div>
-            <p class="n-meta">{fmt(pub!)} · {s.data.markets.length === 4 ? 'All countries' : s.data.markets.join(', ')}</p>
+            <p class="n-meta">{fmt(pub!)}<span class="n-where"> · {s.data.markets.length === 4 ? 'All countries' : s.data.markets.join(', ')}</span></p>
             <a href={`/scams/${s.id}/`} class="g-title">{s.data.title}</a>
             <p class="g-move"><strong>Right move:</strong> {s.data.rightMove}</p>
           </div>
@@ -222,7 +222,23 @@ const latest = (await getCollection('scams'))
     .n-pic { float: left; width: 116px; margin: 4px 14px 6px 0; }
     .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 36px; padding-bottom: 44px; }
     .paid { grid-template-columns: 1fr; padding: 20px; }
-    .paid img { max-width: 260px; }
+    .paid img { display: none; }
+  }
+
+  /* Phones: keep the lower half of the page short */
+  @media (max-width: 640px) {
+    .g-move, .n-where { display: none; }
+    .new-list { gap: 14px; }
+    .new-list li { display: grid; grid-template-columns: 116px 1fr; gap: 14px; align-items: center; }
+    .n-pic { float: none; margin: 0; }
+    .g-title { font-size: 1.15rem; }
+    .more { gap: 10px; }
+    .more a { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; padding: 12px 14px; }
+    .more :global(.tool-icon) { grid-row: 1 / span 2; margin: 0; }
+    .more strong { margin: 0; font-size: 1.15rem; line-height: 1.25; align-self: end; }
+    .more span { font-size: 1rem; line-height: 1.4; align-self: start; }
+    .section { padding-top: 32px; padding-bottom: 32px; }
+    .section.last { padding-bottom: 48px; }
   }
 </style>
 

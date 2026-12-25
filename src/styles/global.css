@@ -201,3 +201,6 @@ main:focus { outline: none; }
 .phead .scene { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; border: 2px solid var(--line); }
 @media (min-width: 960px) { .phead { grid-template-columns: minmax(0, 1fr) 460px; align-items: center; } }
 @media print { .phead .scene { display: none; } .phead { display: block; } }
+
+/* Phones: footer links in two columns */
+@media (max-width: 640px) { .foot-cols { grid-template-columns: 1fr 1fr; gap: 6px 18px; } .foot-col li a { padding: 9px 0; line-height: 1.3; } }
