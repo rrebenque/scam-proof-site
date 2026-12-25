@@ -17,11 +17,21 @@ const aboutPage = {
     <h1>About Scam-Proof Money</h1>
     <p class="lead">Free, plain-language guides to the scams that cost people the most, and the one right move for each.</p>
 
+    <section class="cast wide" aria-labelledby="cast-h">
+      <img class="cast-pic" src="/img/scenes/cast.webp" width="1200" height="675" alt="Grandma June and Slick, the two cartoon characters in our videos, standing in June's living room" />
+      <div>
+        <h2 id="cast-h">Meet June and Slick</h2>
+        <p><strong>Grandma June</strong> is calm and sharp. Sometimes she nearly falls for it. Then we rewind, and she makes the one right move.</p>
+        <p><strong>Slick</strong> is the scammer. He's sneaky, smug and a bit of a show-off, and he never gets the money in the end.</p>
+        <p><a href="/watch/"><strong>Watch them in our videos</strong></a></p>
+      </div>
+    </section>
+
     <h2>What we do</h2>
     <p>
       Scam-Proof Money is a free website and video channel for people in the United States, United Kingdom,
       Canada and Australia. Each guide explains how one scam works, lists the warning signs, and ends with
-      the right move. Our short videos on <a href="https://www.youtube.com/@scamproofmoney" rel="noopener">YouTube</a> and
+      the right move. Our short videos on <a href="https://www.youtube.com/@scamproofmoney" rel="noopener">YouTube</a> and{' '}
       <a href="https://www.facebook.com/scamproofmoney" rel="noopener">Facebook</a> use two characters,
       Grandma June and Slick, to "rewind" a scam and show how it could have gone differently.
     </p>
@@ -30,7 +40,7 @@ const aboutPage = {
       connected to any course, book or product with a similar name.
     </p>
     <p>
-      All our online guides, tools and printable sheets are free. We also sell optional downloadable guides, such as "Scammed? Act Now", in
+      All our online guides, tools and printable sheets are free. We also sell optional downloadable guides, such as "Scammed? Act Now", in{' '}
       <a href="/guides/">our store</a>. They're made with the help of
       AI tools and checked against official sources. The sales help pay for the free guides, and you never need to buy
       one to follow our steps or report a scam.
@@ -59,8 +69,8 @@ const aboutPage = {
     </ul>
     <h2 id="corrections">Corrections</h2>
     <p>
-      Scams change quickly, so details can go out of date. If you spot a mistake, email
-      <a href="mailto:hello@scamproofmoney.com">hello@scamproofmoney.com</a> or use our
+      Scams change quickly, so details can go out of date. If you spot a mistake, email{' '}
+      <a href="mailto:hello@scamproofmoney.com">hello@scamproofmoney.com</a> or use our{' '}
       <a href="/contact/">contact page</a>. We check every report against the official source and fix
       confirmed mistakes as soon as we can, then update the guide's "Last reviewed" date.
     </p>
@@ -75,3 +85,11 @@ const aboutPage = {
     </ul>
   </div>
 </Base>
+
+<style>
+  .cast { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center; margin: 28px 0 0; padding: 24px; background: #fff; border: 2px solid var(--line); border-radius: 18px; }
+  .cast h2 { margin-top: 0; }
+  .cast p:last-child { margin-bottom: 0; }
+  .cast-pic { display: block; width: 100%; height: auto; border-radius: 12px; }
+  @media (max-width: 760px) { .cast { grid-template-columns: 1fr; gap: 18px; padding: 16px; } }
+</style>

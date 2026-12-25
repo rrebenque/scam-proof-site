@@ -1,0 +1,11 @@
+---
+// Small scene picture for a guide, used in lists. Decorative: the guide's title is always next to it.
+import { sceneFor } from '../lib/scenes';
+interface Props { id: string }
+const s = sceneFor(Astro.props.id);
+---
+{s && <img class="thumb" src={s.thumb} width="480" height="270" alt="" loading="lazy" decoding="async" />}
+<style>
+  .thumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+  @media print { .thumb { display: none; } }
+</style>

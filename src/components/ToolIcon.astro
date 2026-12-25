@@ -1,0 +1,28 @@
+---
+// Simple line icons for the Help and tools cards, by page address. Decorative only.
+interface Props { href: string; size?: number }
+const { href, size = 28 } = Astro.props;
+const paths: Record<string, string> = {
+  '/check/': '<circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2.9-1.2 1.8"/><path d="M12 17h.01" stroke-width="2.6"/>',
+  '/message-check/': '<path d="M4 4.5h16v11H10l-5 4v-4H4z"/><path d="m9 10 2.2 2.2L15.5 8"/>',
+  '/payment-check/': '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>',
+  '/check-a-website/': '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01"/><path d="m9 14 2 2 4-4"/>',
+  '/search/': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
+  '/red-flags/': '<path d="M5 21V4M5 4h13l-3 4.5 3 4.5H5"/>',
+  '/examples/': '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 7h6M9 10.5h6M9 14h3"/>',
+  '/what-scammers-say/': '<path d="M3 4h12v8H8l-3.5 3v-3H3z"/><path d="M18 9h3v8h-1.5v3L16 17H10"/>',
+  '/quiz/': '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m7.5 8 1.2 1.2L11 7M7.5 14.5l1.2 1.2L11 13.5M13.5 8.5h3M13.5 15h3"/>',
+  '/questions/': '<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',
+  '/glossary/': '<path d="M12 6.5C10 5 7 4.5 3.5 4.7v13.6c3.5-.2 6.500.3 8.500 1.800 2-1.500 5-2 8.500-1.800V4.700C17 4.500 14 5 12 6.500zM12 6.500v13.600"/>',
+  '/watch/': '<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+  '/family-kit/': '<path d="M12 2.500 4.500 5.500v6c0 4.700 3.200 8.300 7.500 10 4.300-1.700 7.500-5.300 7.500-10v-6z"/><path d="M12 15.500s-3.500-2-3.500-4.300A1.900 1.900 0 0 1 12 10.200a1.900 1.900 0 0 1 3.500 1c0 2.300-3.500 4.300-3.500 4.300z"/>',
+  '/phone-checklist/': '<rect x="6" y="2.500" width="12" height="19" rx="2.500"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.200 11V9.500a1.800 1.800 0 0 1 3.600 0V11"/>',
+  '/how-to-pay-safely/': '<rect x="2.500" y="5" width="19" height="14" rx="2"/><path d="M2.500 9.500h19M6 15h3"/><path d="m13.500 14.800 1.600 1.600 3-3"/>',
+  '/holiday-scams/': '<rect x="3.500" y="9" width="17" height="12" rx="1.500"/><path d="M3.500 13.500h17M12 9v12M12 9c-4.500 0-5.500-5.500-2.500-5.500C11.500 3.500 12 7 12 9zM12 9c4.500 0 5.500-5.500 2.500-5.500C12.500 3.500 12 7 12 9z"/>',
+  '/already-clicked/': '<path d="M12 3 2.500 20h19z"/><path d="M12 9.500v5"/><path d="M12 17.200h.01" stroke-width="2.600"/>',
+  '/been-scammed/': '<path d="M6.500 3.500h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2 2A16.500 16.500 0 0 1 4.500 5.500a2 2 0 0 1 2-2z"/>',
+  '/help-someone-scammed/': '<circle cx="8.500" cy="8" r="3"/><path d="M3 20c0-3.300 2.500-6 5.500-6s5.500 2.700 5.500 6"/><path d="M17.500 13s-3-1.700-3-3.800a1.700 1.700 0 0 1 3-1 1.700 1.700 0 0 1 3 1c0 2.100-3 3.800-3 3.800z"/>',
+};
+const d = paths[href];
+---
+{d && <svg class="tool-icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={d} />}

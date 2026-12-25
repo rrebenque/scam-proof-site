@@ -1,12 +1,13 @@
 ---
-import TopicIcon from '../components/TopicIcon.astro';
+import Thumb from '../components/Thumb.astro';
+import TopicCards from '../components/TopicCards.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import ToolIcon from '../components/ToolIcon.astro';
 import KitPromo from '../components/KitPromo.astro';
 import { featured } from '../data/store';
 
 import { publishedFor } from '../lib/videos';
-import { clusters } from '../data/clusters';
 
 // Newest guides = the guides whose videos went public most recently (guides for
 // videos that aren't out yet don't show here until their video is live).
@@ -39,24 +40,26 @@ const latest = (await getCollection('scams'))
       </div>
 
       <div class="hero-demo">
-        <div class="phone" id="phone" data-state="scam" data-busy="false">
-          <div class="screen">
-            <div class="tape" aria-hidden="true"></div>
-            <div class="states" aria-live="polite">
-              <div class="state" id="state-scam">
+        <div class="stage" id="phone" data-state="scam" data-busy="false">
+          <div class="states" aria-live="polite">
+            <div class="state" id="state-scam">
+              <img src="/img/scenes/hero-scam.webp" width="900" height="900" fetchpriority="high" alt="Grandma June looks worried at her phone while Slick, the scammer, grins behind her" />
+              <div class="say">
                 <span class="pill pill-red">Scam example</span>
-                <p class="from">State Toll Svcs</p>
+                <p class="from">Text from State Toll Svcs</p>
                 <p class="bubble">Your toll balance of $6.99 is overdue. Pay today to avoid a late fee. <span class="fake-link">tolls-pay-now.com</span></p>
-                <img class="char" src="/img/slick.webp" alt="Slick, the scammer character, flexing" width="143" height="300" />
               </div>
-              <div class="state" id="state-safe" hidden>
+            </div>
+            <div class="state" id="state-safe" hidden>
+              <img src="/img/scenes/hero-safe.webp" width="900" height="900" loading="lazy" alt="Grandma June cheers while Slick falls over and loses his hat" />
+              <div class="say">
                 <span class="pill pill-green">The right move</span>
                 <p class="move-big">Don't tap the link.</p>
                 <p class="move-text">Open your real toll app yourself. Then forward the text to 7726.</p>
-                <img class="char" src="/img/june.webp" loading="lazy" alt="Grandma June, smiling" width="110" height="298" />
               </div>
             </div>
           </div>
+          <div class="tape" aria-hidden="true"></div>
         </div>
         <button type="button" class="rewind" id="rewind">
           <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M10 1v14L1 8l9-7Zm11 0v14l-9-7 9-7Z" fill="currentColor"/></svg>
@@ -79,35 +82,32 @@ const latest = (await getCollection('scams'))
   <div class="wrap section first">
     <h2>Newest guides</h2>
     <p class="sub">Added as each new video comes out. Every guide lists its sources and the date we last reviewed it.</p>
-    <ul class="guide-list">
+    <ul class="new-list">
       {latest.map(({ s, pub }) => (
         <li>
-          <span class="g-ep">{fmt(pub!)}</span>
-          <div class="g-main">
+          <a href={`/scams/${s.id}/`} class="n-pic" tabindex="-1" aria-hidden="true"><Thumb id={s.id} /></a>
+          <div>
+            <p class="n-meta">{fmt(pub!)} · {s.data.markets.length === 4 ? 'All countries' : s.data.markets.join(', ')}</p>
             <a href={`/scams/${s.id}/`} class="g-title">{s.data.title}</a>
             <p class="g-move"><strong>Right move:</strong> {s.data.rightMove}</p>
           </div>
-          <span class="g-markets">{s.data.markets.length === 4 ? 'US · UK · Canada · Australia' : s.data.markets.join(' · ')}</span>
         </li>
       ))}
     </ul>
-    <p><a href="/scams/"><strong>See all scam guides</strong></a></p>
   </div>
 
-  <div class="wrap section">
+  <div class="sheet"><div class="wrap section">
     <h2>Browse by type of scam</h2>
-    <ul class="topics">
-      {clusters.map((c) => <li><a href={`/topics/${c.slug}/`}><TopicIcon id={c.id} />{c.name}</a></li>)}
-    </ul>
-  </div>
+    <TopicCards><li><a class="all-t" href="/scams/"><span class="tc-name">See all scam guides</span></a></li></TopicCards>
+  </div></div>
 
   <div class="wrap section">
     <h2>Check it, or protect your family</h2>
     <ul class="more">
-      <li><a href="/payment-check/"><strong>Is this way of paying normal?</strong><span>Pick who's asking and how, and see if that's how scams work.</span></a></li>
-      <li><a href="/check-a-website/"><strong>Check a website before you buy</strong><span>Five quick checks for a shop you don't know.</span></a></li>
-      <li><a href="/help-someone-scammed/"><strong>Help someone who was scammed</strong><span>What to say, and what to do together today.</span></a></li>
-      <li><a href="/phone-checklist/"><strong>Scam-proof a phone</strong><span>A 10-minute checklist for calls, texts and accounts.</span></a></li>
+      <li><a href="/payment-check/"><ToolIcon href="/payment-check/" /><strong>Is this way of paying normal?</strong><span>Pick who's asking and how, and see if that's how scams work.</span></a></li>
+      <li><a href="/check-a-website/"><ToolIcon href="/check-a-website/" /><strong>Check a website before you buy</strong><span>Five quick checks for a shop you don't know.</span></a></li>
+      <li><a href="/help-someone-scammed/"><ToolIcon href="/help-someone-scammed/" /><strong>Help someone who was scammed</strong><span>What to say, and what to do together today.</span></a></li>
+      <li><a href="/phone-checklist/"><ToolIcon href="/phone-checklist/" /><strong>Scam-proof a phone</strong><span>A 10-minute checklist for calls, texts and accounts.</span></a></li>
     </ul>
     <p class="after-list"><a href="/tools/"><strong>See all help and tools</strong></a></p>
   </div>
@@ -127,9 +127,10 @@ const latest = (await getCollection('scams'))
 </Base>
 
 <style>
-  .topics { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .topics a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px; border: 2px solid var(--navy); border-radius: 999px; font-weight: 700; color: var(--navy); text-decoration: none; background: #fff; }
-  .topics a:hover, .topics a:focus-visible { background: var(--navy); color: #fff; }
+  .sheet { background: #fff; border-block: 1px solid var(--line); margin: 24px 0; }
+  :global(.all-t) { justify-content: center; align-items: center; background: var(--navy) !important; text-align: center; min-height: 110px; }
+  :global(.all-t .tc-name) { color: #fff !important; text-decoration: underline; }
+  .more :global(.tool-icon) { box-sizing: content-box; padding: 9px; margin-bottom: 8px; border-radius: 12px; background: var(--mist); color: var(--red-ink); }
   .band { background: var(--navy); color: #fff; }
   .band h1 { color: #fff; }
   .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
@@ -150,27 +151,25 @@ const latest = (await getCollection('scams'))
   .situations a:hover { background: var(--navy); color: #fff; }
 
   .hero-demo { display: flex; flex-direction: column; align-items: center; }
-  .phone { width: min(330px, 100%); border: 10px solid #e3eaf1; border-radius: 40px; background: var(--mist); overflow: hidden; color: var(--ink); }
-  .screen { position: relative; min-height: 460px; padding: 22px 18px; }
-  .state { display: flex; flex-direction: column; }
+  .stage { position: relative; width: min(460px, 100%); border-radius: 22px; overflow: hidden; border: 4px solid #e3eaf1; background: #e6cf9f; color: var(--ink); }
+  .state { position: relative; }
   .state[hidden] { display: none; }
-  .state .pill { align-self: flex-start; }
-  .char { align-self: center; height: 210px; width: auto; margin-top: 22px; }
-
-  .pill { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 1rem; color: #fff; padding: 3px 12px; border-radius: 999px; margin-bottom: 16px; }
+  .state img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+  .say { min-height: 168px; padding: 14px 18px 18px; background: #fff; }
+  .pill { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 1rem; color: #fff; padding: 3px 12px; border-radius: 999px; margin-bottom: 8px; }
   .pill-red { background: var(--red-ink); }
   .pill-green { background: var(--green); }
 
   .from { font-weight: 700; font-size: 1rem; color: var(--muted); margin: 0 0 6px 6px; }
-  .bubble { background: #dbe2e9; border-radius: 20px 20px 20px 6px; padding: 14px 16px; font-size: 1.05rem; line-height: 1.45; margin: 0; }
+  .bubble { background: #e9edf1; border-radius: 16px 16px 16px 5px; padding: 14px 16px; font-size: 1.05rem; line-height: 1.45; margin: 0; }
   .fake-link { text-decoration: underline; font-weight: 700; word-break: break-all; }
 
-  .move-big { font-family: var(--display); font-weight: 700; font-size: 1.9rem; line-height: 1.15; margin: 0 0 12px; }
+  .move-big { font-family: var(--display); font-weight: 700; font-size: 1.7rem; line-height: 1.15; margin: 0 0 6px; }
   .move-text { font-size: 1.15rem; margin: 0; }
 
   .tape { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: repeating-linear-gradient(0deg, rgba(20, 20, 20, 0.5) 0 3px, rgba(255, 255, 255, 0.55) 3px 7px); mix-blend-mode: multiply; }
-  .phone[data-busy='true'] .tape { animation: scan 0.7s linear; }
-  .phone[data-busy='true'] .states { animation: jitter 0.7s steps(7); }
+  .stage[data-busy='true'] .tape { animation: scan 0.7s linear; }
+  .stage[data-busy='true'] .states { animation: jitter 0.7s steps(7); }
   @keyframes scan {
     0% { opacity: 0; transform: translateY(100%); }
     15% { opacity: 1; }
@@ -192,8 +191,8 @@ const latest = (await getCollection('scams'))
   .alert .wrap { padding-top: 16px; padding-bottom: 16px; }
   .alert a { color: #fff; }
 
-  .section { padding-top: 24px; padding-bottom: 24px; }
-  .section.first { padding-top: 64px; }
+  .section { padding-top: 40px; padding-bottom: 40px; }
+  .section h2 { margin-top: 0; }
   .after-list { margin-top: 20px; }
   .ask-check { margin: 0 0 18px; }
   .ask-check a { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 10px 22px; border-radius: 12px; background: var(--green); color: #fff; font-weight: 700; font-size: 1.2rem; text-decoration: none; text-align: center; }
@@ -208,21 +207,19 @@ const latest = (await getCollection('scams'))
   .paid-btn a:hover, .paid-btn a:focus-visible { background: var(--navy); color: #fff; }
   .section.last { padding-bottom: 80px; }
   .sub { color: var(--muted); margin: 8px 0 24px; }
-  .guide-list { list-style: none; margin: 0 0 20px; padding: 0; max-width: none; border-top: 3px solid var(--navy); }
-  .guide-list li { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line); }
-  .g-ep { flex: 0 0 170px; white-space: nowrap; font-weight: 700; color: var(--muted); }
-  .g-main { flex: 1 1 420px; min-width: 0; }
-  .g-title { font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.25; text-decoration-thickness: 2px; color: var(--navy); }
+  .new-list { list-style: none; margin: 0 0 8px; padding: 0; max-width: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .n-pic { display: block; margin-bottom: 12px; }
+  .n-meta { margin: 0 0 4px; font-size: 1rem; font-weight: 700; color: var(--muted); }
+  .g-title { font-family: var(--display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; text-decoration-thickness: 2px; color: var(--navy); }
   .g-move { margin: 6px 0 0; color: var(--green); max-width: var(--measure); }
   .g-move strong { color: var(--green); }
-  .g-markets { flex: 0 0 auto; font-weight: 700; color: var(--navy); }
 
 
 
-  .topics a :global(svg) { flex: none; }
   @media (max-width: 860px) {
-    .g-ep { flex-basis: 100%; }
-    .section.first { padding-top: 40px; }
+    .new-list { grid-template-columns: 1fr; gap: 20px; }
+    .new-list li { display: flow-root; }
+    .n-pic { float: left; width: 116px; margin: 4px 14px 6px 0; }
     .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 36px; padding-bottom: 44px; }
     .paid { grid-template-columns: 1fr; padding: 20px; }
     .paid img { max-width: 260px; }

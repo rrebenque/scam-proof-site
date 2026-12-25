@@ -1,5 +1,6 @@
 ---
 import TopicIcon from '../components/TopicIcon.astro';
+import ToolIcon from '../components/ToolIcon.astro';
 import Base from '../layouts/Base.astro';
 import { toolGroups, countryLinks } from '../data/tools';
 import { clusters } from '../data/clusters';
@@ -16,7 +17,7 @@ import { clusters } from '../data/clusters';
       <section aria-labelledby={`tg-${g.id}`}>
         <h2 id={`tg-${g.id}`}>{g.name}</h2>
         <ul class="more">
-          {g.links.map((l) => <li><a href={l.href}><strong>{l.label}</strong><span>{l.blurb}</span></a></li>)}
+          {g.links.map((l) => <li><a href={l.href}><ToolIcon href={l.href} /><strong>{l.label}</strong><span>{l.blurb}</span></a></li>)}
         </ul>
         {g.id === 'after' && (
           <p class="by-country"><strong>Where to report, by country:</strong> {countryLinks.map((c, i) => <>{i > 0 && ' · '}<a href={c.href}>{c.label}</a></>)}</p>
@@ -34,7 +35,8 @@ import { clusters } from '../data/clusters';
 
 <style>
   .more { list-style: none; padding: 0; margin: 12px 0 8px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-  .more a { display: grid; gap: 4px; height: 100%; padding: 16px 18px; border: 2px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); background: #fff; }
+  .more :global(.tool-icon) { box-sizing: content-box; padding: 9px; margin-bottom: 6px; border-radius: 12px; background: var(--mist); color: var(--red-ink); }
+  .more a { display: grid; align-content: start; gap: 4px; height: 100%; padding: 16px 18px; border: 2px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); background: #fff; }
   .more a:hover, .more a:focus-visible { border-color: var(--navy); }
   .more strong { color: var(--navy); font-size: 1.1rem; text-decoration: underline; text-decoration-thickness: 2px; }
   .more span { color: var(--muted); }

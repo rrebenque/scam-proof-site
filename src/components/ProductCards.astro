@@ -3,11 +3,21 @@
 import type { Product } from '../data/store';
 interface Props { items: Product[] }
 const { items } = Astro.props;
+// The four country editions share a cover, so each gets its own coloured band.
+const country: Record<string, [string, string]> = {
+  'scammed-us': ['United States', '#1f55a8'],
+  'scammed-uk': ['United Kingdom', '#5b3a8e'],
+  'scammed-canada': ['Canada', '#9a4a0c'],
+  'scammed-australia': ['Australia', '#0b6b64'],
+};
 ---
 <ul class="pcards">
   {items.map((p) => (
     <li>
-      <img src={p.img} width="640" height="480" alt="" loading="lazy" />
+      <div class="pc-pic">
+        <img src={p.img} width="640" height="480" alt="" loading="lazy" />
+        {country[p.id] && <span class="pc-tag" style={`background: ${country[p.id][1]}`} aria-hidden="true">{country[p.id][0]}</span>}
+      </div>
       <div class="pc-body">
         <h3>{p.title}</h3>
         {p.edition && <p class="pc-ed">{p.edition}</p>}
@@ -22,6 +32,8 @@ const { items } = Astro.props;
   .pcards { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; max-width: none; }
   .pcards li { display: flex; flex-direction: column; margin: 0; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
   .pcards img { display: block; width: 100%; height: auto; }
+  .pc-pic { position: relative; }
+  .pc-tag { position: absolute; left: 0; right: 0; bottom: 0; padding: 5px 14px; color: #fff; font-weight: 700; text-align: center; }
   .pc-body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
   .pc-body h3 { margin: 0 0 4px; font-size: 1.3rem; line-height: 1.2; color: var(--navy); }
   .pc-ed { margin: 0 0 8px; font-weight: 700; font-size: 1rem; color: var(--muted); }

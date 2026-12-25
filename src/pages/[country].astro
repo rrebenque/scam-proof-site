@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import Thumb from '../components/Thumb.astro';
 import Base from '../layouts/Base.astro';
 import RecoveryPack from '../components/RecoveryPack.astro';
 import ShareBar from '../components/ShareBar.astro';
@@ -77,7 +78,7 @@ const title = `Scams in ${p.name}: where to report and how to get help`;
         <h2>Scams aimed at people in {p.name}</h2>
         <ul class="gl wide">
           {local.map((g) => (
-            <li><a href={`/scams/${g.id}/`}><strong>{g.data.title}</strong><span>{g.data.rightMove}</span></a></li>
+            <li><a href={`/scams/${g.id}/`}><Thumb id={g.id} /><strong>{g.data.title}</strong><span>{g.data.rightMove}</span></a></li>
           ))}
         </ul>
       </>
@@ -86,7 +87,7 @@ const title = `Scams in ${p.name}: where to report and how to get help`;
     <h2>{local.length > 0 ? 'Scams found everywhere, including' : 'Scams aimed at people in'} {p.name}</h2>
     <ul class="gl wide">
       {everywhere.map((g) => (
-        <li><a href={`/scams/${g.id}/`}><strong>{g.data.title}</strong><span>{g.data.rightMove}</span></a></li>
+        <li><a href={`/scams/${g.id}/`}><Thumb id={g.id} /><strong>{g.data.title}</strong><span>{g.data.rightMove}</span></a></li>
       ))}
     </ul>
 
@@ -103,10 +104,11 @@ const title = `Scams in ${p.name}: where to report and how to get help`;
 </Base>
 
 <style>
-  .gl { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
-  .gl a { display: block; padding: 14px 18px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); text-decoration: none; color: inherit; }
+  .gl { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .gl a { display: block; height: 100%; padding: 12px 14px 16px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); text-decoration: none; color: inherit; }
   .gl a:hover { border-color: var(--ink); }
-  .gl strong { display: block; color: var(--navy); font-size: 1.1rem; }
-  .gl span { display: block; margin-top: 4px; color: var(--muted); }
+  @media (max-width: 640px) { .gl { grid-template-columns: 1fr; gap: 10px; } .gl a { display: flow-root; } .gl a > :global(.thumb) { float: left; width: 104px; margin: 4px 14px 4px 0; } .gl strong { margin-top: 0 !important; } }
+  .gl strong { display: block; margin-top: 8px; line-height: 1.3; color: var(--navy); font-size: 1.1rem; }
+  .gl span { display: block; line-height: 1.45; margin-top: 4px; color: var(--muted); }
   section h3 { margin: 18px 0 6px; }
 </style>

@@ -1,5 +1,7 @@
 ---
 import TopicIcon from '../../components/TopicIcon.astro';
+import Thumb from '../../components/Thumb.astro';
+import { topicScene } from '../../lib/scenes';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { clusters, clusterBySlug } from '../../data/clusters';
@@ -49,16 +51,24 @@ const schema = [
     <nav class="crumbs" aria-label="Breadcrumb">
       <ol><li><a href="/">Home</a></li><li><a href="/scams/">Scam guides</a></li><li aria-current="page">{c.name}</li></ol>
     </nav>
-    <h1 class="t-h"><TopicIcon id={c.id} size={44} />{c.name}</h1>
-    <p class="lead">{c.intro}</p>
+    <div class="phead">
+      <div>
+        <h1>{c.name}</h1>
+        <p class="lead">{c.intro}</p>
+      </div>
+      <img class="scene" src={topicScene(c.slug)} width="640" height="360" alt="" fetchpriority="high" />
+    </div>
 
     <ul class="cards-list">
       {items.map((s) => (
         <li>
+          <div class="pic"><Thumb id={s.id} /></div>
+          <div class="txt">
           <h2><a href={`/scams/${s.id}/`}>{s.data.title}</a></h2>
           <p class="a">{s.data.answer}</p>
           <p class="m"><strong>Right move:</strong> {s.data.rightMove}</p>
           <p class="mk">{s.data.markets.length === 4 ? 'US · UK · Canada · Australia' : s.data.markets.join(' · ')}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -79,8 +89,8 @@ const schema = [
 </Base>
 
 <style>
-  .cards-list { list-style: none; padding: 0; margin: 24px 0 8px; border-top: 3px solid var(--navy); max-width: var(--measure); }
-  .cards-list li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .cards-list { list-style: none; padding: 0; margin: 24px 0 8px; border-top: 3px solid var(--navy); max-width: 900px; }
+  .cards-list li { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--line); }
   .cards-list h2 { font-size: 1.4rem; margin: 0 0 6px; line-height: 1.25; }
   .cards-list h2 a { color: var(--navy); text-decoration-thickness: 2px; }
   .cards-list .a { margin: 0 0 6px; }
@@ -88,7 +98,6 @@ const schema = [
   .cards-list .m strong { color: var(--green); }
   .cards-list .mk { margin: 0; font-weight: 700; color: var(--muted); font-size: 0.95rem; }
   .now { font-weight: 700; margin: 32px 0; }
-  .t-h { display: flex; align-items: center; gap: 14px; }
-  .t-h :global(.topic-icon) { flex: none; color: var(--red-ink); }
+  @media (max-width: 640px) { .cards-list li { grid-template-columns: 1fr; gap: 12px; } }
   .others a { display: inline-flex; align-items: center; gap: 8px; }
 </style>

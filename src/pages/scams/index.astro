@@ -1,5 +1,6 @@
 ---
 import TopicIcon from '../../components/TopicIcon.astro';
+import Thumb from '../../components/Thumb.astro';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { clusters, channels, guideChannels } from '../../data/clusters';
@@ -59,12 +60,13 @@ if (other.length) groups.push({ id: 'other', slug: '', name: 'More guides', intr
     </nav>
 
     {groups.map((g) => (
-      <section class="topic" id={g.id} data-topic={g.id} aria-labelledby={`h-${g.id}`}>
+      <section class="topic wide" id={g.id} data-topic={g.id} aria-labelledby={`h-${g.id}`}>
         <h2 id={`h-${g.id}`} class="t-h"><TopicIcon id={g.id} size={30} />{g.name}</h2>
         {g.slug && <p class="t-more"><a href={`/topics/${g.slug}/`}>This type of scam on one page, with help pages</a></p>}
         <ul class="lib wide">
           {g.items.map((s) => (
             <li data-markets={s.data.markets.join(' ')} data-channels={(guideChannels[s.id] ?? []).join(' ')} data-guide={s.id}>
+              <div class="l-pic"><Thumb id={s.id} /></div>
               <div class="l-main">
                 <a href={`/scams/${s.id}/`} class="l-title">{s.data.title}</a>
                 <p class="l-move"><strong>Right move:</strong> {s.data.rightMove}</p>
@@ -95,11 +97,14 @@ if (other.length) groups.push({ id: 'other', slug: '', name: 'More guides', intr
   .t-more { margin: 0 0 8px; }
   .lib { list-style: none; margin: 12px 0 0; padding: 0; max-width: none; border-top: 3px solid var(--navy); }
   .lib > li { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .l-pic { flex: 0 0 200px; }
   .l-main { flex: 1 1 380px; min-width: 0; }
   .l-title { font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.25; text-decoration-thickness: 2px; color: var(--navy); }
   .l-move { margin: 6px 0 0; color: var(--green); max-width: var(--measure); }
   .l-move strong { color: var(--green); }
   .l-markets { flex: 0 0 auto; font-weight: 700; color: var(--navy); }
+  .lib > li[hidden] { display: none; }
+  @media (max-width: 640px) { .lib > li:not([hidden]) { display: flow-root; } .l-pic { float: left; width: 116px; margin: 4px 14px 6px 0; } .l-title { font-size: 1.2rem; } .l-markets { display: block; margin-top: 4px; font-size: 1rem; } }
   .empty { color: var(--muted); margin-top: 24px; }
   .after { margin-top: 40px; font-weight: 700; }
   .gsearch { max-width: 760px; margin: 8px 0 24px; }

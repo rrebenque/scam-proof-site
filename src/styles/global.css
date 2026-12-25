@@ -1,12 +1,13 @@
 :root {
   --ink: #141414;
   --paper: #ffffff;
-  --mist: #eef2f6;
+  --page: #fdf9f1;
+  --mist: #f5eee0;
   --red: #e1333b;
   --red-ink: #b81d27;
   --green: #12663d;
   --muted: #38434d;
-  --line: #d5dce3;
+  --line: #dfd6c4;
   --display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --navy: #12283f;
   --body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -25,7 +26,7 @@ body {
   font-size: 1.15rem;
   line-height: 1.6;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--page);
 }
 
 a { color: var(--navy); text-decoration-thickness: 2px; text-underline-offset: 3px; }
@@ -46,7 +47,7 @@ ol, ul { max-width: var(--measure); }
 .page > .wide { max-width: none; }
 
 /* header and footer */
-.site-header { border-bottom: 1px solid var(--line); }
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding-top: 14px; padding-bottom: 14px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; color: var(--navy); font-size: 1.25rem; text-decoration: none; color: var(--ink); }
 .brand:hover { color: var(--navy); }
@@ -193,3 +194,10 @@ main:focus { outline: none; }
 .site-header nav a.nav-kit { background: #12283f; color: #f3dda0; padding: 8px 14px; border-radius: 999px; border-bottom: none; margin: 4px 0; align-self: center; }
 .site-header nav a.nav-kit:hover, .site-header nav a.nav-kit[aria-current='page'] { background: var(--red-ink); color: #fff; }
 @media (max-width: 860px) and (min-width: 561px) { .site-header nav { gap: 0 7px; } .site-header nav a { font-size: .84rem; } .site-header nav a.nav-kit { padding: 6px 10px; } }
+
+/* Two-column page top: text left, scene picture right (guides and topic pages) */
+.phead { display: grid; gap: 20px 44px; margin-bottom: 24px; }
+.page > .phead { max-width: none; }
+.phead .scene { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; border: 2px solid var(--line); }
+@media (min-width: 960px) { .phead { grid-template-columns: minmax(0, 1fr) 460px; align-items: center; } }
+@media print { .phead .scene { display: none; } .phead { display: block; } }
