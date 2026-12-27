@@ -178,8 +178,8 @@ LINES = [('This is your bank’s fraud team. Move your money to a safe account.'
  ('Read me the code we just texted you.', 'No. A real bank never asks for that code.')]
 
 CHK = [('Calls', ['Turn on call blocking or call labeling (phone settings, phone company, or an app).', 'Don’t trust caller ID. Hang up and call back on a number you already have.', 'US: sign up free at donotcall.gov. Scammers ignore it, so keep blocking on.']),
- ('Texts', ['Filter texts from unknown senders. iPhone: Settings, Messages, Filter Unknown Senders.', 'Don’t tap links in texts you didn’t expect.', 'US: forward scam texts to 7726 (SPAM), then delete them.']),
- ('Accounts', ['Turn on two-step sign-in: email first, then your bank.', 'Long passwords (12+ characters), different for each account.', 'Keep your phone’s software up to date.']),
+ ('Texts', ['Filter texts from unknown senders. iPhone: Settings, Apps, Messages, Screen Unknown Senders.', 'Don’t tap links in texts you didn’t expect.', 'US: forward scam texts to 7726 (SPAM), then delete them.']),
+ ('Accounts', ['Turn on two-step sign-in: email first, then your bank.', 'Long passwords (15+ characters), different for each account.', 'Keep your phone’s software up to date.']),
  ('Family', ['Choose a family safe word. No safe word, no money.', 'Save your bank’s number from the back of your card in your contacts.'])]
 
 CTY = [('United States', ['Call your bank or card company first.', 'Report: ReportFraud.ftc.gov', 'Online fraud: ic3.gov', 'Personal details stolen: IdentityTheft.gov', 'Scam texts: forward to 7726']),

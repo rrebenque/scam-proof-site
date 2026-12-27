@@ -204,3 +204,6 @@ main:focus { outline: none; }
 
 /* Phones: footer links in two columns */
 @media (max-width: 640px) { .foot-cols { grid-template-columns: 1fr 1fr; gap: 6px 18px; } .foot-col li a { padding: 9px 0; line-height: 1.3; } }
+
+/* Temporary notice from countries.ts (alert) */
+.agency-alert { margin: 14px 0; padding: 14px 16px; border-left: 6px solid var(--red-ink); background: #fff; border-radius: 0 10px 10px 0; overflow-wrap: anywhere; }

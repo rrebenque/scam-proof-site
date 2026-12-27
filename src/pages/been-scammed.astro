@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import RecoveryPack from '../components/RecoveryPack.astro';
 
-import { countries, situations, sources } from '../data/countries';
+import { countries, situations, sources, activeAlert, lastChecked } from '../data/countries';
+import { fmtDate } from '../lib/dates';
 const countryPage: Record<string, string> = { us: '/us/', uk: '/uk/', ca: '/canada/', au: '/australia/' };
 ---
 <Base title="I've been scammed: what now?" description="Step-by-step help after a scam, by country: who to call, who to report to, and what to do first.">
@@ -28,6 +29,7 @@ const countryPage: Record<string, string> = { us: '/us/', uk: '/uk/', ca: '/cana
   {countries.map((c) => (
     <section data-country={c.id} hidden>
       <h3>Report it: {c.name}</h3>
+      {activeAlert(c) && <p class="agency-alert"><strong>Right now:</strong> {activeAlert(c)}</p>}
       <div class="cards">
         {c.agencies.map((a) => (
           <div class="card">
@@ -74,7 +76,7 @@ const countryPage: Record<string, string> = { us: '/us/', uk: '/uk/', ca: '/cana
 
   <p class="meta">
     We can't promise you'll get your money back. Recovery is sometimes possible, especially if you act within hours.
-    Last checked: 20 November 2026. Agency names and numbers change, so confirm them on the agency's own website.
+    Last checked: {fmtDate(lastChecked)}. Agency names and numbers change, so confirm them on the agency's own website.
   </p>
 
   <h2>Sources</h2>

@@ -17,7 +17,7 @@ import Sources from '../components/Sources.astro';
     </div>
     <ul>
       <li>US: USPS won’t contact you out of the blue about a delivery unless you asked for updates, and never asks you to pay to redeliver.</li>
-      <li>UK: Royal Mail asks for unpaid postage by leaving a grey Fee to Pay card. It doesn’t collect redelivery fees by text.</li>
+      <li>UK: Royal Mail asks for unpaid postage by leaving a grey Fee to Pay card. It won’t ask by text or email. The one exception is customs fees, where it may text or email as well as leave a card.</li>
       <li>Forward the text to 7726 in the US and UK, then delete it.</li>
     </ul>
 
@@ -42,11 +42,12 @@ import Sources from '../components/Sources.astro';
       <li><strong>Travel deals</strong> for holiday trips that need full payment today by bank transfer.</li>
     </ul>
 
-    <Sources reviewed="2026-11-22" items={[
+    <Sources reviewed="2026-12-28" items={[
       ['FTC: Fake shipping notification emails and texts during the holiday season', 'https://consumer.ftc.gov/consumer-alerts/2023/12/fake-shipping-notification-emails-text-messages-what-you-need-know-holiday-season'],
       ['FTC: Don’t let scammers get in the way of your holiday shopping', 'https://www.consumer.ftc.gov/consumer-alerts/2024/11/dont-let-scammers-get-way-your-holiday-shopping'],
-      ['FTC: Unexpected texts about packages and freebies', 'https://consumer.ftc.gov/node/79449'],
-      ['FTC: Fake shopping sites', 'https://consumer.ftc.gov/node/86798'],
+      ['FTC: Don’t click on that random text. It’s a scam', 'https://consumer.ftc.gov/node/79449'],
+      ['FTC: How to avoid an online shopping scam this holiday season', 'https://consumer.ftc.gov/node/300947'],
+      ['US Postal Inspection Service: Package tracking text scams', 'https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams'],
       ['Royal Mail: Help with online security', 'https://www.royalmail.com/scamprotection'],
     ]} />
 

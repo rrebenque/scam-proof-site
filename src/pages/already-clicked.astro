@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import RecoveryPack from '../components/RecoveryPack.astro';
-import { countries, situations, sources } from '../data/countries';
+import { countries, situations, sources, activeAlert } from '../data/countries';
 import { countryLinks } from '../data/tools';
 
 // First aid for the moment right after a mistake: pick what happened, see only those steps.
@@ -55,6 +55,7 @@ const countryPage: Record<string, string> = { us: '/us/', uk: '/uk/', ca: '/cana
         <div class="card">
           <h3><a href={countryPage[c.id]}>{c.name}</a></h3>
           <p>{c.agencies[0].url ? <a href={c.agencies[0].url} rel="noopener">{c.agencies[0].name}</a> : c.agencies[0].name}. {c.agencies[0].note}</p>
+          {activeAlert(c) && <p class="agency-alert"><strong>Right now:</strong> {activeAlert(c)}</p>}
         </div>
       ))}
     </div>

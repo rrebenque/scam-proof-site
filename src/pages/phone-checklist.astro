@@ -11,13 +11,13 @@ const groups = [
     { t: 'Sign up for the Do Not Call Registry (US).', d: 'It\'s free at donotcall.gov. It cuts some sales calls, but scammers ignore it, so keep call blocking on too.' },
   ]},
   { name: 'Texts', items: [
-    { t: 'Filter texts from unknown senders.', d: 'On an iPhone, open Settings, then Messages, and turn on Filter Unknown Senders. On Android the steps differ by phone, so search your phone\'s help for "filter spam texts".' },
+    { t: 'Filter texts from unknown senders.', d: 'On an iPhone, open Settings, tap Apps, then Messages, and turn on Screen Unknown Senders. (On older iPhones it\'s called Filter Unknown Senders.) On Android the steps differ by phone, so search your phone\'s help for "filter spam texts".' },
     { t: 'Don\'t tap links in texts you didn\'t expect.', d: 'If a text might be real, contact the company using a phone number or website you know is real, not the one in the text.' },
     { t: 'Forward scam texts to 7726 (US).', d: 'Forward the text, then delete it. It helps your phone company block similar messages.' },
   ]},
   { name: 'Accounts', items: [
     { t: 'Turn on two-step sign-in for your email first, then your bank.', d: 'It\'s also called two-factor authentication. Even if a scammer learns your password, they can\'t sign in without the second step. Your email matters most, because password resets go there.' },
-    { t: 'Use long passwords, and a different one for each account.', d: 'Aim for at least 12 characters. Your phone or a password manager can remember them for you.' },
+    { t: 'Use long passwords, and a different one for each account.', d: 'Aim for at least 15 characters. Your phone or a password manager can remember them for you.' },
     { t: 'Keep your phone\'s software up to date.', d: 'Turn on automatic updates so you get security fixes without having to think about it.' },
   ]},
   { name: 'Family', items: [
@@ -26,6 +26,7 @@ const groups = [
   ]},
 ];
 const sources = [
+  ['Apple Support: View conversations from unknown senders in Messages', 'https://support.apple.com/125068'],
   ['FTC: How to block unwanted calls', 'https://consumer.ftc.gov/articles/how-block-unwanted-calls'],
   ['FTC: Five ways to cut down unwanted calls', 'https://consumer.ftc.gov/consumer-alerts/2025/08/five-ways-help-you-cut-down-unwanted-calls'],
   ['FTC: How to recognize and report spam text messages', 'https://www.consumer.ftc.gov/articles/0350-text-message-spam'],
@@ -79,7 +80,7 @@ let n = 0;
 
     <ShareBar title="Scam-proof a phone in 10 minutes" />
     <PrintButton />
-    <p class="meta">Last reviewed: {fmtDate('2026-11-22')}. General information only.</p>
+    <p class="meta">Last reviewed: {fmtDate('2026-12-28')}. General information only.</p>
   </div>
 </Base>
 

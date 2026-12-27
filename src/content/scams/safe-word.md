@@ -1,8 +1,8 @@
 ---
 episode: 3
-title: "Your Family Needs a Safe Word Before 2027"
+title: "Your Family Needs a Safe Word"
 pageTitle: "Family Safe Word: How To Set One Up"
-answer: "Your family needs a safe word before 2027."
+answer: "Your family needs a safe word."
 rightMove: "Make it random, share it face to face, and treat no safe word as no money, every time."
 markets: ["US", "UK", "Canada", "Australia"]
 videoId: "lcS9p8s2SV4"
@@ -26,7 +26,7 @@ sources:
     url: "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
 published: "2026-11-20T16:30:27-08:00"
 description: "Set up a family safe word so a scammer with a cloned voice can't pose as a relative: make it random, share it face to face, no safe word, no money."
-reviewed: "2026-12-08"
+reviewed: "2026-12-28"
 ---
 
 A family safe word is a secret word or phrase that only your family knows. If someone calls sounding like your grandson, daughter or dad and asks for money, you ask for the safe word. A real relative knows it. A scammer with a [cloned voice](/scams/voice-clone/) doesn't.

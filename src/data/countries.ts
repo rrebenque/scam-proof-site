@@ -1,11 +1,16 @@
 // Reporting agencies, phone numbers and after-a-scam steps, by country.
 // Shared by /been-scammed/ and the country pages (/us/, /uk/, /canada/, /australia/).
-// Last checked 20 November 2026 (see the sources list). Change facts here only.
+// Last checked: see `lastChecked` below, and the sources list. Change facts here only.
 export interface Agency { name: string; url: string; note: string }
-export interface Country { id: string; name: string; agencies: Agency[]; notes: string[] }
+// `alert` is a temporary notice (e.g. a report form that is down). It disappears at the first build after `until`.
+export interface Alert { text: string; until: string }
+export interface Country { id: string; name: string; agencies: Agency[]; notes: string[]; alert?: Alert }
 export interface Step { text: string; countries?: string[] }
 export interface Situation { id: string; label: string; steps: Step[] }
 export interface Source { label: string; url: string; countries?: string[] }
+
+export const lastChecked = '2026-12-28';
+export const activeAlert = (c: Country) => (c.alert && Date.now() < Date.parse(c.alert.until) ? c.alert.text : undefined);
 
 export const countries: Country[] = [
   {
@@ -22,8 +27,8 @@ export const countries: Country[] = [
     id: 'uk',
     name: 'United Kingdom',
     agencies: [
-      { name: 'Report Fraud (formerly Action Fraud)', url: 'https://www.reportfraud.police.uk/', note: 'England, Wales and Northern Ireland. Online, or call 0300 123 2040. In Scotland, call Police Scotland on 101.' },
-      { name: 'Call 159 to reach your bank safely', url: 'https://www.stopscamsuk.org.uk/159', note: 'Stop, hang up, call 159. If the scammer may still be on your line, wait a while or use another phone first.' },
+      { name: 'Report Fraud (formerly Action Fraud)', url: 'https://www.reportfraud.police.uk/', note: 'England, Wales and Northern Ireland. Report online, or call 0300 123 2040. In Scotland, call Police Scotland on 101.' },
+      { name: 'Call 159 to reach your bank safely', url: 'https://www.stopscamsuk.org.uk/159', note: 'Stop, hang up, call 159. Scammers can keep a phone line open after you hang up, so use a different phone, or wait at least 10 to 15 minutes first.' },
     ],
     notes: [
       'Scam texts: forward the message to 7726, then delete it.',
@@ -34,7 +39,7 @@ export const countries: Country[] = [
     id: 'ca',
     name: 'Canada',
     agencies: [
-      { name: 'Canadian Anti-Fraud Centre', url: 'https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm', note: 'Report online, or call toll-free 1-888-495-8501. Whether you were a victim or a witness, you can report.' },
+      { name: 'Canadian Anti-Fraud Centre', url: 'https://antifraudcentre-centreantifraude.ca/scams-fraudes/victim-victime-eng.htm', note: 'Report online, or call toll-free 1-888-495-8501 (Monday to Friday, 10 am to 4:45 pm Eastern, closed on holidays). Whether you were a victim or a witness, you can report.' },
       { name: 'Your local police', url: '', note: 'Report it and get a file number to keep for your bank and credit bureaus.' },
     ],
     notes: ['Scam texts: forward the message to 7726, then delete it.'],
@@ -45,10 +50,14 @@ export const countries: Country[] = [
     agencies: [
       { name: 'Scamwatch (National Anti-Scam Centre)', url: 'https://www.scamwatch.gov.au', note: 'Report every scam, even if you lost nothing.' },
       { name: 'ReportCyber (Australian Cyber Security Centre)', url: 'https://www.cyber.gov.au/report-and-recover', note: 'If you lost money or personal information to an online scam.' },
-      { name: 'IDCARE', url: 'https://www.idcare.org', note: 'Free national identity and cyber support. Call 1800 595 160.' },
-      { name: 'Police', url: '', note: 'For fraud or theft, call 131 444 or report it through ReportCyber.' },
+      { name: 'IDCARE', url: 'https://www.idcare.org', note: 'Free national identity and cyber support. Call 1800 595 160, Monday to Friday.' },
+      { name: 'Police', url: '', note: 'If you are the victim of a crime, call the Police Assistance Line on 131 444, or report online scams through ReportCyber. In an emergency, call 000.' },
     ],
-    notes: [],
+    notes: ['Cyber security help, day or night: the Australian Cyber Security Hotline, 1300 292 371.'],
+    alert: {
+      text: 'Scamwatch\'s online report form is closed until 12 noon (AEDT) on 4 January 2027. Until then, email your report to ScamwatchInterimReporting@accc.gov.au. Say what type of scam it was, what happened, who they pretended to be, and any phone numbers, email addresses or websites they used. If you lost money, call your bank first and report it through ReportCyber.',
+      until: '2027-01-04T01:00:00Z',
+    },
   },
 ];
 
@@ -117,6 +126,10 @@ export const sources: Source[] = [
   { countries: ['au'], label: 'Australian Cyber Security Centre: Recover from scams', url: 'https://www.cyber.gov.au/report-and-recover/recover-from/scams' },
   { countries: ['uk'], label: 'City of London Police: Report Fraud service goes live', url: 'https://www.cityoflondon.police.uk/news/city-of-london/news/2025/december/report-fraud-service-goes-live-with-full-public-launch-in-january-2026/' },
   { countries: ['uk'], label: 'Stop Scams UK: Call 159', url: 'https://www.stopscamsuk.org.uk/159' },
-  { countries: ['uk'], label: 'Scottish Financial News: PSR confirms £85,000 scam reimbursement limit', url: 'https://scottishfinancialnews.com/articles/prs-confirms-ps85000-scam-reimbursement-limit' },
+  { countries: ['uk'], label: 'Age UK: Phone scams', url: 'https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/phone-scams/' },
+  { countries: ['uk'], label: 'Payment Systems Regulator: decision on APP scams reimbursement (£85,000 limit)', url: 'https://www.psr.org.uk/news-and-updates/latest-news/news/psr-confirms-its-decision-on-app-scams-reimbursement/' },
+  { countries: ['ca'], label: 'Canadian Anti-Fraud Centre: Report fraud', url: 'https://antifraudcentre-centreantifraude.ca/report-signalez-eng.htm' },
+  { countries: ['au'], label: 'Scamwatch: Report a scam', url: 'https://www.scamwatch.gov.au/report-a-scam' },
+  { countries: ['au'], label: 'Australian Institute of Criminology: Report crime (Police Assistance Line)', url: 'https://aic.gov.au/contact-us/report-crime' },
   { countries: ['au'], label: 'MoneySmart (Australia): What to do if you’ve been scammed', url: 'https://moneysmart.gov.au/check-and-report-scams/what-to-do-if-youve-been-scammed' },
 ];
