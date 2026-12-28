@@ -1,5 +1,5 @@
 // Everything sold on our Payhip store, grouped by situation. Used by /guides/ and the home page.
-// Prices must match Payhip (US dollars). The four guides in packs.ts take their price and link from there.
+// Prices must match Payhip (US dollars). The five guides in packs.ts take their price and link from there.
 import { packs, type PackId } from './packs';
 
 export interface Product { id: string; title: string; edition?: string; text: string; price: string; url: string; img: string }
@@ -17,6 +17,8 @@ const hacked = fromPack('hacked', 'US', 'Someone is in your email, phone, social
 const identity = fromPack('identity', 'US', 'Someone is using your name or Social Security number. Freeze your credit, dispute accounts, and answer debt collectors. 37 pages.');
 const family = fromPack('family', 'US', 'How to stop it, talk about it without blame, call the bank together, and set up a family safety plan. 28 pages.');
 
+const investment = fromPack('investment', 'US', 'A trading site, crypto platform or online friend took your money, or wants a "tax" before you can withdraw. What to do first, what to say, and an honest look at your chances. 47 pages.');
+
 export const featured = [scammedUS, hacked, identity, family];
 
 export const productGroups: ProductGroup[] = [
@@ -28,6 +30,10 @@ export const productGroups: ProductGroup[] = [
       fromPack('scammed', 'Canada', 'Steps for Interac e-Transfer, card, wire, gift card, crypto or cash, where to report, and how to complain. 40 pages.'),
       fromPack('scammed', 'Australia', 'Steps for bank transfer, PayID, card, gift card, crypto or cash, where to report, and how to complain. 40 pages.'),
     ],
+  },
+  {
+    id: 'investment', name: 'You put money into a fake investment', intro: 'Stop paying, even if they say it\'s a tax or a fee. For people in the United States.',
+    items: [investment],
   },
   {
     id: 'hacked', name: 'You were hacked, or your identity was stolen', intro: 'For people in the United States.',

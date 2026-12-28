@@ -214,6 +214,7 @@ const breadcrumb = {
     </div>
 
     {pack && <RecoveryPack pack={pack} markets={d.markets} />}
+    {pack === 'investment' && <RecoveryPack pack="scammed" markets={d.markets.filter((m) => m !== 'US')} free={false} />}
 
     <section class="more wide" aria-labelledby="more-h">
       <h2 id="more-h">More guides like this</h2>
