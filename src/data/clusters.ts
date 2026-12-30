@@ -17,7 +17,7 @@ export const clusters: Cluster[] = [
     slug: 'family-and-friends',
     intro: "Scammers pretend to be someone you love: a child with a new number, a relative in trouble, or a friend whose account was hacked. These guides show the tricks and how to check who you're really talking to.",
     name: 'Fake family and friends',
-    guides: ['hi-mum', 'voice-clone', 'how-scammers-get-your-voice', 'safe-word', 'is-this-you', 'grandchild-call'],
+    guides: ['hi-mum', 'voice-clone', 'how-scammers-get-your-voice', 'safe-word', 'is-this-you', 'grandchild-call', 'fake-video-call', 'friend-gift-card-favor', 'virtual-kidnapping-call'],
     pages: [{ href: '/family-kit/', label: 'Family Protection Kit (free printables)' }],
   },
   {
@@ -25,7 +25,7 @@ export const clusters: Cluster[] = [
     slug: 'texts-about-bills-and-deliveries',
     intro: 'Texts about unpaid tolls, parcels on hold and parking fees push you to tap a link and pay a small amount. These guides show the giveaways and where to check instead.',
     name: 'Scam texts about bills and deliveries',
-    guides: ['toll-text', 'parcel-redelivery-fee', 'qr-meter', 'cloud-storage-full-text'],
+    guides: ['toll-text', 'parcel-redelivery-fee', 'qr-meter', 'cloud-storage-full-text', 'mystery-package-qr'],
     pages: [
       { href: '/examples/', label: 'Scam text examples, with the warning signs marked' },
       { href: '/holiday-scams/', label: 'Holiday scams' },
@@ -36,7 +36,7 @@ export const clusters: Cluster[] = [
     slug: 'payments-scammers-ask-for',
     intro: "How someone asks you to pay can tell you it's a scam. These guides cover the payment methods scammers prefer, and the payment tricks that catch buyers and sellers.",
     name: 'Payments scammers ask for',
-    guides: ['pay-methods', 'zelle', 'overpay', 'paypal-invoice'],
+    guides: ['pay-methods', 'zelle', 'overpay', 'paypal-invoice', 'lost-pet-scam'],
     pages: [{ href: '/how-to-pay-safely/', label: 'Which payments protect you' }],
   },
   {
@@ -44,7 +44,7 @@ export const clusters: Cluster[] = [
     slug: 'fake-bank-store-and-tech-support',
     intro: 'Calls, pop-ups and invoices that look like they come from your bank, a big store or tech support. These guides show how the fake ones work and how to reach the real company yourself.',
     name: 'Fake bank, store and tech support calls',
-    guides: ['safe-account', 'bitcoin-atm', 'amazon-call', 'popup', 'paypal-invoice', 'can-you-hear-me', 'fake-bank-number-search', 'fake-bank-fraud-alert-text', 'utility-shutoff-call', 'bail-money-courier', 'verification-code-request', 'accidental-payment-scam', 'fake-invoice-callback', 'prize-fee-scam', 'password-blackmail-email', 'fake-charity-call', 'credit-card-rate-robocall', 'fake-event-tickets', 'vacation-rental-scam'],
+    guides: ['safe-account', 'bitcoin-atm', 'amazon-call', 'popup', 'paypal-invoice', 'can-you-hear-me', 'fake-bank-number-search', 'fake-bank-fraud-alert-text', 'utility-shutoff-call', 'bail-money-courier', 'verification-code-request', 'accidental-payment-scam', 'fake-invoice-callback', 'prize-fee-scam', 'password-blackmail-email', 'fake-charity-call', 'credit-card-rate-robocall', 'fake-event-tickets', 'vacation-rental-scam', 'screen-sharing-scam'],
     pages: [{ href: '/what-scammers-say/', label: 'What scammers say, and what to say back' }],
   },
   {
@@ -68,7 +68,7 @@ export const clusters: Cluster[] = [
     slug: 'card-and-phone-number-theft',
     intro: 'Ways scammers get hold of your card details or your phone number, and the simple settings and habits that stop them.',
     name: 'Card and phone number theft',
-    guides: ['skimmers', 'sim-swap', 'qr-meter', 'juice-jacking', 'phone-security-settings', 'gift-card-tampering'],
+    guides: ['skimmers', 'sim-swap', 'qr-meter', 'juice-jacking', 'phone-security-settings', 'gift-card-tampering', 'one-ring-call'],
     pages: [{ href: '/phone-checklist/', label: 'Scam-proof a phone in 10 minutes' }],
   },
 ];
@@ -136,6 +136,13 @@ export const guideChannels: Record<string, ChannelId[]> = {
   'toll-text': ['text'],
   'voice-clone': ['call'],
   zelle: ['online'],
+  'fake-video-call': ['call', 'online'],
+  'mystery-package-qr': ['in-person', 'online'],
+  'friend-gift-card-favor': ['email', 'text', 'online'],
+  'virtual-kidnapping-call': ['call'],
+  'one-ring-call': ['call'],
+  'screen-sharing-scam': ['call', 'online'],
+  'lost-pet-scam': ['text', 'call'],
 };
 
 export const clusterBySlug = (slug: string) => clusters.find((c) => c.slug === slug);

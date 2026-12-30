@@ -539,4 +539,79 @@ export const examples: Example[] = [
     ],
     flags: [1, 2, 3, 4],
   },
+  {
+    guide: 'fake-video-call',
+    channel: 'Phone call',
+    from: 'Video call from an unknown account',
+    messages: [
+      '[[1:Grandma, it\u2019s Tommy. I crashed the car and I need $2,000 right now.]] [[2:My phone broke, so I\u2019m on a friend\u2019s account.]]',
+      '[[3:(The picture freezes, then jumps.)]] [[4:Safe word? There\u2019s no time for that! And don\u2019t call my old number.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'mystery-package-qr',
+    channel: 'Web page',
+    from: 'Page opened by the code on the box',
+    market: 'US',
+    messages: [
+      '[[1:A package has been delivered to you.]] [[2:The sender has chosen not to show their name.]]',
+      '[[3:To see who sent this gift, please confirm your details.]] [[4:Name, card number and bank login are required.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'friend-gift-card-favor',
+    channel: 'Email',
+    from: 'Carol (your friend\u2019s real email address)',
+    messages: [
+      '[[1:Are you busy? Can you do me a quick favor?]]',
+      '[[2:It\u2019s my niece\u2019s birthday and I need two $100 gift cards, but my card isn\u2019t working. I\u2019ll pay you back tomorrow.]]',
+      '[[3:Please scratch off the back and send me photos of the numbers.]] [[4:I can\u2019t talk right now, just email me.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'virtual-kidnapping-call',
+    channel: 'Phone call',
+    from: 'Unknown caller',
+    messages: [
+      '[[1:Listen carefully. We have your daughter.]] (Someone is crying in the background.)',
+      '[[2:Don\u2019t hang up, and don\u2019t call anyone.]] [[3:No, you can\u2019t talk to her.]] [[4:Send $5,000 through the app right now.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'one-ring-call',
+    channel: 'Phone screen',
+    from: 'Missed call from an unknown number',
+    market: 'US',
+    messages: [
+      '[[1:Missed call (1). Rang for 1 second.]] [[2:Number not in your contacts.]]',
+      '[[3:Voicemail: Please call us back today about your delivery.]]',
+      'When you call back: [[4:Thank you for calling. Please hold for the next agent.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
+  {
+    guide: 'screen-sharing-scam',
+    channel: 'Phone call',
+    from: 'Caller ID: Your Bank',
+    messages: [
+      '[[1:Hello, I\u2019m calling from your bank about a problem with your account.]] [[2:Let\u2019s move to a video call. Tap Share Screen and I\u2019ll fix it for you.]]',
+      '[[4:Now open your bank app so I can check it.]] [[5:Please don\u2019t mention this to your family yet.]]',
+    ],
+    flags: [1, 2, 4, 5],
+  },
+  {
+    guide: 'lost-pet-scam',
+    channel: 'Text message',
+    from: '+1 (555) 014-3372',
+    messages: [
+      'Hi, is this Buddy\u2019s owner? We found your dog. [[2:He\u2019s hurt and the vet won\u2019t treat him until it\u2019s paid.]]',
+      '[[1:Send $300 first and I\u2019ll give you the address.]] [[3:My camera is broken so I can\u2019t send a video.]]',
+      '[[4:Also, read me the code I just sent, so I know you\u2019re the real owner.]]',
+    ],
+    flags: [1, 2, 3, 4],
+  },
 ];

@@ -56,6 +56,13 @@ export const guides={
  'fake-event-tickets':D('fake-tickets:4',S({pose:'hold',hr:'money'})),
  'vacation-rental-scam':L('rental-listing:4',J({expr:'happy'}),peek()),
  'student-loan-forgiveness-call':L('student-loan:7',J()),
+ 'fake-video-call':L('face-call:0',J({expr:'shocked'}),peek()),
+ 'mystery-package-qr':L('mystery-package:0',J()),
+ 'friend-gift-card-favor':D('friend-favor:0',S({pose:'hold',hr:'gift',expr:'grin'})),
+ 'virtual-kidnapping-call':L('we-have-her:0',J({expr:'shocked'})),
+ 'one-ring-call':D('one-ring:0',S({pose:'phone',hr:'phone',expr:'grin'})),
+ 'screen-sharing-scam':L('share-screen:0',J({expr:'worried'}),peek()),
+ 'lost-pet-scam':D('lost-dog:0',S({pose:'hold',hr:'money'})),
 };
 export const topics={
  'family-and-friends':{set:'living',phone:'voice-source:2',phone2:'hi-mum:11',who:[J({x:-2.4})]},

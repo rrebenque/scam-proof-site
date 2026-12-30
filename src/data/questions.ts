@@ -286,6 +286,41 @@ export const groups: { name: string; items: Question[] }[] = [
         a: 'No. The FTC says it is illegal for companies to charge you in advance for student loan help. Hang up, and get free help at StudentAid.gov or from your loan servicer.',
         guide: 'student-loan-forgiveness-call',
       },
+      {
+        q: 'Can scammers fake my grandchild\'s face on a video call?',
+        a: 'Yes. A face on a live video call can be faked with AI. If someone who looks like family asks for money, ask for the family safe word, hang up, and call their real number.',
+        guide: 'fake-video-call',
+      },
+      {
+        q: 'Should I scan the QR code on a package I didn\'t order?',
+        a: 'No. It can open a fake page that steals your card and bank details, or put harmful software on your phone. Check your orders in your own store account instead.',
+        guide: 'mystery-package-qr',
+      },
+      {
+        q: 'A friend emailed me asking for gift cards. Is it really them?',
+        a: 'Probably not. A scammer may be using your friend\'s email account. Call your friend on a number you already have before you buy anything, and never send gift card numbers or photos.',
+        guide: 'friend-gift-card-favor',
+      },
+      {
+        q: 'A caller says they have kidnapped my daughter. What should I do?',
+        a: 'Stay calm and use another phone to reach her. It\'s usually a scam, and nobody has been taken. If you can\'t reach her, or you have any doubt, call the police straight away.',
+        guide: 'virtual-kidnapping-call',
+      },
+      {
+        q: 'My phone rang once and stopped. Should I call the number back?',
+        a: 'No. In the one-ring scam, the missed call is bait. The number can be an international one that charges you by the minute. If it matters, they\'ll leave a message.',
+        guide: 'one-ring-call',
+      },
+      {
+        q: 'A caller from my bank wants me to share my screen. Should I?',
+        a: 'No. Hang up. They can see almost everything on your screen, including the codes your bank sends you. Call your bank yourself on the number on the back of your card.',
+        guide: 'screen-sharing-scam',
+      },
+      {
+        q: 'Someone texted that they found my lost dog and wants money first. Is it a scam?',
+        a: 'Very likely. Don\'t pay before you\'ve seen your pet. Ask for live video, and if they say they\'re a shelter, call the shelter yourself.',
+        guide: 'lost-pet-scam',
+      },
     ],
   },
 ];
